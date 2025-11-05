@@ -1,0 +1,13 @@
+{
+  "require": {
+    "matomo/device-detector": "^6.0",
+    "chillerlan/php-qrcode": "^5.0",
+    "minishlink/web-push": "^7.0",
+    "freemius/wordpress-sdk": "^2.12"
+  },
+  "config": {
+    "platform": {
+      "php": "7.4.0"
+    }
+  }
+}
