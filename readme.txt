@@ -1,11 +1,11 @@
-=== Progressify - All-In-One Progressive Web App (PWA) on Autopilot ===
+=== Progressify - All-in-One Progressive Web App (PWA) on Autopilot ===
 
 Contributors: daftplug
 Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,7 +13,7 @@ Turn your site into an app-like PWA with install prompts, offline use, push noti
 
 == Description ==
 
-Progressify is an all-in-one plugin empowers your website with Progressive Web App (PWA) features, to make it faster, smoother, and feel like a real app. Let users install your site on their home screens and increase engagement, repeat visits, and sales.
+Progressify is an all-in-one plugin that empowers your website with Progressive Web App (PWA) features, to make it faster, smoother, and feel like a real app. Let users install your site on their home screens and increase engagement, repeat visits, and sales.
 
 ### 🚀 Turn your site into Progressive Web App
 
@@ -108,6 +108,12 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 == Changelog ==
 
+= 1.1.0 =
+* New: Show subscription controls for logged in users only.
+* Improvement: Refreshed, minimalistic admin area with easy navigation and merged options.
+* Improvement: User-facing features performance improved by 60%.
+* Improvement: Various stability improvements.
+
 = 1.0.0 =
 * Initial release.
 
@@ -140,11 +146,6 @@ This plugin connects to external services to provide specific functionality. Bel
 	- What is sent and when: Requests the Webpushr worker file. Any subsequent data flows are governed by the Webpushr plugin/account configuration.
 	- Provider: Webpushr. Terms: https://www.webpushr.com/terms-of-service — Privacy: https://www.webpushr.com/privacy-policy
 
-- Freemius Checkout (checkout.freemius.com)
-	- Purpose: Loads the Freemius checkout script on the plugin’s admin page to display licensing/upgrade UI.
-	- What is sent and when: The browser requests Freemius’ JavaScript on admin screens. Additional data exchanges (e.g., when starting a purchase or license activation) are handled by Freemius.
-	- Provider: Freemius. Terms: https://freemius.com/terms — Privacy: https://freemius.com/privacy
-
 Notes:
 - OneSignal and Webpushr integrations are conditional and only load if those plugins are active on your site.
 - Web push delivery uses the standard browser push endpoints associated with each subscription (e.g., services operated by browser vendors). The specific endpoint domain varies per browser and is not controlled by this plugin.
@@ -153,9 +154,7 @@ Notes:
 
 This plugin uses modern tooling (Tailwind CSS and esbuild) to produce minified assets for distribution. The human‑readable source code is included in the plugin:
 
-- Admin JS source: `admin/assets/js/_src/`
-- Admin CSS (Tailwind) source: `admin/assets/css/_src/`
-- Frontend JS source: `frontend/assets/js/_src/`
+- Admin JS and CSS source: `includes/admin/_src/`
 
 Build prerequisites: Node.js and npm.
 

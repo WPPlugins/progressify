@@ -1,15 +1,15 @@
-# Copyright (C) 2025 DaftPlug
+# Copyright (C) 2026 DaftPlug
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.0.0\n"
+"Project-Id-Version: Progressify 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-10-25T14:46:14+00:00\n"
+"POT-Creation-Date: 2026-01-24T11:09:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -25,7 +25,7 @@ msgstr ""
 
 #. Description of the plugin
 #: progressify.php
-msgid "Empower your website with Progressive Web App (PWA) features and give it a true app-like experience with install prompts, offline access, push notifications, advanced UI components, powerful web capabilities, detailed analytics, and even real mobile apps for Android and iOS."
+msgid "Empower your website with Progressive Web App (PWA) features and give it a true app-like experience with install prompts, offline access, push notifications, advanced UI components, powerful web capabilities, detailed analytics, & more."
 msgstr ""
 
 #. Author of the plugin
@@ -38,3173 +38,3006 @@ msgstr ""
 msgid "https://daftplug.com/"
 msgstr ""
 
-#: admin/Admin.php:163
-msgid "Dashboard"
-msgstr ""
-
-#: admin/Admin.php:168
-msgid "Web App Manifest"
-msgstr ""
-
-#: admin/Admin.php:173
-msgid "Installation"
-msgstr ""
-
-#: admin/Admin.php:178
-msgid "Offline Usage"
-msgstr ""
-
-#: admin/Admin.php:183
-msgid "UI Components"
-msgstr ""
-
-#: admin/Admin.php:188
-msgid "App Capabilities"
-msgstr ""
-
-#: admin/Admin.php:193
-#: frontend/assets/js/_src/modules/pushNotificationsPrompt__premium_only.js:216
-msgid "Push Notifications"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:20
-msgid "Smooth Page Transitions"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:27
-msgid "This feature is currently in beta and may not function reliably on all websites. We recommend testing it after enabling and disabling it if any issues arise."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:31
-msgid "This feature offers a native app-like experience by loading content without full page reloads, adding smooth slide and fade transitions plus a progress bar during loading."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:46
-msgid "Loading Progress Bar"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:53
-msgid "Enabling this options shows a page transition progress on top of the screen as the page loads."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:58
-msgid "Display a progress bar at the top of the screen during page transitions."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:74
-msgid "Transition Type"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:81
-msgid "Select the type of transition you want your pages to be swiped with."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:86
-msgid "Select Transition Type"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:90
-msgid "Makes the content slide out to one direction, and slide in from the other."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:91
-msgid "Slide"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:93
-msgid "Makes the content fade out when leaving, and fade in when entering."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:94
-#: admin/pages/uiComponents.php:1062
-msgid "Fade"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:102
-#: admin/pages/appCapabilities.php:460
-#: admin/pages/appCapabilities.php:539
-#: admin/pages/appCapabilities.php:604
-#: admin/pages/uiComponents.php:40
-#: admin/pages/uiComponents.php:600
-#: admin/pages/uiComponents.php:734
-#: admin/pages/uiComponents.php:825
-#: admin/pages/uiComponents.php:891
-#: admin/pages/uiComponents.php:953
-#: admin/pages/uiComponents.php:1069
-#: admin/pages/uiComponents.php:1130
-#: admin/pages/uiComponents.php:1189
-msgid "Supported Devices"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:109
-msgid "Select on what device types smooth page transitions feature should be active and running."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:114
-#: admin/pages/appCapabilities.php:472
-#: admin/pages/appCapabilities.php:551
-#: admin/pages/appCapabilities.php:616
-#: admin/pages/uiComponents.php:52
-#: admin/pages/uiComponents.php:612
-#: admin/pages/uiComponents.php:746
-#: admin/pages/uiComponents.php:837
-#: admin/pages/uiComponents.php:903
-#: admin/pages/uiComponents.php:965
-#: admin/pages/uiComponents.php:1081
-#: admin/pages/uiComponents.php:1142
-#: admin/pages/uiComponents.php:1201
-msgid "Select Devices"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:119
-#: admin/pages/appCapabilities.php:477
-#: admin/pages/appCapabilities.php:556
-#: admin/pages/appCapabilities.php:621
-#: admin/pages/uiComponents.php:57
-#: admin/pages/uiComponents.php:616
-#: admin/pages/uiComponents.php:751
-#: admin/pages/uiComponents.php:842
-#: admin/pages/uiComponents.php:908
-#: admin/pages/uiComponents.php:970
-#: admin/pages/uiComponents.php:1085
-#: admin/pages/uiComponents.php:1146
-#: admin/pages/uiComponents.php:1206
-msgid "Smartphone"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:123
-#: admin/pages/appCapabilities.php:481
-#: admin/pages/appCapabilities.php:560
-#: admin/pages/appCapabilities.php:625
-#: admin/pages/uiComponents.php:61
-#: admin/pages/uiComponents.php:619
-#: admin/pages/uiComponents.php:755
-#: admin/pages/uiComponents.php:846
-#: admin/pages/uiComponents.php:912
-#: admin/pages/uiComponents.php:974
-#: admin/pages/uiComponents.php:1089
-#: admin/pages/uiComponents.php:1150
-#: admin/pages/uiComponents.php:1210
-msgid "Tablet"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:127
-#: admin/pages/appCapabilities.php:564
-#: admin/pages/appCapabilities.php:629
-#: admin/pages/uiComponents.php:623
-#: admin/pages/uiComponents.php:759
-#: admin/pages/uiComponents.php:850
-#: admin/pages/uiComponents.php:1093
-msgid "Desktop"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:136
-msgid "Compatibility Mode "
-msgstr ""
-
-#: admin/pages/appCapabilities.php:143
-msgid "Enable this only if certain features on your website stop working, and you notice issues where page navigation reloads the entire page instead of transitioning smoothly."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:152
-msgid "Use custom content wrapper and force script reinitialization."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:171
-msgid "Autosave Forms"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:179
-msgid "The Autosave Forms feature saves users’ form entries before submission, preserving data if they refresh the page or return later."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:192
-msgid "Persist on Submit"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:199
-msgid "Saves and preserves filled out form values even after the form is submitted."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:208
-msgid "Persist form values even after the form is submitted."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:226
-msgid "URL Protocol Handler"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:232
-msgid "URL Protocol Handler lets PWAs open specific protocol links for a smooth experience. When registered, the PWA opens on clicking a link with the set scheme and receives the URL."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:245
-msgid "Protocol"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:256
-msgid "Enter Protocol"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:262
-msgid "URL"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:273
-#: admin/pages/uiComponents.php:503
-#: admin/pages/uiComponents.php:544
-msgid "Enter URL"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:289
-msgid "File Handler"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:297
-msgid "File Handler lets your web app register to receive files from other sites or apps through a file URL scheme, useful for processing files or documents."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:310
-msgid "File Action"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:317
-msgid "Enter the action of your web app. File action is a URL or your file URL scheme that your web app will open to when handling the given file."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:321
-#: admin/pages/appCapabilities.php:405
-msgid "Enter Action"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:327
-msgid "File Types"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:334
-msgid "Select the file MIME types that your web app can handle using above file action."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:339
-msgid "Select File Types"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:343
-msgid "Image/PNG"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:344
-msgid "Image/JPEG"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:345
-msgid "Image/GIF"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:346
-msgid "Image/WebP"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:347
-msgid "Audio/MP3"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:348
-msgid "Audio/MP4"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:349
-msgid "Audio/OGG"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:350
-msgid "Audio/WAV"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:351
-msgid "Video/MP4"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:352
-msgid "Video/WebM"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:353
-msgid "Text/CSV"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:354
-msgid "Application/XML"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:355
-msgid "Application/JSON"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:356
-msgid "Application/PDF"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:357
-msgid "Application/ZIP"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:375
-msgid "Web Share Target"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:394
-msgid "Share Action"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:411
-msgid "URL Query"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:422
-msgid "Enter URL Query"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:439
-msgid "Vibrations"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:447
-msgid "Vibrations create feedback on taps for mobile users, helping them sense when they tap or click on your site."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:467
-msgid "Select on what device types vibrations feature should be active and running."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:501
-msgid "Idle Detection"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:509
-msgid "Idle Detection alerts your site when a user is inactive, like no input, screensaver activation, screen lock, or switching screens. When enabled, it can prompt users to update content after idle is detected."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:522
-msgid "Threshold"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:529
-msgid "Choose how many minutes to wait until the user is considered idle."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:533
-msgid "Enter Threshold"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:546
-msgid "Select on what device types Idle Detection feature should be active and running."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:583
-msgid "Screen Wake Lock"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:591
-msgid "Screen wake lock stops the device from dimming or locking the screen while your web app runs, allowing experiences that once needed platform-specific apps."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:611
-msgid "Select on what device types Screen Wake Lock feature should be active and running."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:648
-msgid "Advanced Web APIs"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:654
-msgid "Enable advanced PWA APIs to enhance your web app with features like background sync, periodic sync, content indexation, persistent storage, and more for a richer, native-like experience."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:670
-msgid "Background Sync"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:677
-msgid "Background sync lets you defer actions until the user has stable connectivity. This ensures that crucial requests made while your web app is offline can be replayed when the user comes back online."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:682
-msgid "Defer actions and requests until the user has stable connectivity."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:701
-msgid "Periodic Background Sync"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:708
-msgid "Periodic Background Sync enables web applications to periodically synchronize data in the background, bringing web apps closer to the behavior of a platform-specific app. It lets your website to always show fresh content in PWA by downloading data in the background when the app or page is not being used."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:714
-msgid "Periodically sync data in the background to always show fresh content in PWA."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:733
-msgid "Content Indexing"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:740
-msgid "Content Indexing allows web applications to add URLs and metadata of offline-capable pages to a local index maintained by the browser. This improves the offline experience and discoverability of already-cached pages by enabling the browser to surface those pages when users are likely to want to view them. These pages could also be used to improve on-device search and augment browsing history."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:745
-msgid "Add URLs of offline-capable pages to a local index maintained by the browser."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:763
-msgid "Persistent Storage"
-msgstr ""
-
-#: admin/pages/appCapabilities.php:770
-msgid "Persistent storage allows your web app to request persistent storage, ensuring that important data is reliably stored on the user's device without being automatically cleared, even under storage pressure. It can help protect critical data from eviction, and reduce the chance of data loss."
-msgstr ""
-
-#: admin/pages/appCapabilities.php:774
-msgid "Mark cached website content as persistent to prevent deletion."
-msgstr ""
-
-#: admin/pages/dashboard.php:14
-msgid "Active PWA Users"
-msgstr ""
-
-#: admin/pages/dashboard.php:22
-msgid "Number of users who installed your web app and are actively using it as PWA."
-msgstr ""
-
-#: admin/pages/dashboard.php:41
-msgid "<span class=\"font-bold hover:underline cursor-pointer\" data-find-and-highlight-element=\"#ProPlan\">Upgrade to Pro 🚀</span> to unlock advanced insights on your PWA users."
-msgstr ""
-
-#: admin/pages/dashboard.php:73
-msgid "PWA Scorecard"
-msgstr ""
-
-#: admin/pages/dashboard.php:81
-msgid "The scorecard shows the status and overall condition of your PWA setup. Your goal should be to resolve all action items and achieve an excellent score."
-msgstr ""
-
-#: admin/pages/dashboard.php:108
-msgid "Bad"
-msgstr ""
-
-#: admin/pages/dashboard.php:114
-msgid "Average"
-msgstr ""
-
-#: admin/pages/dashboard.php:120
-msgid "Good"
-msgstr ""
-
-#: admin/pages/dashboard.php:126
-msgid "Excellent"
-msgstr ""
-
-#: admin/pages/dashboard.php:162
-msgid "<span class=\"font-bold hover:underline cursor-pointer\" data-find-and-highlight-element=\"#ProPlan\">Upgrade to Pro 🚀</span> to unlock precise action items that directly improve your PWA score and help your web app run faster, smoother, and feel truly app-like."
-msgstr ""
-
-#: admin/pages/dashboard.php:172
-#: admin/templates/header.php:49
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: admin/pages/dashboard.php:184
-msgid "PWA Installations"
-msgstr ""
-
-#: admin/pages/dashboard.php:192
-msgid "The chart displays the historical data of your web app installations over time."
-msgstr ""
-
-#: admin/pages/dashboard.php:199
-msgid "Last 7 Days"
-msgstr ""
-
-#: admin/pages/dashboard.php:203
-msgid "Last 28 Days"
-msgstr ""
-
-#: admin/pages/dashboard.php:207
-msgid "Last 12 Months"
-msgstr ""
-
-#: admin/pages/dashboard.php:214
-msgid "Install chart shows data for the last 7 days. <span class=\"font-bold hover:underline cursor-pointer\" data-find-and-highlight-element=\"#ProPlan\">Upgrade to Pro 🚀</span> to unlock monthly and yearly analytics."
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:10
-#: admin/templates/header.php:31
-#: admin/templates/header.php:66
-msgid "Generate Mobile Apps"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:11
-msgid "Get Android, iOS, and Windows apps that mirror your website in real-time, requiring no updates, and publish your web app to the Google Play Store, App Store, and Microsoft Store to reach more users."
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:16
-#: admin/pages/webAppManifest.php:545
-msgid "Android"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:31
-#: admin/pages/generateMobileApps__premium_only.php:109
-#: admin/pages/generateMobileApps__premium_only.php:182
-msgid "one-time payment"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:34
-msgid "Perfect for bringing your web app to Android devices through the Google Play Store."
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:46
-msgid "Includes an Android app package"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:54
-msgid "Publish to Google Play Store"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:62
-msgid "Reach 2.5+ billion Android users"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:70
-msgid "No app updates required"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:77
-msgid "Android & iOS"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:100
-#: admin/pages/upgradeToPro.php:25
-msgid "Discount Applied"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:112
-msgid "Ideal for reaching both Android and iOS users via the Google Play Store and Apple App Store."
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:124
-msgid "Everything from the Android"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:132
-msgid "Plus an iOS app package"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:140
-msgid "Also publish to Apple App Store"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:148
-msgid "Reach an additional 1.5+ billion iOS users"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:155
-msgid "Mobile & Desktop"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:185
-msgid "Built for PWA enthusiasts who want to extend reach across Android, iOS, and Windows devices."
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:197
-msgid "Everything from the Android and iOS"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:205
-msgid "Plus a Windows app package"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:213
-msgid "Also publish to Microsoft Store"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:221
-msgid "Reach an additional 500+ million Windows users"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:229
-msgid "Need a desktop app?"
-msgstr ""
-
-#: admin/pages/generateMobileApps__premium_only.php:232
-msgid "Show Desktop Plan"
-msgstr ""
-
-#: admin/pages/installation.php:19
-msgid "Installation Prompts"
-msgstr ""
-
-#: admin/pages/installation.php:25
-msgid "Installation prompts help users add your web app to their home screens with a click on install buttons, appearing in key spots to boost installation chances."
-msgstr ""
-
-#: admin/pages/installation.php:38
-msgid "Installation Overlays"
-msgstr ""
-
-#: admin/pages/installation.php:45
-msgid "Enable installation overlays to display to users, such as a banner, menu, feed, blog, or snackbar, to encourage them to add your web app to their home screens. Try not to enable them all to avoid spamming users with the installation banners."
-msgstr ""
-
-#: admin/pages/installation.php:57
-msgid "Banner"
-msgstr ""
-
-#: admin/pages/installation.php:63
-#: admin/pages/installation.php:87
-#: admin/pages/installation.php:112
-#: admin/pages/installation.php:137
-#: admin/pages/installation.php:179
-msgid "Edit"
-msgstr ""
-
-#: admin/pages/installation.php:79
-msgid "Snackbar"
-msgstr ""
-
-#: admin/pages/installation.php:104
-msgid "Menu"
-msgstr ""
-
-#: admin/pages/installation.php:129
-msgid "Feed"
-msgstr ""
-
-#: admin/pages/installation.php:154
-msgid "Blog"
-msgstr ""
-
-#: admin/pages/installation.php:171
-msgid "Checkout"
-msgstr ""
-
-#: admin/pages/installation.php:192
-msgid "Installation Button"
-msgstr ""
-
-#: admin/pages/installation.php:199
-msgid "Installation button is a customizable button that can be placed anywhere on your site using a shortcode. When clicked, it triggers an installation prompt, allowing users to easily add your web app to their home screens. You can insert an installation button anywhere on your website using the shortcode below."
-msgstr ""
-
-#: admin/pages/installation.php:215
-#: admin/pages/installation.php:246
-#: frontend/assets/js/_src/components/installPrompt.js:419
-msgid "Copied"
-msgstr ""
-
-#: admin/pages/installation.php:223
-msgid "Installation URL"
-msgstr ""
-
-#: admin/pages/installation.php:230
-msgid "Installation URL is a link to the homepage of your web app with an additional parameter to trigger the installation prompt as soon as the user lands on your website. You can share this URL with your users who wants to install your web app or use it in your marketing materials, like buttons on your website, social media posts, or emails."
-msgstr ""
-
-#: admin/pages/installation.php:254
-#: admin/pages/installation.php:267
-msgid "Installation QR Code"
-msgstr ""
-
-#: admin/pages/installation.php:261
-msgid "This QR code directs users to your homepage, where they can access the installation prompt and set up your PWA effortlessly."
-msgstr ""
-
-#: admin/pages/installation.php:274
-msgid "Download Image"
-msgstr ""
-
-#: admin/pages/installation.php:283
-msgid "Text"
-msgstr ""
-
-#: admin/pages/installation.php:290
-msgid "Set the text to display as the title on installation prompts and as the label on the installation button. "
-msgstr ""
-
-#: admin/pages/installation.php:294
-msgid "Enter Text"
-msgstr ""
-
-#: admin/pages/installation.php:301
-#: admin/pages/pushNotifications.php:531
-msgid "Skip First Visit"
-msgstr ""
-
-#: admin/pages/installation.php:308
-msgid "Skips first-time visitors and only shows installation overlays to returning users."
-msgstr ""
-
-#: admin/pages/installation.php:317
-msgid "Show installation overlays to returning visitors only."
-msgstr ""
-
-#: admin/pages/installation.php:325
-#: admin/pages/pushNotifications.php:555
-msgid "Timeout"
-msgstr ""
-
-#: admin/pages/installation.php:332
-msgid "Choose how many days to wait to show installation overlays again if they were dismissed."
-msgstr ""
-
-#: admin/pages/installation.php:336
-#: admin/pages/pushNotifications.php:566
-msgid "Enter Timeout"
-msgstr ""
-
-#: admin/pages/installation.php:348
-msgid "Edit Banner"
-msgstr ""
-
-#: admin/pages/installation.php:361
-#: admin/pages/installation.php:389
-#: admin/pages/installation.php:416
-#: admin/pages/installation.php:443
-#: admin/pages/installation.php:471
-msgid "Message"
-msgstr ""
-
-#: admin/pages/installation.php:363
-msgid "Enter Banner Message"
-msgstr ""
-
-#: admin/pages/installation.php:376
-msgid "Edit Snackbar"
-msgstr ""
-
-#: admin/pages/installation.php:391
-msgid "Enter Snackbar Message"
-msgstr ""
-
-#: admin/pages/installation.php:403
-msgid "Edit Menu"
-msgstr ""
-
-#: admin/pages/installation.php:418
-msgid "Enter Menu Message"
-msgstr ""
-
-#: admin/pages/installation.php:430
-msgid "Edit Feed"
-msgstr ""
-
-#: admin/pages/installation.php:445
-msgid "Enter Feed Message"
-msgstr ""
-
-#: admin/pages/installation.php:458
-msgid "Edit Checkout"
-msgstr ""
-
-#: admin/pages/installation.php:473
-msgid "Enter Checkout Message"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:20
-msgid "Offline Cache"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:26
-msgid "Configure offline caching settings, including the fallback page, caching strategy, and cache expiry time, to ensure seamless offline functionality."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:42
-msgid "Custom Offline Fallback Page"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:49
-msgid "Enable this if you want to select the special offline fallback page for your web application, instead of using default one. This page will show up your users when they navigate your website without an internet connection and the requested page won't be in cache."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:54
-msgid "Select a custom offline fallback page instead of default one."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:72
-msgid "Offline Fallback Page"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:79
-msgid "Select a custom offline fallback page."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:85
-#: admin/pages/webAppManifest.php:283
-#: admin/pages/webAppManifest.php:651
-#: admin/pages/webAppManifest.php:699
-msgid "Enter Path"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:94
-msgid "Caching Strategy"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:101
-msgid "All network requests are cached by Progressify, so that your website can serve content from the browser cache if available and display requested content as fast as possible. Here you are able to manually change the caching strategy for some request types. We recommend you to set it on Network First for always showing latest version of your website while updating the cache in the background and serving the last cached response when the network request fails."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:106
-msgid "Select Caching Strategy"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:113
-msgid "Fetches from the network first and caches the response. Uses the last cached response if the network request fails."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:114
-msgid "Network-First"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:119
-msgid "Uses a cached response if available and updates the cache in the background. Always requests an asset from the network, using bandwidth."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:120
-msgid "Stale While Revalidate"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:125
-msgid "Uses a cached response first. If unavailable, fetches from the network and caches the response."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:126
-msgid "Cache-First"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:131
-msgid "Does not cache anything. Always uses the network and passes the response to the browser."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:132
-msgid "Network-Only"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:137
-msgid "Always uses a pre-populated cached response, never requesting from the network. Updates only when cache settings change or cache expires."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:138
-msgid "Cache-Only"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:145
-msgid "Cache Expiration Time"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:152
-msgid "Define how many days should cached content be remained in the browser cache storage. We recommend you to leave it on default as browser cache is updated automatically if your caching strategy is StaleWhileRevalidate but if you are using CacheFirst strategy, then lower expiration times might be a right choice."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:156
-msgid "Enter Cache Expiration Time"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:173
-msgid "Offline Capabilities"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:181
-msgid "Improve your web app's offline use with features like offline forms and notifications to ensure a smooth experience without internet."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:196
-msgid "Offline Notification"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:203
-msgid "A live reconnecting notification for your users when they go offline or their connection interrupts on your website."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:208
-msgid "Display a live reconnecting notification if connection interrupts."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:226
-msgid "Offline Forms"
-msgstr ""
-
-#: admin/pages/offlineUsage.php:233
-msgid "Allow users to submit forms offline with their consent. Submissions are saved locally and processed automatically when they reconnect to the internet."
-msgstr ""
-
-#: admin/pages/offlineUsage.php:238
-msgid "Allow users to submit forms offline and process when reconnected."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:17
-msgid "Push Notifications Subscribers"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:20
-msgid "List of your users who are subscribed for push notifications."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:28
-#: admin/pages/pushNotifications.php:1230
-msgid "Send Push Notification"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:37
-msgid "Country"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:44
-msgid "Operating System"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:51
-msgid "Browser"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:58
-msgid "Date"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:65
-msgid "Actions"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:399
-msgid "Total:"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:408
-msgid "Prev"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:411
-msgid "Next"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:436
-msgid "General Settings"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:439
-msgid "General push notifications setting lets you control self-hosted notification service setup on your server, allowing tweaks to boost performance and prevent server overload."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:448
-msgid "Time To Live (TTL)"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:455
-msgid "Time To Live (TTL, in seconds) is how long a push message is retained by the push service (eg. Mozilla) in case the user's browser is not yet accessible (eg. is not connected). You may want to use a very long time for important notifications. The default TTL is 4 weeks. However, if you send multiple nonessential notifications, set a TTL of 0: the push notification will be delivered only if the user is currently connected. In other cases, you should use a minimum of one day if your users have multiple time zones, and if they don't several hours will suffice."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:459
-msgid "Enter Time To Live"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:465
-msgid "Batch Size"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:472
-msgid "If you send a lot of notifications at a time, you may get memory overflows. In order to fix this, Progressify sends notifications in batches. The default size is 1000. Depending on your server configuration (memory), you may want to decrease this number. Higher values require a longer script execution time."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:476
-msgid "Enter Batch Size"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:493
-msgid "Prompt"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:501
-msgid "Push notifications prompt shows a simple message with your site logo asking users to subscribe to push notifications."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:514
-msgid "Prompt Message"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:521
-msgid "Enter the message you want to show your users on push prompt."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:525
-msgid "Enter Message"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:538
-msgid "If enabled, users who are visiting the website for the first time will not get the Prompt."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:547
-msgid "Show prompt to returning visitors only."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:562
-msgid "Choose how many days to wait to show push notification prompt again if it was dismissed."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:582
-msgid "Button"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:588
-msgid "Push notifications button is a custom subscribe button on your site that boosts opt-in rate and lets users control when to subscribe or unsubscribe."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:601
-#: admin/pages/uiComponents.php:799
-msgid "Button Position"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:608
-msgid "Select position of your push notifications button on your website."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:613
-#: admin/pages/uiComponents.php:811
-msgid "Select Button Position"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:615
-#: admin/pages/uiComponents.php:814
-msgid "Bottom Right"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:616
-#: admin/pages/uiComponents.php:815
-msgid "Bottom Left"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:617
-#: admin/pages/uiComponents.php:816
-msgid "Top Right"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:618
-#: admin/pages/uiComponents.php:817
-msgid "Top Left"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:625
-msgid "Button Behavior"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:632
-msgid "Select behavior of your push notifications button after users subscribe for push notifications."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:637
-msgid "Select Button Behavior"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:644
-msgid "Keep shown after user subscribes for notifications, allowing them to unsubscribe by clicking on the button again."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:645
-msgid "Keep Shown After Subscription"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:650
-msgid "Hide after user subscribes for notifications. Users will still be able to unsubscribe from browser settings."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:651
-msgid "Hide After Subscription"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:669
-msgid "Automation"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:677
-msgid "Automation sends predefined push notifications automatically on events like new post publishing to re-engage users and boost conversion."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:692
-msgid "Welcome Notification"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:699
-msgid "Sends automatic notification to subscribers as soon as they subscribe and welcomes them with a warm message."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:704
-msgid "Sends welcome notification to subscribers as soon as they subscribe."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:723
-msgid "New Content"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:730
-msgid "Sends automatic notification to website users when new content is published. Notification will include content title, text and featured image."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:735
-msgid "Sends notification to users when new content is published."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:753
-msgid "Post Types"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:760
-msgid "Select supported post types for new content published notification."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:765
-msgid "Select Post Types"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:783
-#: admin/pages/pushNotifications.php:1192
-msgid "New Comment"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:790
-msgid "Sends automatic notification to users when a new comment or reply is posted where they have commented. Note that it will only work if you have enabled native WordPress comments on posts."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:795
-msgid "Notifies users of new comments or replies on threads they've participated in."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:816
-msgid "Price Drop"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:823
-msgid "Sends automatic notification to website users when the product price drops. Notification will include product title and featured image."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:828
-msgid "Sends notification to users when the product price drops."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:847
-msgid "Sale Price"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:854
-msgid "Sends automatic notification to website users when the sale price is added to the product. Notification will include product title and featured image."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:859
-msgid "Sends notification to users when sale price is added to product."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:878
-msgid "Back In Stock"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:885
-msgid "Sends automatic notification to website users when the product is back in stock. Notification will include product title and featured image."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:890
-msgid "Sends notification to users when product is back in stock."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:909
-msgid "Order Status Update"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:916
-msgid "Sends automatic notification to website users when the order status is updated. Notification will include what status change details."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:921
-msgid "Sends notification to users when the order status is updated."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:940
-msgid "New Order"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:947
-msgid "Sends automatic notification to admins when new order is placed. Notification will include order details."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:952
-msgid "Sends notification to admins when new order is placed."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:971
-msgid "Low Stock"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:978
-msgid "Sends automatic notification to admins when a product is low in stock. Notification will include product details."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:983
-msgid "Sends notification to admins when a product is low in stock."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1004
-msgid "Member Mention"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1011
-msgid "Sends automatic notification to users when a member mentions someone in an update @username."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1016
-msgid "Sends notification to users when they are mentioned by a member."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1035
-msgid "Member Reply"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1042
-msgid "Sends automatic notification to users when a member replies to an update or comment."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1047
-msgid "Sends notification to users when a member replies."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1066
-msgid "New Message"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1073
-msgid "Sends automatic notification to users when a new message is received in their DMs."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1078
-msgid "Sends notification to users when a new message is received."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1097
-msgid "Friend Request"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1104
-msgid "Sends automatic notification to users when a new friend request is received."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1109
-msgid "Sends notification to users when a new friend request is received."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1128
-msgid "Friend Accepted"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1135
-msgid "Sends automatic notification to users when the friend request is accepted."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1140
-msgid "Sends notification to users when the friend request is accepted."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1161
-msgid "New Post"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1168
-msgid "Sends automatic notification to space members when a new post is created."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1173
-msgid "Sends notification to space members when a new post is created."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1199
-msgid "Sends automatic notification to space members when a new comment is added on a post."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1204
-msgid "Sends notification to space members when a new comment is posted."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1239
-msgid "The push notification will be sent to all of your subscribers."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1263
-msgid "<span class=\"font-bold hover:underline cursor-pointer\" data-find-and-highlight-element=\"#ProPlan\">Upgrade to Pro 🚀</span> to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1270
-#: admin/pages/pushNotifications.php:1296
-msgid "Notification Image"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1277
-msgid "Adds a large image to notification."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1289
-msgid "Click to select an image"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1292
-msgid "Select an image to display in your notification."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1311
-msgid "Notification Title"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1318
-msgid "Enter the title of your notification."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1322
-msgid "Enter Notification Title"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1326
-msgid "Notification Message"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1333
-msgid "Enter the message of your notification."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1337
-msgid "Enter Notification Message"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1341
-msgid "Notification URL"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1348
-msgid "Enter the URL of your notification. Your users will be redirected to this URL after they click on your notification."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1352
-msgid "Enter Notification URL"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1357
-msgid "Action Buttons"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1364
-msgid "Adds action buttons to your notification. You can add up to two action buttons per notification. However, not all browsers support action buttons, so they will only be displayed for users with compatible browsers."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1371
-msgid "Enter Action Button Text"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1374
-msgid "Enter Action Button URL"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1397
-msgid "Add Action Button"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1406
-msgid "Vibration"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1413
-msgid "Allows notification to vibrate the user's device as soon as it's delivered. This will only work on the mobile and tablet devices as desktop devices do not have vibrations."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1418
-msgid "If enabled, your notification will vibrate the user's device upon delivery."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1433
-msgid "Persistent"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1440
-msgid "Your notification will not hide automatically after some time and it will require user interaction to be dismissed."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1445
-msgid "If enabled, the notification will remain visible until the user interacts with it."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1458
-msgid "Preview"
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1462
-msgid "Sending..."
-msgstr ""
-
-#: admin/pages/pushNotifications.php:1464
-msgid "Send Notification"
-msgstr ""
-
-#: admin/pages/uiComponents.php:19
-msgid "Navigation Tab Bar"
-msgstr ""
-
-#: admin/pages/uiComponents.php:27
-msgid "Navigation tab bar gives an app-like feel by adding a bottom tabbed menu on your web app when viewed on mobile devices."
-msgstr ""
-
-#: admin/pages/uiComponents.php:47
-msgid "Select on what device types navigation tab bar feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:70
-msgid "Navigation Items"
-msgstr ""
-
-#: admin/pages/uiComponents.php:77
-msgid "Add items to the navigation tab bar by selecting the icon, label and the page."
-msgstr ""
-
-#: admin/pages/uiComponents.php:86
-#: admin/pages/uiComponents.php:534
-msgid "Icon"
-msgstr ""
-
-#: admin/pages/uiComponents.php:500
-#: admin/pages/uiComponents.php:541
-msgid "Enter Label"
-msgstr ""
-
-#: admin/pages/uiComponents.php:526
-#: admin/pages/uiComponents.php:562
-msgid "Add Navigation Item"
-msgstr ""
-
-#: admin/pages/uiComponents.php:581
-msgid "Scroll Progress Bar"
-msgstr ""
-
-#: admin/pages/uiComponents.php:587
-msgid "Scroll Progress Bar adds a top bar showing the page's scroll progress as a percentage."
-msgstr ""
-
-#: admin/pages/uiComponents.php:607
-msgid "Select on what device types scroll progress bar feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:641
-msgid "Dark Mode"
-msgstr ""
-
-#: admin/pages/uiComponents.php:649
-msgid "Dark mode adds a switch to let users toggle a dark version. It can auto-enable based on device dark settings or low battery to help save energy."
-msgstr ""
-
-#: admin/pages/uiComponents.php:662
-msgid "Switch Button Type"
-msgstr ""
-
-#: admin/pages/uiComponents.php:669
-msgid "Select type of your dark mode switch button."
-msgstr ""
-
-#: admin/pages/uiComponents.php:674
-msgid "Select Switch Button Type"
-msgstr ""
-
-#: admin/pages/uiComponents.php:677
-msgid "Menu Switch"
-msgstr ""
-
-#: admin/pages/uiComponents.php:678
-msgid "Floating Button"
-msgstr ""
-
-#: admin/pages/uiComponents.php:686
-msgid "OS Aware Dark Mode"
-msgstr ""
-
-#: admin/pages/uiComponents.php:693
-msgid "OS aware dark mode automatically switches your website to a dark mode if your user's device OS theme preference is set to Dark in display settings."
-msgstr ""
-
-#: admin/pages/uiComponents.php:702
-msgid "Auto-enable Dark Mode if the user's device is set to Dark Mode."
-msgstr ""
-
-#: admin/pages/uiComponents.php:710
-msgid "Battery Low Dark Mode"
-msgstr ""
-
-#: admin/pages/uiComponents.php:717
-msgid "Battery low dark mode automatically switches your website to a dark mode if your user's device battery level is less than 10%, thus saving their battery from draining fast."
-msgstr ""
-
-#: admin/pages/uiComponents.php:726
-msgid "Auto-enable Dark Mode if your user's device battery level is low."
-msgstr ""
-
-#: admin/pages/uiComponents.php:741
-msgid "Select on what device types dark mode feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:778
-msgid "Share Button"
-msgstr ""
-
-#: admin/pages/uiComponents.php:786
-msgid "Share Button adds a floating button using the Web Share API, letting users share your content through their device's native options."
-msgstr ""
-
-#: admin/pages/uiComponents.php:806
-msgid "Select position of your share button on your website."
-msgstr ""
-
-#: admin/pages/uiComponents.php:832
-msgid "Select on what device types share button feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:870
-msgid "Pull Down Refresh"
-msgstr ""
-
-#: admin/pages/uiComponents.php:878
-msgid "Pull down refresh lets users drag and release the screen to signal the app to refresh its content."
-msgstr ""
-
-#: admin/pages/uiComponents.php:898
-msgid "Select on what device types pull down navigation feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:932
-msgid "Shake Refresh"
-msgstr ""
-
-#: admin/pages/uiComponents.php:940
-msgid "Shake refresh lets users refresh the screen content by simply shaking their phone, creating a smooth UX experience."
-msgstr ""
-
-#: admin/pages/uiComponents.php:960
-msgid "Select on what device types swipe navigation feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:993
-msgid "Page Loader"
-msgstr ""
-
-#: admin/pages/uiComponents.php:999
-msgid "Page Loader shows an animation during page loads, appearing at the start and disappearing once the page fully loads."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1012
-msgid "Page Loader Type"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1019
-msgid "Select the type of page loader you want on your website."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1024
-msgid "Select Page Loader Type"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1031
-msgid "Your PWA icon (your website logo) bounces in the middle of the screen, providing a simple and recognizable loading animation."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1032
-msgid "Default"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1037
-msgid "Shows a skeleton loading screen, providing a placeholder layout that mimics the structure of the content being loaded, enhancing perceived performance."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1038
-msgid "Skeleton"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1043
-msgid "Displays spinning circles as the loading animation, indicating that the page is loading with a familiar, straightforward visual."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1044
-msgid "Spinner"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1049
-msgid "Features a flying man icon moving across a yellow background, offering a fun and playful loading experience that entertains users while they wait."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1050
-msgid "Redirect"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1055
-msgid "Displays the loading percentage and a progress bar, giving users a clear and precise indication of the page loading progress."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1056
-msgid "Percent"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1061
-msgid "Smooth transition with fade in and fade out effects, creating a seamless and visually appealing loading experience."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1076
-msgid "Select on what device types page loader feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1111
-msgid "Inactive Blur"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1117
-msgid "Inactive Blur blurs your site when it loses focus, such as when users switch tabs or minimize it in the background."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1137
-msgid "Select on what device types inactive blur feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1168
-msgid "Toast Messages"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1176
-msgid "Toast messages give brief feedback in a small popup, keeping the current activity visible and interactive. They auto-disappear after a timeout."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1196
-msgid "Select on what device types toast messages feature should be active and running."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1229
-msgid "PWA Custom CSS and JS"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1237
-msgid "PWA Custom CSS and JS let you apply styles and scripts only in PWA mode. These changes won't affect the site when viewed in a regular browser."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1250
-msgid "PWA Custom CSS"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1257
-msgid "Apply custom stylings (CSS) to your PWA."
-msgstr ""
-
-#: admin/pages/uiComponents.php:1269
-msgid "PWA Custom JS"
-msgstr ""
-
-#: admin/pages/uiComponents.php:1276
-msgid "Apply custom code (JS) to your PWA."
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:12
-msgid "DaftPlug Pro Plugins"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:37
-msgid "monthly, billed annually"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:40
-msgid "Remove limits, unlock every Pro feature, and get unlimited access to all DaftPlug Pro plugins."
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:44
-msgid "Select Number of Sites"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:46
-msgid "License for Single Site"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:47
-msgid "License for 3 Sites"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:48
-msgid "License for 10 Sites"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:49
-msgid "License for 50 Sites"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:50
-msgid "License for 100 Sites"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:51
-msgid "License for 500 Sites"
-msgstr ""
-
-#: admin/pages/upgradeToPro.php:55
-#: progressify.php:467
+#: includes/admin/Admin.php:406
+#: includes/admin/pages/dashboard.php:11
+#: includes/admin/pages/push-notifications.php:10
+#: includes/admin/_src/js/components/proFeaturePopup.js:18
 msgid "Upgrade to Pro 🚀"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:63
-msgid "Enhanced PWA functionality"
+#: includes/admin/Admin.php:409
+msgid "Settings"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:71
-msgid "No tracking and notification limits"
+#: includes/admin/pages/dashboard.php:19
+msgid "Active PWA Users"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:79
-msgid "Android & iOS apps generation"
+#: includes/admin/pages/dashboard.php:27
+msgid "Number of users who installed your web app and are actively using it as PWA."
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:87
-msgid "All Pro features and options unlocked"
+#: includes/admin/pages/dashboard.php:63
+msgid "to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users."
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:95
-msgid "Dedicated priority support"
+#: includes/admin/pages/dashboard.php:73
+#: includes/admin/pages/dashboard.php:258
+msgid "Upgrade to Pro"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:103
-msgid "White-labeling option"
+#: includes/admin/pages/dashboard.php:94
+msgid "Support All Devices"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:111
-msgid "All our Pro plugins included"
+#: includes/admin/pages/dashboard.php:101
+msgid "The feature controls whether all devices are supported by the PWA features. If turned off, PWA and plugin features will only apply to selected devices."
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:118
-msgid "The Pro plan includes access to all existing and future Pro plugins developed by DaftPlug at no additional cost."
+#: includes/admin/pages/dashboard.php:106
+msgid "Enable PWA and plugin features for all devices."
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:543
-msgid "100% Money-Back Guarantee"
+#: includes/admin/pages/dashboard.php:123
+msgid "Supported Devices"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:546
-msgid "We’re so confident you’ll love our Pro plugins that we offer 14-day 100% Money-Back Guarantee. If an issue makes any Pro plugin unusable and we can’t fix it, we’ll happily refund you in full."
+#: includes/admin/pages/dashboard.php:130
+msgid "Select device types that will support PWA and plugin features."
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:553
-msgid "Frequently Asked Questions"
+#: includes/admin/pages/dashboard.php:135
+msgid "Select Supported Devices"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:554
-msgid "Answers to the most frequently asked questions."
+#: includes/admin/pages/dashboard.php:139
+msgid "Smartphone"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:558
-msgid "Can I cancel my subscription at any time?"
+#: includes/admin/pages/dashboard.php:143
+msgid "Tablet"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:564
-msgid "Yes, if you ever decide that our Pro plugins aren't the best plugins for your business, you can simply cancel your account from your Account panel."
+#: includes/admin/pages/dashboard.php:147
+msgid "Desktop"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:569
-msgid "Do you offer support if I need help?"
+#: includes/admin/pages/dashboard.php:159
+msgid "PWA Scorecard"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:575
-msgid "Yes! Top-notch customer support is key for a quality product, so we'll do our very best to resolve any issues you encounter."
+#: includes/admin/pages/dashboard.php:167
+msgid "The scorecard shows the status and overall condition of your PWA setup. Your goal should be to resolve all action items and achieve an excellent score."
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:580
-msgid "Is there a free trial?"
+#: includes/admin/pages/dashboard.php:194
+msgid "Bad"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:586
-msgid "We don’t offer a trials for the Pro plan, but we do have a 14 day refund policy, so you can buy with confidence."
+#: includes/admin/pages/dashboard.php:200
+msgid "Average"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:591
-msgid "Can I activate Pro on other site later?"
+#: includes/admin/pages/dashboard.php:206
+msgid "Good"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:597
-msgid "Yes, we will provide you with the Pro version of the plugin file along with a license code. You can use it on any site you choose and manage license activations and connected sites directly from your dashboard."
+#: includes/admin/pages/dashboard.php:212
+msgid "Excellent"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:602
-msgid "Can I use the plugin on client sites?"
+#: includes/admin/pages/dashboard.php:248
+msgid "to unlock precise action items that directly improve your PWA score and help your web app run faster, smoother, and feel truly app-like."
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:608
-msgid "Yes, you can use our multi-license options to activate the Pro plugin on multiple sites, including your customers’ websites. We also support white-labeling to hide your license and account details."
+#: includes/admin/pages/dashboard.php:270
+msgid "PWA Installations"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:613
-msgid "Can I upgrade my license?"
+#: includes/admin/pages/dashboard.php:278
+msgid "The chart displays the historical data of your web app installations over time."
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:619
-msgid "Yes, if you would like to add more sites to your account you can upgrade and you’ll just pay the difference in cost."
+#: includes/admin/pages/dashboard.php:285
+msgid "Last 7 Days"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:625
-msgid "Still have questions?"
+#: includes/admin/pages/dashboard.php:289
+msgid "Last 28 Days"
 msgstr ""
 
-#: admin/pages/upgradeToPro.php:628
-msgid "Get in touch"
+#: includes/admin/pages/dashboard.php:293
+msgid "Last 12 Months"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:18
-msgid "App Identity"
+#: includes/admin/pages/dashboard.php:300
+msgid "Install chart shows data for the last 7 days."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:21
-msgid "Set your app's core identifiers including its name, short name, icon, description, and categories that represent it across devices and platforms."
+#: includes/admin/pages/dashboard.php:300
+msgid "to unlock monthly and yearly analytics."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:33
-msgid "Dynamic Manifest"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:7
+msgid "Get Mobile Apps"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:40
-msgid "The Dynamic Manifest option makes each page individually installable by automatically pulling app details (name, description, URL, screenshots, and more) from the current page. This only applies to individual pages - homepage values come from settings below. Most users should keep this disabled unless they specifically need different app identities per page."
+#: includes/admin/pages/get-mobile-apps__premium_only.php:8
+msgid "Get Android and iOS apps that mirror your website in real-time, requiring no updates, and publish your web app to the Google Play Store and App Store to reach more users."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:45
-msgid "Makes each page individually installable by pulling app details from the current page."
+#: includes/admin/pages/get-mobile-apps__premium_only.php:13
+#: includes/admin/pages/settings-web-app-manifest.php:547
+msgid "Android"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:61
-#: admin/pages/webAppManifest.php:81
-#: admin/pages/webAppManifest.php:690
-msgid "App Icon"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:28
+#: includes/admin/pages/get-mobile-apps__premium_only.php:106
+msgid "one-time payment"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:68
-msgid "Upload an icon representing your app, used for home screen and app listings. Ideally your web app icon should be the logo of your website."
+#: includes/admin/pages/get-mobile-apps__premium_only.php:31
+msgid "Perfect for bringing your web app to Android devices through the Google Play Store."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:92
-msgid "Select Icon"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:43
+msgid "Includes an Android app package"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:96
-msgid "Minimum 100x100 PNG, JPG, JPEG, or WEBP image."
+#: includes/admin/pages/get-mobile-apps__premium_only.php:51
+msgid "Publish to Google Play Store"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:106
-msgid "App Screenshots"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:59
+msgid "Reach 2.5+ billion Android users"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:113
-msgid "Upload screenshots of your app to showcase its features and user interface in app stores. By default, we auto-generate one mobile and one desktop version screenshot of your homepage, but you can add up to 5 screenshots of different screens and sizes."
+#: includes/admin/pages/get-mobile-apps__premium_only.php:67
+msgid "No app updates required"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:129
-msgid "Drop your screenshots here or"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:74
+msgid "Android & iOS"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:132
-msgid "browse"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:97
+msgid "Discount Applied"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:136
-msgid "Select up to 5 screenshots."
+#: includes/admin/pages/get-mobile-apps__premium_only.php:109
+msgid "Ideal for reaching both Android and iOS users via the Google Play Store and Apple App Store."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:145
-msgid "App Name"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:121
+msgid "Everything from the Android"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:152
-msgid "Specify the full name of your web application, typically matching your business or service name."
+#: includes/admin/pages/get-mobile-apps__premium_only.php:129
+msgid "Plus an iOS app package"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:156
-msgid "Enter App Name"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:137
+msgid "Also publish to Apple App Store"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:162
-msgid "Short Name"
+#: includes/admin/pages/get-mobile-apps__premium_only.php:145
+msgid "Reach an additional 1.5+ billion iOS users"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:169
-msgid "Provide a brief version (up to 30 characters) of your app’s name for display on home screens and dashboards."
+#: includes/admin/pages/push-notifications.php:18
+msgid "Push Notifications Subscribers"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:173
-msgid "Enter Short Name"
+#: includes/admin/pages/push-notifications.php:21
+msgid "List of your users who are subscribed for push notifications."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:179
-msgid "Description"
+#: includes/admin/pages/push-notifications.php:29
+#: includes/admin/pages/push-notifications.php:426
+msgid "Send Push Notification"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:186
-msgid "Enter a concise summary of your app's purpose and main features."
+#: includes/admin/pages/push-notifications.php:38
+msgid "Country"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:190
-msgid "Enter Description"
+#: includes/admin/pages/push-notifications.php:45
+msgid "Operating System"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:197
-msgid "Categories"
+#: includes/admin/pages/push-notifications.php:52
+msgid "Browser"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:204
-msgid "The categories describe the expected application categories to which the web application belongs. It's used as a hint to catalogs or store listing web applications. We recommend not to choose more than 3 categories."
+#: includes/admin/pages/push-notifications.php:59
+msgid "Date"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:209
-msgid "Select Categories"
+#: includes/admin/pages/push-notifications.php:66
+msgid "Actions"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:213
-msgid "Books"
+#: includes/admin/pages/push-notifications.php:400
+msgid "Total:"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:214
-msgid "Business"
+#: includes/admin/pages/push-notifications.php:409
+msgid "Prev"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:215
-msgid "Education"
+#: includes/admin/pages/push-notifications.php:412
+msgid "Next"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:216
-msgid "Entertainment"
+#: includes/admin/pages/push-notifications.php:435
+msgid "The push notification will be sent to all of your subscribers."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:217
-msgid "Finance"
+#: includes/admin/pages/push-notifications.php:459
+msgid "to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:218
-msgid "Fitness"
+#: includes/admin/pages/push-notifications.php:466
+#: includes/admin/pages/push-notifications.php:494
+msgid "Notification Image"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:219
-msgid "Food"
+#: includes/admin/pages/push-notifications.php:473
+msgid "Adds a large image to notification."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:220
-msgid "Games"
+#: includes/admin/pages/push-notifications.php:487
+msgid "Click to select an image"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:221
-msgid "Government"
+#: includes/admin/pages/push-notifications.php:490
+msgid "Select an image to display in your notification."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:222
-msgid "Health"
+#: includes/admin/pages/push-notifications.php:509
+msgid "Notification Title"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:223
-msgid "Kids"
+#: includes/admin/pages/push-notifications.php:516
+msgid "Enter the title of your notification."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:224
-msgid "Lifestyle"
+#: includes/admin/pages/push-notifications.php:520
+msgid "Enter Notification Title"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:225
-msgid "Magazines"
+#: includes/admin/pages/push-notifications.php:524
+msgid "Notification Message"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:226
-msgid "Medical"
+#: includes/admin/pages/push-notifications.php:531
+msgid "Enter the message of your notification."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:227
-msgid "Music"
+#: includes/admin/pages/push-notifications.php:535
+msgid "Enter Notification Message"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:228
+#: includes/admin/pages/push-notifications.php:539
+msgid "Notification URL"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:546
+msgid "Enter the URL of your notification. Your users will be redirected to this URL after they click on your notification."
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:550
+msgid "Enter Notification URL"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:555
+msgid "Action Buttons"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:562
+msgid "Adds action buttons to your notification. You can add up to two action buttons per notification. However, not all browsers support action buttons, so they will only be displayed for users with compatible browsers."
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:569
+msgid "Enter Action Button Text"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:572
+msgid "Enter Action Button URL"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:575
+msgid "Delete Action Button"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:595
+msgid "Add Action Button"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:604
+msgid "Vibration"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:611
+msgid "Allows notification to vibrate the user's device as soon as it's delivered. This will only work on the mobile and tablet devices as desktop devices do not have vibrations."
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:616
+msgid "If enabled, your notification will vibrate the user's device upon delivery."
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:631
+msgid "Persistent"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:638
+msgid "Your notification will not hide automatically after some time and it will require user interaction to be dismissed."
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:643
+msgid "If enabled, the notification will remain visible until the user interacts with it."
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:656
+msgid "Preview"
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:660
+msgid "Sending..."
+msgstr ""
+
+#: includes/admin/pages/push-notifications.php:662
+msgid "Send Notification"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:21
+msgid "Navigation Flow"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:24
+msgid "Features that improve how users move through the app and experience transitions between pages."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:35
+msgid "Smooth Page Transitions"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:42
+msgid "Smooth Page Transitions feature offers a native app-like experience by loading content without full page reloads, adding smooth slide and fade transitions plus a progress bar during loading."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:47
+msgid "Smoothly load pages without full page reloads."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:67
+msgid "Loading Progress Bar"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:74
+msgid "Enabling this options shows a page transition progress on top of the screen as the page loads."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:79
+msgid "Display a progress bar at the top of the screen during page transitions."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:93
+msgid "Transition Type"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:100
+msgid "Select the type of transition you want your pages to be swiped with."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:105
+msgid "Select Transition Type"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:109
+msgid "Makes the content fade out when leaving, and fade in when entering."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:110
+#: includes/admin/pages/settings-ui-components.php:918
+msgid "Fade"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:112
+msgid "Makes the content slide out to one direction, and slide in from the other."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:113
+msgid "Slide"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:119
+msgid "Compatibility Mode"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:126
+msgid "Enable this only if certain features on your website stop working, and you notice issues where page navigation reloads the entire page instead of transitioning smoothly."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:135
+msgid "Use custom content wrapper and force script reinitialization."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:157
+msgid "Data Safety"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:160
+msgid "Features that protect user input and prevent accidental data loss."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:171
+msgid "Autosave Forms"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:178
+msgid "The Autosave Forms feature saves users’ form entries before submission, preserving data if they refresh the page or return later."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:183
+msgid "Autosave users’ form entries before submission."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:201
+msgid "Persist on Submit"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:208
+msgid "Saves and preserves filled out form values even after the form is submitted."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:217
+msgid "Persist form values even after the form is submitted."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:227
+msgid "Persistent Storage"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:234
+msgid "Persistent storage allows your web app to request persistent storage, ensuring that important data is reliably stored on the user's device without being automatically cleared, even under storage pressure. It can help protect critical data from eviction, and reduce the chance of data loss."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:238
+msgid "Mark cached website content as persistent to prevent deletion."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:252
+msgid "Content Indexing"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:259
+msgid "Content Indexing allows web applications to add URLs and metadata of offline-capable pages to a local index maintained by the browser. This improves the offline experience and discoverability of already-cached pages by enabling the browser to surface those pages when users are likely to want to view them. These pages could also be used to improve on-device search and augment browsing history."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:264
+msgid "Add URLs of offline-capable pages to a local index maintained by the browser."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:288
+msgid "System Integration"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:291
+msgid "Features that allow your app to interact directly with operating system services and other apps."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:301
+msgid "URL Protocol Handler"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:308
+msgid "URL Protocol Handler lets PWAs open specific protocol links for a smooth experience. When registered, the PWA opens on clicking a link with the set scheme and receives the URL."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:313
+msgid "Let your PWA open specific protocol links for a smooth experience."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:329
+msgid "Protocol"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:340
+msgid "Enter Protocol"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:344
+msgid "URL"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:355
+#: includes/admin/pages/settings-ui-components.php:496
+#: includes/admin/pages/settings-ui-components.php:535
+msgid "Enter URL"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:364
+msgid "File Handler"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:371
+msgid "File Handler lets your web app register to receive files from other sites or apps through a file URL scheme, useful for processing files or documents."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:376
+msgid "Let your web app receive files from other sites or apps."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:394
+msgid "File Action"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:401
+msgid "Enter the action of your web app. File action is a URL or your file URL scheme that your web app will open to when handling the given file."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:405
+#: includes/admin/pages/settings-app-capabilities.php:489
+msgid "Enter Action"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:410
+msgid "File Types"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:417
+msgid "Select the file MIME types that your web app can handle using above file action."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:422
+msgid "Select File Types"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:426
+msgid "Image/PNG"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:427
+msgid "Image/JPEG"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:428
+msgid "Image/GIF"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:429
+msgid "Image/WebP"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:430
+msgid "Audio/MP3"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:431
+msgid "Audio/MP4"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:432
+msgid "Audio/OGG"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:433
+msgid "Audio/WAV"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:434
+msgid "Video/MP4"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:435
+msgid "Video/WebM"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:436
+msgid "Text/CSV"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:437
+msgid "Application/XML"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:438
+msgid "Application/JSON"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:439
+msgid "Application/PDF"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:440
+msgid "Application/ZIP"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:450
+msgid "Web Share Target"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:457
+msgid "Web Share Target adds a system share picker and lets your web app register to receive shared data from other sites or apps through a share URL scheme, ideal for social networking apps."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:462
+msgid "Let your web app receive shared data from other sites or apps."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:478
+msgid "Share Action"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:493
+msgid "URL Query"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:504
+msgid "Enter URL Query"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:521
+msgid "Device Feedback"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:524
+msgid "Features that provide physical or sensory feedback to user interactions on supported devices."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:535
+msgid "Vibrations"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:542
+msgid "Vibrations create feedback on taps for mobile users, helping them sense when they tap or click on your site."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:547
+msgid "Provide haptic feedback on taps for mobile users."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:570
+msgid "Activity Awareness"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:573
+msgid "Features that allow your app to manage screen behavior, detect and respond to changes in user activity or attention."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:583
+msgid "Idle Detection"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:590
+msgid "Idle Detection alerts your site when a user is inactive, like no input, screensaver activation, screen lock, or switching screens. When enabled, it can prompt users to update content after idle is detected."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:595
+msgid "Detect when users are inactive and prompt to refresh content."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:611
+msgid "Threshold"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:618
+msgid "Choose how many minutes to wait until the user is considered idle."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:622
+msgid "Enter Threshold"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:631
+msgid "Screen Wake Lock"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:638
+msgid "Screen wake lock stops the device from dimming or locking the screen while your web app runs, allowing experiences that once needed platform-specific apps."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:643
+msgid "Stops the device from dimming or locking the screen."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:669
+msgid "Background Processing"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:672
+msgid "Features that allow your app to run tasks and sync data outside of active user sessions."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:683
+msgid "Background Sync"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:690
+msgid "Background sync lets you defer actions until the user has stable connectivity. This ensures that crucial requests made while your web app is offline can be replayed when the user comes back online."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:695
+msgid "Defer actions and requests until the user has stable connectivity."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:712
+msgid "Periodic Background Sync"
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:719
+msgid "Periodic Background Sync enables web applications to periodically synchronize data in the background, bringing web apps closer to the behavior of a platform-specific app. It lets your website to always show fresh content in PWA by downloading data in the background when the app or page is not being used."
+msgstr ""
+
+#: includes/admin/pages/settings-app-capabilities.php:725
+msgid "Periodically sync data in the background to always show fresh content in PWA."
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:22
+msgid "Installation Prompts"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:25
+msgid "Installation prompts help users add your web app to their home screens with a click on install buttons, appearing in key spots to boost installation chances."
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:34
+msgid "Installation Overlays"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:41
+msgid "Enable installation overlays to display to users, such as a banner, menu, feed, blog, or snackbar, to encourage them to add your web app to their home screens. Try not to enable them all to avoid spamming users with the installation banners."
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:53
+msgid "Banner"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:59
+#: includes/admin/pages/settings-installation.php:82
+#: includes/admin/pages/settings-installation.php:106
+#: includes/admin/pages/settings-installation.php:131
+#: includes/admin/pages/settings-installation.php:155
+#: includes/admin/pages/settings-installation.php:181
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:74
+msgid "Snackbar"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:98
+msgid "Menu"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:123
+msgid "Feed"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:147
+msgid "Blog"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:173
+msgid "Checkout"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:192
+msgid "Installation Button"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:199
+msgid "Installation button is a customizable button that can be placed anywhere on your site using a shortcode. When clicked, it triggers an installation prompt, allowing users to easily add your web app to their home screens. You can insert an installation button anywhere on your website using the shortcode below."
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:215
+#: includes/admin/pages/settings-installation.php:246
+#: assets/js/installPrompt.js:443
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:223
+msgid "Installation URL"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:230
+msgid "Installation URL is a link to the homepage of your web app with an additional parameter to trigger the installation prompt as soon as the user lands on your website. You can share this URL with your users who wants to install your web app or use it in your marketing materials, like buttons on your website, social media posts, or emails."
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:254
+#: includes/admin/pages/settings-installation.php:267
+msgid "Installation QR Code"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:261
+msgid "This QR code directs users to your homepage, where they can access the installation prompt and set up your PWA effortlessly."
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:274
+msgid "Download Image"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:282
+msgid "Text"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:289
+msgid "Set the text to display as the title on installation prompts and as the label on the installation button. "
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:293
+msgid "Enter Text"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:297
+#: includes/admin/pages/settings-push-notifications.php:78
+msgid "Timeout"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:304
+msgid "Choose how many days to wait to show installation overlays again if they were dismissed."
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:308
+#: includes/admin/pages/settings-push-notifications.php:89
+msgid "Enter Timeout"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:318
+msgid "Edit Banner"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:331
+#: includes/admin/pages/settings-installation.php:358
+#: includes/admin/pages/settings-installation.php:384
+#: includes/admin/pages/settings-installation.php:410
+#: includes/admin/pages/settings-installation.php:437
+msgid "Message"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:333
+msgid "Enter Banner Message"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:345
+msgid "Edit Snackbar"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:360
+msgid "Enter Snackbar Message"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:371
+msgid "Edit Menu"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:386
+msgid "Enter Menu Message"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:397
+msgid "Edit Feed"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:412
+msgid "Enter Feed Message"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:424
+msgid "Edit Checkout"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:439
+msgid "Enter Checkout Message"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:22
+msgid "Offline Cache"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:25
+msgid "Configure offline caching settings, including the fallback page, caching strategy, and cache expiry time, to ensure seamless offline functionality."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:37
+msgid "Custom Offline Fallback Page"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:44
+msgid "Enable this if you want to select the special offline fallback page for your web application, instead of using default one. This page will show up your users when they navigate your website without an internet connection and the requested page won't be in cache."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:49
+msgid "Select a custom offline fallback page instead of default one."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:68
+msgid "Offline Fallback Page"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:75
+msgid "Select a custom offline fallback page."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:81
+#: includes/admin/pages/settings-web-app-manifest.php:286
+#: includes/admin/pages/settings-web-app-manifest.php:652
+#: includes/admin/pages/settings-web-app-manifest.php:700
+msgid "Enter Path"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:90
+msgid "Caching Strategy"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:97
+msgid "All network requests are cached by Progressify, so that your website can serve content from the browser cache if available and display requested content as fast as possible. Here you are able to manually change the caching strategy for some request types. We recommend you to set it on Network First for always showing latest version of your website while updating the cache in the background and serving the last cached response when the network request fails."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:102
+msgid "Select Caching Strategy"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:109
+msgid "Fetches from the network first and caches the response. Uses the last cached response if the network request fails."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:110
+msgid "Network-First"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:115
+msgid "Uses a cached response if available and updates the cache in the background. Always requests an asset from the network, using bandwidth."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:116
+msgid "Stale While Revalidate"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:121
+msgid "Uses a cached response first. If unavailable, fetches from the network and caches the response."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:122
+msgid "Cache-First"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:127
+msgid "Does not cache anything. Always uses the network and passes the response to the browser."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:128
+msgid "Network-Only"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:133
+msgid "Always uses a pre-populated cached response, never requesting from the network. Updates only when cache settings change or cache expires."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:134
+msgid "Cache-Only"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:140
+msgid "Cache Expiration Time"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:147
+msgid "Define how many days should cached content be remained in the browser cache storage. We recommend you to leave it on default as browser cache is updated automatically if your caching strategy is StaleWhileRevalidate but if you are using CacheFirst strategy, then lower expiration times might be a right choice."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:151
+msgid "Enter Cache Expiration Time"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:175
+msgid "Offline Capabilities"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:178
+msgid "Improve your web app's offline use with features like offline forms and notifications to ensure a smooth experience without internet."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:190
+msgid "Offline Notification"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:197
+msgid "A live reconnecting notification for your users when they go offline or their connection interrupts on your website."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:202
+msgid "Display a live reconnecting notification if connection interrupts."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:220
+msgid "Offline Forms"
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:227
+msgid "Allow users to submit forms offline with their consent. Submissions are saved locally and processed automatically when they reconnect to the internet."
+msgstr ""
+
+#: includes/admin/pages/settings-offline-usage.php:232
+msgid "Allow users to submit forms offline and process when reconnected."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:19
+msgid "Subscription Controls"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:22
+msgid "Controls how users are invited to enable push notifications and manage their subscription."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:33
+msgid "Notification Prompt"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:40
+msgid "The push notifications prompt is nice simple prompt with your website logo and a message that will ask your users to subscribe push notifications on your website."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:45
+msgid "Prompts users with a notification to enable push notifications on your website."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:63
+msgid "Prompt Message"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:70
+msgid "Enter the message you want to show your users on push prompt."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:74
+msgid "Enter Message"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:85
+msgid "Choose how many days to wait to show push notification prompt again if it was dismissed."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:97
+msgid "Notification Button"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:104
+msgid "Push notifications button is a custom subscribe button on your site that boosts opt-in rate and lets users control when to subscribe or unsubscribe."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:109
+msgid "Adds a floating notification subscription button with bell icon."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:125
+#: includes/admin/pages/settings-ui-components.php:1009
+msgid "Button Position"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:132
+msgid "Select position of your push notifications button on your website."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:137
+#: includes/admin/pages/settings-ui-components.php:1021
+msgid "Select Button Position"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:139
+#: includes/admin/pages/settings-ui-components.php:1023
+msgid "Bottom Right"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:140
+#: includes/admin/pages/settings-ui-components.php:1024
+msgid "Bottom Left"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:141
+#: includes/admin/pages/settings-ui-components.php:1025
+msgid "Top Right"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:142
+#: includes/admin/pages/settings-ui-components.php:1026
+msgid "Top Left"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:147
+msgid "Button Behavior"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:154
+msgid "Select behavior of your push notifications button after users subscribe for push notifications."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:159
+msgid "Select Button Behavior"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:166
+msgid "Keep shown after user subscribes for notifications, allowing them to unsubscribe by clicking on the button again."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:167
+msgid "Keep Shown After Subscription"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:172
+msgid "Hide after user subscribes for notifications. Users will still be able to unsubscribe from browser settings."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:173
+msgid "Hide After Subscription"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:180
+msgid "Logged In Users Only"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:187
+msgid "This option restricts the visibility of subscription controls to logged in users only. This is particularly useful for membership sites or platforms where notifications are relevant only to authenticated users."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:194
+msgid "Show subscription controls for logged in users only."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:210
+msgid "Automated Notifications"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:213
+msgid "Automation sends predefined push notifications automatically on events like new post publishing to re-engage users and boost conversion."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:223
+msgid "Welcome Notification"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:230
+msgid "Sends automatic notification to subscribers as soon as they subscribe and welcomes them with a warm message."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:235
+msgid "Sends welcome notification to subscribers as soon as they subscribe."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:250
+msgid "New Content"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:257
+msgid "Sends automatic notification to website users when new content is published. Notification will include content title, text and featured image."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:262
+msgid "Sends notification to users when new content is published."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:281
+msgid "Post Types"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:288
+msgid "Select supported post types for new content published notification."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:293
+msgid "Select Post Types"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:309
+msgid "New Comment"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:316
+msgid "Sends automatic notification to users when a new comment or reply is posted where they have commented. Note that it will only work if you have enabled native WordPress comments on posts."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:321
+msgid "Notifies users of new comments or replies on threads they've participated in."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:340
+msgid "WooCommerce Price Drop"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:347
+msgid "Sends automatic notification to website users when the product price drops. Notification will include product title and featured image."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:352
+msgid "Sends notification to users when the product price drops."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:369
+msgid "WooCommerce Sale Price"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:376
+msgid "Sends automatic notification to website users when the sale price is added to the product. Notification will include product title and featured image."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:381
+msgid "Sends notification to users when sale price is added to product."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:398
+msgid "WooCommerce Back In Stock"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:405
+msgid "Sends automatic notification to website users when the product is back in stock. Notification will include product title and featured image."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:410
+msgid "Sends notification to users when product is back in stock."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:427
+msgid "WooCommerce Order Status Update"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:434
+msgid "Sends automatic notification to website users when the order status is updated. Notification will include what status change details."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:439
+msgid "Sends notification to users when the order status is updated."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:456
+msgid "WooCommerce New Order"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:463
+msgid "Sends automatic notification to admins when new order is placed. Notification will include order details."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:468
+msgid "Sends notification to admins when new order is placed."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:485
+msgid "WooCommerce Low Stock"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:492
+msgid "Sends automatic notification to admins when a product is low in stock. Notification will include product details."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:497
+msgid "Sends notification to admins when a product is low in stock."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:516
+msgid "BuddyPress Member Mention"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:523
+msgid "Sends automatic notification to users when a member mentions someone in an update @username."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:528
+msgid "Sends notification to users when they are mentioned by a member."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:545
+msgid "BuddyPress Member Reply"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:552
+msgid "Sends automatic notification to users when a member replies to an update or comment."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:557
+msgid "Sends notification to users when a member replies."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:574
+msgid "BuddyPress New Message"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:581
+msgid "Sends automatic notification to users when a new message is received in their DMs."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:586
+msgid "Sends notification to users when a new message is received."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:603
+msgid "BuddyPress Friend Request"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:610
+msgid "Sends automatic notification to users when a new friend request is received."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:615
+msgid "Sends notification to users when a new friend request is received."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:632
+msgid "BuddyPress Friend Accepted"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:639
+msgid "Sends automatic notification to users when the friend request is accepted."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:644
+msgid "Sends notification to users when the friend request is accepted."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:663
+msgid "FluentCommunity New Post"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:670
+msgid "Sends automatic notification to space members when a new post is created."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:675
+msgid "Sends notification to space members when a new post is created."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:692
+msgid "FluentCommunity New Comment"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:699
+msgid "Sends automatic notification to space members when a new comment is added on a post."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:704
+msgid "Sends notification to space members when a new comment is posted."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:739
+msgid "Server Configuration"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:742
+msgid "Configure your self-hosted notifications service to optimize performance and manage server resources."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:750
+msgid "Time To Live (TTL)"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:757
+msgid "Time To Live (TTL, in seconds) is how long a push message is retained by the push service (eg. Mozilla) in case the user's browser is not yet accessible (eg. is not connected). You may want to use a very long time for important notifications. The default TTL is 4 weeks. However, if you send multiple nonessential notifications, set a TTL of 0: the push notification will be delivered only if the user is currently connected. In other cases, you should use a minimum of one day if your users have multiple time zones, and if they don't several hours will suffice."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:761
+msgid "Enter Time To Live"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:765
+msgid "Batch Size"
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:772
+msgid "If you send a lot of notifications at a time, you may get memory overflows. In order to fix this, Progressify sends notifications in batches. The default size is 1000. Depending on your server configuration (memory), you may want to decrease this number. Higher values require a longer script execution time."
+msgstr ""
+
+#: includes/admin/pages/settings-push-notifications.php:776
+msgid "Enter Batch Size"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:18
+#: includes/admin/pages/settings-web-app-manifest.php:223
 msgid "Navigation"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:229
+#: includes/admin/pages/settings-ui-components.php:21
+msgid "Navigation features improve how users move through your site, making it easier to access key pages and understand their current location."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:32
+msgid "Navigation Tab Bar"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:39
+msgid "Navigation tab bar gives an app-like feel by adding a bottom tabbed menu on your web app when viewed on mobile devices."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:44
+msgid "Add sticky navigation tab bar with navigation items."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:63
+msgid "Navigation Items"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:70
+msgid "Add items to the navigation tab bar by selecting the icon, label and the page."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:79
+#: includes/admin/pages/settings-ui-components.php:527
+#: includes/admin/pages/settings-web-app-manifest.php:88
+msgid "Icon"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:493
+#: includes/admin/pages/settings-ui-components.php:532
+msgid "Enter Label"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:519
+#: includes/admin/pages/settings-ui-components.php:553
+msgid "Add Navigation Item"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:564
+msgid "Scroll Progress Bar"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:571
+msgid "Scroll Progress Bar feature creates a progress bar on top of the page that indicates the scroll progress percentage of the page."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:576
+msgid "Displays a top bar indicating the scroll progress of the page."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:598
+msgid "Visual Modes"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:601
+msgid "Visual mode features adjust the appearance of your site to improve readability, comfort, and usability across different conditions."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:612
+msgid "Dark Mode"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:619
+msgid "Dark mode adds a switch to your website, allowing users to toggle to a dark version. It can also auto-enable if the user's device is set to Dark Mode or has a low battery, helping save energy."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:624
+msgid "Add a toggle to switch between light and dark themes."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:642
+msgid "Switch Button Type"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:649
+msgid "Select type of your dark mode switch button."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:654
+msgid "Select Switch Button Type"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:657
+msgid "Menu Switch"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:658
+msgid "Floating Button"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:664
+msgid "OS Aware Dark Mode"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:671
+msgid "OS aware dark mode automatically switches your website to a dark mode if your user's device OS theme preference is set to Dark in display settings."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:680
+msgid "Auto-enable Dark Mode if the user's device is set to Dark Mode."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:686
+msgid "Battery Low Dark Mode"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:693
+msgid "Battery low dark mode automatically switches your website to a dark mode if your user's device battery level is less than 10%, thus saving their battery from draining fast."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:702
+msgid "Auto-enable Dark Mode if your user's device battery level is low."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:712
+msgid "Inactive Blur"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:719
+msgid "Inactive Blur feature blurs the website when it's not focused, so when the user switches to another tab in browser or will minimize your website as a background task your website will be blurred."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:724
+msgid "Blurs the website preview when it's not focused."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:748
+msgid "Refresh Interactions"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:751
+msgid "Refresh interaction features allow users to reload content using natural gestures, creating a smoother mobile experience."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:762
+msgid "Pull Down Refresh"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:769
+msgid "Pull down refresh touchscreen gesture allows your users to drag the screen and then release it, as a signal to the application to refresh contents of your web app."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:774
+msgid "Refreshes page when pulling down from top on touchscreen devices."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:791
+msgid "Shake Refresh"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:798
+msgid "Shake refresh gesture brings amazing UX experience to your users by simply shaking phone as a signal to your web application to refresh the contents of the screen."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:803
+msgid "Refreshes page when the device is shaken."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:827
+msgid "System Feedback"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:830
+msgid "System feedback features provide visual cues that show loading states and responses to user actions without disrupting the experience."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:840
+msgid "Page Loader"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:847
+msgid "Page Loader feature gives you ability to show a nice page loader animation between page loadings. Page Loader appears at the start of page load and disappears after it is fully loaded."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:852
+msgid "Shows a page loader animation during page loads."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:868
+msgid "Page Loader Type"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:875
+msgid "Select the type of page loader you want on your website."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:880
+msgid "Select Page Loader Type"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:887
+msgid "Your PWA icon (your website logo) bounces in the middle of the screen, providing a simple and recognizable loading animation."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:888
+msgid "Default"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:893
+msgid "Shows a skeleton loading screen, providing a placeholder layout that mimics the structure of the content being loaded, enhancing perceived performance."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:894
+msgid "Skeleton"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:899
+msgid "Displays spinning circles as the loading animation, indicating that the page is loading with a familiar, straightforward visual."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:900
+msgid "Spinner"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:905
+msgid "Features a flying man icon moving across a yellow background, offering a fun and playful loading experience that entertains users while they wait."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:906
+msgid "Redirect"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:911
+msgid "Displays the loading percentage and a progress bar, giving users a clear and precise indication of the page loading progress."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:912
+msgid "Percent"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:917
+msgid "Smooth transition with fade in and fade out effects, creating a seamless and visually appealing loading experience."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:928
+msgid "Toast Messages"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:935
+msgid "Toast messages provide simple feedback about an operation in a small popup. It only fills the amount of space required for the message and the current activity remains visible and interactive. Toasts automatically disappear after a timeout."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:940
+msgid "Shows brief feedback in a small popup that automatically disappears after a timeout."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:967
+msgid "User Actions"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:970
+msgid "User action features add quick ways for users to interact with content, such as sharing or triggering common actions."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:980
+msgid "Share Button"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:987
+msgid "Share Button feature enables a floating button that uses the Web Share API, allowing users to share your content through their device's native sharing options."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:992
+msgid "Shows a floating share button using the Web Share API."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:1016
+msgid "Select position of your share button on your website."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:1043
+msgid "PWA Custom CSS and JS"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:1046
+msgid "PWA Custom CSS and JS let you apply styles and scripts only in PWA mode. These changes won't affect the site when viewed in a regular browser."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:1055
+msgid "PWA Custom CSS"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:1062
+msgid "Apply custom stylings (CSS) to your PWA."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:1073
+msgid "PWA Custom JS"
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:1080
+msgid "Apply custom scriptings (JS) to your PWA."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:22
+msgid "App Identity"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:25
+msgid "Set your app's core identifiers including its name, short name, icon, description, and categories that represent it across devices and platforms."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:37
+msgid "Dynamic Manifest"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:44
+msgid "The Dynamic Manifest option makes each page individually installable by automatically pulling app details (name, description, URL, screenshots, and more) from the current page. This only applies to individual pages - homepage values come from settings below. Most users should keep this disabled unless they specifically need different app identities per page."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:49
+msgid "Makes each page individually installable by pulling app details from the current page."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:64
+#: includes/admin/pages/settings-web-app-manifest.php:691
+msgid "App Icon"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:71
+msgid "Upload an icon representing your app, used for home screen and app listings. Ideally your web app icon should be the logo of your website."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:105
+msgid "App Screenshots"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:112
+msgid "Upload screenshots of your app to showcase its features and user interface in app stores. By default, we auto-generate one mobile and one desktop version screenshot of your homepage, but you can add up to 5 screenshots of different screens and sizes."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:128
+msgid "Drop your screenshots here or"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:131
+msgid "browse"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:135
+msgid "Select up to 5 screenshots."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:143
+msgid "App Name"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:150
+msgid "Specify the full name of your web application, typically matching your business or service name."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:154
+msgid "Enter App Name"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:159
+msgid "Short Name"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:166
+msgid "Provide a brief version (up to 30 characters) of your app’s name for display on home screens and dashboards."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:170
+msgid "Enter Short Name"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:175
+msgid "Description"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:182
+msgid "Enter a concise summary of your app's purpose and main features."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:186
+msgid "Enter Description"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:192
+msgid "Categories"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:199
+msgid "The categories describe the expected application categories to which the web application belongs. It's used as a hint to catalogs or store listing web applications. We recommend not to choose more than 3 categories."
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:204
+msgid "Select Categories"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:208
+msgid "Books"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:209
+msgid "Business"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:210
+msgid "Education"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:211
+msgid "Entertainment"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:212
+msgid "Finance"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:213
+msgid "Fitness"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:214
+msgid "Food"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:215
+msgid "Games"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:216
+msgid "Government"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:217
+msgid "Health"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:218
+msgid "Kids"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:219
+msgid "Lifestyle"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:220
+msgid "Magazines"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:221
+msgid "Medical"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:222
+msgid "Music"
+msgstr ""
+
+#: includes/admin/pages/settings-web-app-manifest.php:224
 msgid "News"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:230
+#: includes/admin/pages/settings-web-app-manifest.php:225
 msgid "Personalization"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:231
+#: includes/admin/pages/settings-web-app-manifest.php:226
 msgid "Photo"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:232
+#: includes/admin/pages/settings-web-app-manifest.php:227
 msgid "Politics"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:233
+#: includes/admin/pages/settings-web-app-manifest.php:228
 msgid "Productivity"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:234
+#: includes/admin/pages/settings-web-app-manifest.php:229
 msgid "Security"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:235
+#: includes/admin/pages/settings-web-app-manifest.php:230
 msgid "Shopping"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:236
+#: includes/admin/pages/settings-web-app-manifest.php:231
 msgid "Social"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:237
+#: includes/admin/pages/settings-web-app-manifest.php:232
 msgid "Sports"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:238
+#: includes/admin/pages/settings-web-app-manifest.php:233
 msgid "Travel"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:239
+#: includes/admin/pages/settings-web-app-manifest.php:234
 msgid "Utilities"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:240
+#: includes/admin/pages/settings-web-app-manifest.php:235
 msgid "Weather"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:258
+#: includes/admin/pages/settings-web-app-manifest.php:261
 msgid "Display Settings"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:261
+#: includes/admin/pages/settings-web-app-manifest.php:264
 msgid "Adjust how your app looks and functions on user screens by setting the startup page, display layout, and screen orientation."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:270
+#: includes/admin/pages/settings-web-app-manifest.php:273
 msgid "Start Page Path"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:277
+#: includes/admin/pages/settings-web-app-manifest.php:280
 msgid "Set the initial page path that loads when your app is launched from the home screen. In normal cases it should be your homepage, so just a slash - /."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:290
+#: includes/admin/pages/settings-web-app-manifest.php:292
 msgid "Display Mode"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:297
+#: includes/admin/pages/settings-web-app-manifest.php:299
 msgid "Choose how your app displays. We recommend choosing \"Standalone\", as it provides a native app feeling."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:302
+#: includes/admin/pages/settings-web-app-manifest.php:304
 msgid "Select Display Mode"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:309
-msgid "Opens the app in a separate window for a native app experience."
+#: includes/admin/pages/settings-web-app-manifest.php:311
+msgid "Opens in a separate window for a native app experience."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:310
+#: includes/admin/pages/settings-web-app-manifest.php:312
 msgid "Standalone"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:315
-msgid "Expands the app to cover the entire screen, hiding browser UI."
+#: includes/admin/pages/settings-web-app-manifest.php:317
+msgid "Expands to cover the entire screen, hiding browser UI."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:316
+#: includes/admin/pages/settings-web-app-manifest.php:318
 msgid "Fullscreen"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:321
-msgid "Displays the app with minimal browser UI for a cleaner interface."
+#: includes/admin/pages/settings-web-app-manifest.php:323
+msgid "Displays with minimal browser UI for a cleaner interface."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:322
+#: includes/admin/pages/settings-web-app-manifest.php:324
 msgid "Minimal UI"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:329
+#: includes/admin/pages/settings-web-app-manifest.php:330
 msgid "Orientation"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:336
+#: includes/admin/pages/settings-web-app-manifest.php:337
 msgid "Select the preferred screen orientation. We recommend choosing \"Portrait\", as it provides a more native app feeling."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:341
+#: includes/admin/pages/settings-web-app-manifest.php:342
 msgid "Select Orientation"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:348
+#: includes/admin/pages/settings-web-app-manifest.php:349
 msgid "The app displays in portrait mode, with the screen height greater than the width."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:349
+#: includes/admin/pages/settings-web-app-manifest.php:350
 msgid "Portrait"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:354
+#: includes/admin/pages/settings-web-app-manifest.php:355
 msgid "The app displays in landscape mode, with the screen width greater than the height."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:355
+#: includes/admin/pages/settings-web-app-manifest.php:356
 msgid "Landscape"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:360
+#: includes/admin/pages/settings-web-app-manifest.php:361
 msgid "The app displays in both portrait and landscape modes."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:361
+#: includes/admin/pages/settings-web-app-manifest.php:362
 msgid "Both"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:371
+#: includes/admin/pages/settings-web-app-manifest.php:371
 msgid "Orientation Lock"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:378
+#: includes/admin/pages/settings-web-app-manifest.php:378
 msgid "Lock the orientation of your app to prevent users from rotating their device."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:383
+#: includes/admin/pages/settings-web-app-manifest.php:383
 msgid "Lock the orientation of your website to prevent users from rotating the contents."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:408
+#: includes/admin/pages/settings-web-app-manifest.php:410
 msgid "Appearance"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:411
+#: includes/admin/pages/settings-web-app-manifest.php:413
 msgid "Change your app's visual elements like theme and background colors to improve the interface and match your branding."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:421
+#: includes/admin/pages/settings-web-app-manifest.php:423
 msgid "iOS Status Bar Style"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:428
+#: includes/admin/pages/settings-web-app-manifest.php:430
 msgid "Specify the style of the status bar for your app on iOS devices."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:433
+#: includes/admin/pages/settings-web-app-manifest.php:435
 msgid "Select iOS Status Bar Style"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:436
+#: includes/admin/pages/settings-web-app-manifest.php:438
 msgid "White bar with black text"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:437
+#: includes/admin/pages/settings-web-app-manifest.php:439
 msgid "Black bar with white text"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:438
+#: includes/admin/pages/settings-web-app-manifest.php:440
 msgid "Transparent bar with white text"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:446
-#: admin/pages/webAppManifest.php:457
+#: includes/admin/pages/settings-web-app-manifest.php:447
+#: includes/admin/pages/settings-web-app-manifest.php:458
 msgid "Theme Color"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:453
+#: includes/admin/pages/settings-web-app-manifest.php:454
 msgid "Define the primary color theme for the browser's toolbar and app's header. It should be the same as the main color palette of your website."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:463
-#: admin/pages/webAppManifest.php:474
+#: includes/admin/pages/settings-web-app-manifest.php:463
+#: includes/admin/pages/settings-web-app-manifest.php:474
 msgid "Background Color"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:470
+#: includes/admin/pages/settings-web-app-manifest.php:470
 msgid "Choose a background color that displays during app startup and loading. It should be the same as the background color of your website."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:490
+#: includes/admin/pages/settings-web-app-manifest.php:492
 msgid "Advanced Features"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:493
+#: includes/admin/pages/settings-web-app-manifest.php:495
 msgid "Add advanced features to your app such as age ratings, related apps, and customizable shortcuts to different functions."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:503
+#: includes/admin/pages/settings-web-app-manifest.php:505
 msgid "IARC Rating ID"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:510
+#: includes/admin/pages/settings-web-app-manifest.php:512
 msgid "International Age Rating Coalition (IARC) certification number, which helps classify your appropriate age group for your app."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:514
+#: includes/admin/pages/settings-web-app-manifest.php:516
 msgid "Enter IARC Rating ID"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:522
+#: includes/admin/pages/settings-web-app-manifest.php:524
 msgid "Related Applications"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:529
+#: includes/admin/pages/settings-web-app-manifest.php:531
 msgid "Related application option gives you the ability to list your native applications related to your web app, for cross-promotion or additional functionality. So if you will relate your native application to your PWA, the browser will prompt the user with your native app instead of the PWA web app. If you don't have a native application for your web app, you can request them by clicking the \"Generate Mobile Apps\" button on the header or navigation menu."
 msgstr ""
 
 #. translators: %1$s: opening anchor tag, %2$s: closing anchor tag.
-#: admin/pages/webAppManifest.php:535
+#: includes/admin/pages/settings-web-app-manifest.php:537
 #, php-format
-msgid "Don't have native apps? You can %1$sgenerate mobile apps%2$s now."
+msgid "Don't have native apps? You can %1$sget mobile apps%2$s now."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:543
-#: admin/pages/webAppManifest.php:586
+#: includes/admin/pages/settings-web-app-manifest.php:545
+#: includes/admin/pages/settings-web-app-manifest.php:588
 msgid "Select Platform"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:548
+#: includes/admin/pages/settings-web-app-manifest.php:550
 msgid "iOS"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:551
+#: includes/admin/pages/settings-web-app-manifest.php:553
 msgid "Windows"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:556
-#: admin/pages/webAppManifest.php:589
+#: includes/admin/pages/settings-web-app-manifest.php:558
+#: includes/admin/pages/settings-web-app-manifest.php:591
 msgid "Enter App ID"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:579
-#: admin/pages/webAppManifest.php:607
+#: includes/admin/pages/settings-web-app-manifest.php:581
+#: includes/admin/pages/settings-web-app-manifest.php:609
 msgid "Add Related Application"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:618
+#: includes/admin/pages/settings-web-app-manifest.php:619
 msgid "App Shortcuts"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:625
+#: includes/admin/pages/settings-web-app-manifest.php:626
 msgid "App shortcuts help users quickly start common or recommended tasks within your web app. Easy access to those tasks from anywhere the app icon is displayed will enhance users productivity as well as increase their engagement with the web app. The app shortcuts menu is invoked by right-clicking the app icon in the taskbar (Windows) or dock (macOS) on the user's desktop, or long pressing the app's launcher icon on Android."
 msgstr ""
 
-#: admin/pages/webAppManifest.php:642
+#: includes/admin/pages/settings-web-app-manifest.php:643
 msgid "App Shortcut Icon"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:646
-#: admin/pages/webAppManifest.php:694
+#: includes/admin/pages/settings-web-app-manifest.php:647
+#: includes/admin/pages/settings-web-app-manifest.php:695
 msgid "Enter Shortcut Name"
 msgstr ""
 
-#: admin/pages/webAppManifest.php:675
-#: admin/pages/webAppManifest.php:718
+#: includes/admin/pages/settings-web-app-manifest.php:676
+#: includes/admin/pages/settings-web-app-manifest.php:719
 msgid "Add App Shortcut"
 msgstr ""
 
-#: admin/templates/header.php:25
-msgid "Search"
+#: includes/admin/pages/settings.php:18
+msgid "Web App Manifest"
 msgstr ""
 
-#: admin/templates/header.php:36
-msgid "Android and iOS Apps"
+#: includes/admin/pages/settings.php:26
+msgid "Installation"
 msgstr ""
 
-#: admin/templates/header.php:41
-msgid "Pro Plan"
+#: includes/admin/pages/settings.php:38
+msgid "Offline Usage"
 msgstr ""
 
-#: admin/templates/header.php:53
-msgid "No Results"
+#: includes/admin/pages/settings.php:47
+msgid "UI Components"
 msgstr ""
 
-#: admin/templates/sidebar.php:46
-msgid "Get Mobile Apps"
+#: includes/admin/pages/settings.php:53
+msgid "App Capabilities"
 msgstr ""
 
-#: admin/templates/sidebar.php:62
-msgid "Upgrade to "
+#: includes/admin/pages/settings.php:60
+#: assets/js/pushPrompt__premium_only.js:255
+msgid "Push Notifications"
 msgstr ""
 
-#: admin/templates/sidebar.php:79
-msgid "Account"
+#: includes/modules/Dashboard.php:280
+msgid "Get Android and iOS mobile apps"
 msgstr ""
 
-#: admin/templates/sidebar.php:91
-msgid "Get Support"
-msgstr ""
-
-#: admin/templates/sidebar.php:93
-msgid "Contact Us"
-msgstr ""
-
-#: admin/templates/sidebar.php:104
-msgid "What's New"
-msgstr ""
-
-#: frontend/partials/offlinefallbackpage.php:16
-#: frontend/partials/offlinefallbackpage.php:22
-msgid "You're Offline"
-msgstr ""
-
-#: frontend/partials/offlinefallbackpage.php:24
-msgid "It looks like you lost your internet connection. Please check your connection to reconnect."
-msgstr ""
-
-#: frontend/partials/offlinefallbackpage.php:34
-msgid "Reconnect"
-msgstr ""
-
-#: modules/Dashboard.php:262
-msgid "Generate Android and iOS mobile apps"
-msgstr ""
-
-#: modules/Dashboard.php:272
+#: includes/modules/Dashboard.php:287
 msgid "Enable secure HTTPS on your server"
 msgstr ""
 
-#: modules/Dashboard.php:275
+#: includes/modules/Dashboard.php:289
 msgid "It appears you do not have a secure HTTPS server and PWA requires HTTPS connection to function correctly. Please set up it on your server or contact to your hosting provider to enable it for you."
 msgstr ""
 
-#: modules/Dashboard.php:281
+#: includes/modules/Dashboard.php:294
 msgid "Upload or select your PWA App Icon"
 msgstr ""
 
-#: modules/Dashboard.php:290
-msgid "Define your PWA web app Name"
+#: includes/modules/Dashboard.php:301
+msgid "Define your PWA App Name"
 msgstr ""
 
-#: modules/Dashboard.php:299
-msgid "Define your PWA web app Short Name"
+#: includes/modules/Dashboard.php:308
+msgid "Generate PWA Assets (Maskable Icon, Splash Screens, QR Installation)"
 msgstr ""
 
-#: modules/Dashboard.php:308
+#: includes/modules/Dashboard.php:311
+msgid "It appears PWA assets are not generated. Please go to the Web App Manifest settings and choose App Icon and Background Color so that Progressify will try to re-generate your PWA assets."
+msgstr ""
+
+#: includes/modules/Dashboard.php:316
+msgid "Generate ServiceWorker and make it accessible"
+msgstr ""
+
+#: includes/modules/Dashboard.php:319
+msgid "It appears the ServiceWorker is not generated and accessible. Please go to the settings and Progressify will automatically try to re-generate ServiceWorker."
+msgstr ""
+
+#: includes/modules/Dashboard.php:324
 msgid "Choose your PWA web app categories"
 msgstr ""
 
-#: modules/Dashboard.php:317
-msgid "Add Shortcuts to your PWA web app"
+#: includes/modules/Dashboard.php:330
+msgid "Enable one of the Installation Prompts"
 msgstr ""
 
-#: modules/Dashboard.php:326
-msgid "Enable PWA Installation Prompts"
+#: includes/modules/Dashboard.php:337
+msgid "Enable Push Notification Prompt or Button"
 msgstr ""
 
-#: modules/Dashboard.php:334
-msgid "Enable one of the PWA Installation Overlays"
-msgstr ""
-
-#: modules/Dashboard.php:343
-msgid "Enable Offline Cache for your PWA"
-msgstr ""
-
-#: modules/Dashboard.php:352
-msgid "Enable Advanced Web Capabilities for your PWA"
-msgstr ""
-
-#: modules/Dashboard.php:361
-msgid "Enable the Background Sync feature"
-msgstr ""
-
-#: modules/Dashboard.php:370
-msgid "Enable the Periodic Background Sync feature"
-msgstr ""
-
-#: modules/Dashboard.php:379
-msgid "Enable Push Notifications Prompt or Button"
-msgstr ""
-
-#: modules/PushNotifications.php:597
+#: includes/modules/PushNotifications.php:657
 msgid "Welcome to Notifications!"
 msgstr ""
 
-#: modules/PushNotifications.php:598
+#: includes/modules/PushNotifications.php:658
 msgid "Thank you for subscribing. You’ll now receive important updates from us."
 msgstr ""
 
 #. translators: %1$d - number of sent notifications, %2$d - total number of recipients, %3$d - number of failed notifications
-#: modules/PushNotifications.php:865
+#: includes/modules/PushNotifications.php:926
 #, php-format
 msgid "The notification was sent to %1$d out of %2$d recipients, with %3$d failure."
 msgstr ""
 
-#: modules/PushNotifications.php:876
-#: admin/assets/js/_src/modules/modalPushNotifications.js:52
+#: includes/modules/PushNotifications.php:937
+#: includes/admin/_src/js/modules/pushModal.js:51
 msgid "Sending failed. There was an error on server."
 msgstr ""
 
 #. translators: %1$s - post type label, %2$s - post title
-#: modules/PushNotifications.php:898
+#: includes/modules/PushNotifications.php:959
 #, php-format
 msgid "New %1$s - %2$s"
 msgstr ""
 
 #. translators: %1$s - post title
-#: modules/PushNotifications.php:924
+#: includes/modules/PushNotifications.php:985
 #, php-format
 msgid "Price Drop - %1$s"
 msgstr ""
 
 #. translators: %1$s - regular price, %2$s - dropped price
-#: modules/PushNotifications.php:926
+#: includes/modules/PushNotifications.php:987
 #, php-format
 msgid "Price dropped from %1$s to %2$s"
 msgstr ""
 
 #. translators: %1$s - post title
-#: modules/PushNotifications.php:931
+#: includes/modules/PushNotifications.php:993
 #, php-format
 msgid "New Sale Price - %1$s"
 msgstr ""
 
 #. translators: %1$s - sale price
-#: modules/PushNotifications.php:933
+#: includes/modules/PushNotifications.php:995
 #, php-format
 msgid "New Sale Price: %1$s"
 msgstr ""
 
 #. translators: %1$s - post title
-#: modules/PushNotifications.php:938
+#: includes/modules/PushNotifications.php:1001
 #, php-format
 msgid "Back In Stock - %1$s"
 msgstr ""
 
 #. translators: %1$s - post title
-#: modules/PushNotifications.php:940
+#: includes/modules/PushNotifications.php:1003
 #, php-format
 msgid "%1$s is now back in stock"
 msgstr ""
 
-#: modules/PushNotifications.php:1021
+#: includes/modules/PushNotifications.php:1084
 msgid "Your Order Status Updated"
 msgstr ""
 
 #. translators: %1$s - order ID, %2$s - old status, %3$s - new status
-#: modules/PushNotifications.php:1023
+#: includes/modules/PushNotifications.php:1086
 #, php-format
 msgid "Your order (ID %1$s) status has updated from %2$s to %3$s. Click on this notification to see the order."
 msgstr ""
 
 #. translators: %1$s - comment author
-#: modules/PushNotifications.php:1073
+#: includes/modules/PushNotifications.php:1136
 #, php-format
 msgid "New Comment By %1$s"
 msgstr ""
 
 #. translators: %1$s - order number
-#: modules/PushNotifications.php:1119
+#: includes/modules/PushNotifications.php:1182
 #, php-format
 msgid "New Order #%1$s"
 msgstr ""
 
 #. translators: %1$s - customer name, %2$s - currency symbol, %3$s - order total, %4$s - items count
-#: modules/PushNotifications.php:1121
+#: includes/modules/PushNotifications.php:1184
 #, php-format
 msgid "New order from %1$s for %2$s%3$s (%4$d items)"
 msgstr ""
 
 #. translators: %1$s - product name
-#: modules/PushNotifications.php:1194
+#: includes/modules/PushNotifications.php:1257
 #, php-format
 msgid "Low Stock Alert: %1$s"
 msgstr ""
 
 #. translators: %1$s - stock level, %2$s - threshold, %3$s - stock status, %4$s - SKU
-#: modules/PushNotifications.php:1196
+#: includes/modules/PushNotifications.php:1259
 #, php-format
 msgid "Stock level: %1$d (Threshold: %2$d)%3$s. SKU: %4$s"
 msgstr ""
 
 #. translators: %1$s - mentioner name, %2$s - activity type
-#: modules/PushNotifications.php:1222
+#: includes/modules/PushNotifications.php:1285
 #, php-format
 msgid "%1$s has just mentioned you in a %2$s"
 msgstr ""
 
 #. translators: %1$s - mentioner name, %2$s - activity type
-#: modules/PushNotifications.php:1222
+#: includes/modules/PushNotifications.php:1285
 msgid "comment"
 msgstr ""
 
 #. translators: %1$s - mentioner name, %2$s - activity type
-#: modules/PushNotifications.php:1222
+#: includes/modules/PushNotifications.php:1285
 msgid "update"
 msgstr ""
 
 #. translators: %1$s - mentioner name
-#: modules/PushNotifications.php:1226
+#: includes/modules/PushNotifications.php:1289
 #, php-format
 msgid "New mention from %1$s"
 msgstr ""
 
 #. translators: %1$s - commenter name
-#: modules/PushNotifications.php:1251
+#: includes/modules/PushNotifications.php:1314
 #, php-format
 msgid "New comment from %1$s"
 msgstr ""
 
 #. translators: %1$s - commenter name
-#: modules/PushNotifications.php:1253
+#: includes/modules/PushNotifications.php:1316
 #, php-format
 msgid "%1$s has just commented on your post."
 msgstr ""
 
 #. translators: %1$s - replyer name
-#: modules/PushNotifications.php:1277
+#: includes/modules/PushNotifications.php:1340
 #, php-format
 msgid "New reply from %1$s"
 msgstr ""
 
 #. translators: %1$s - replyer name
-#: modules/PushNotifications.php:1279
+#: includes/modules/PushNotifications.php:1342
 #, php-format
 msgid "%1$s has just replied to you."
 msgstr ""
 
 #. translators: %1$s - sender name
-#: modules/PushNotifications.php:1307
+#: includes/modules/PushNotifications.php:1370
 #, php-format
 msgid "New message from %1$s"
 msgstr ""
 
 #. translators: %1$s - sender name
-#: modules/PushNotifications.php:1334
+#: includes/modules/PushNotifications.php:1397
 #, php-format
 msgid "New friend request from %1$s"
 msgstr ""
 
 #. translators: %1$s - sender name
-#: modules/PushNotifications.php:1336
+#: includes/modules/PushNotifications.php:1399
 #, php-format
 msgid "%1$s has just sent you a friend request."
 msgstr ""
 
 #. translators: %1$s - friend name
-#: modules/PushNotifications.php:1362
+#: includes/modules/PushNotifications.php:1425
 msgid "Friend request accepted"
 msgstr ""
 
 #. translators: %1$s - friend name
-#: modules/PushNotifications.php:1364
+#: includes/modules/PushNotifications.php:1427
 #, php-format
 msgid "%1$s has just accepted your friend request."
 msgstr ""
 
 #. translators: %1$s - post author name
-#: modules/PushNotifications.php:1429
+#: includes/modules/PushNotifications.php:1492
 #, php-format
 msgid "New Post by %1$s"
 msgstr ""
 
 #. translators: %1$s - comment author display name
-#: modules/PushNotifications.php:1514
+#: includes/modules/PushNotifications.php:1577
 #, php-format
 msgid "New Reply by %1$s"
 msgstr ""
 
 #. translators: %1$s - comment author display name
-#: modules/PushNotifications.php:1517
+#: includes/modules/PushNotifications.php:1580
 #, php-format
 msgid "New Comment by %1$s"
 msgstr ""
 
-#: progressify.php:471
-msgid "Settings"
+#: includes/views/offline-fallback-page.php:16
+#: includes/views/offline-fallback-page.php:22
+msgid "You're Offline"
 msgstr ""
 
-#: admin/assets/js/admin.js:853
-#: admin/assets/js/_src/modules/settings.js:75
-msgid "Saving..."
+#: includes/views/offline-fallback-page.php:24
+msgid "It looks like you lost your internet connection. Please check your connection to reconnect."
 msgstr ""
 
-#: admin/assets/js/admin.js:853
-#: admin/assets/js/_src/modules/settings.js:75
-msgid "Changes are being saved."
+#: includes/views/offline-fallback-page.php:34
+msgid "Reconnect"
 msgstr ""
 
-#: admin/assets/js/admin.js:878
-#: admin/assets/js/_src/modules/settings.js:113
-msgid "Settings Saved"
-msgstr ""
-
-#: admin/assets/js/admin.js:878
-#: admin/assets/js/_src/modules/settings.js:113
-msgid "Changes have been saved."
-msgstr ""
-
-#: admin/assets/js/admin.js:888
-#: admin/assets/js/_src/modules/settings.js:127
-msgid "Save Failed"
-msgstr ""
-
-#: admin/assets/js/admin.js:888
-#: admin/assets/js/_src/modules/settings.js:127
-msgid "Changes have failed to be saved."
-msgstr ""
-
-#: admin/assets/js/admin.js:904
-#: admin/assets/js/_src/modules/settings.js:150
-msgid "Warning"
-msgstr ""
-
-#: admin/assets/js/admin.js:904
-#: admin/assets/js/_src/modules/settings.js:150
-msgid "Settings saved but PWA assets generation failed."
-msgstr ""
-
-#: admin/assets/js/admin.js:12251
-#: admin/assets/js/admin.js:12291
-#: admin/assets/js/admin.js:12321
-#: admin/assets/js/admin.js:12414
-#: admin/assets/js/_src/modules/pwaUsersData.js:381
-#: admin/assets/js/_src/modules/pwaUsersData.js:422
-#: admin/assets/js/_src/modules/pwaUsersData.js:456
-#: admin/assets/js/_src/modules/pwaUsersData.js:549
-msgid "PWA Installs"
-msgstr ""
-
-#: admin/assets/js/admin.js:13675
-#: admin/assets/js/_src/modules/generateMobileApps__premium_only.js:56
-msgid "Thank you for the payment! We are starting to create apps for you and will send it to you soon."
-msgstr ""
-
-#: admin/assets/js/admin.js:13691
-#: admin/assets/js/_src/modules/generateMobileApps__premium_only.js:76
-msgid "Payment failed! Please try again or contact us on support@daftplug.com"
-msgstr ""
-
-#: admin/assets/js/_src/modules/appIconUpload.js:65
-msgid "Select or upload an App Icon"
-msgstr ""
-
-#: admin/assets/js/_src/modules/appIconUpload.js:67
-msgid "Select App Icon"
-msgstr ""
-
-#: admin/assets/js/_src/modules/appScreenshotsUpload__premium_only.js:127
-msgid "Select or upload App Screenshots"
-msgstr ""
-
-#: admin/assets/js/_src/modules/appScreenshotsUpload__premium_only.js:129
-msgid "Select Screenshots"
-msgstr ""
-
-#: admin/assets/js/_src/modules/appShortcutIconUpload__premium_only.js:34
-msgid "Select or upload an App Shortcut Icon"
-msgstr ""
-
-#: admin/assets/js/_src/modules/appShortcutIconUpload__premium_only.js:36
-msgid "Select App Shortcut Icon"
-msgstr ""
-
-#: admin/assets/js/_src/modules/modalPushNotifications.js:90
-#: admin/assets/js/_src/modules/modalPushNotifications.js:102
-#: admin/assets/js/_src/modules/modalPushNotifications.js:106
-msgid "Fail"
-msgstr ""
-
-#: admin/assets/js/_src/modules/modalPushNotifications.js:90
-msgid "Notifications are not supported by your browser."
-msgstr ""
-
-#: admin/assets/js/_src/modules/modalPushNotifications.js:102
-msgid "You need to accept the notifications permission to preview."
-msgstr ""
-
-#: admin/assets/js/_src/modules/modalPushNotifications.js:106
-msgid "Push notifications are blocked by your browser."
-msgstr ""
-
-#: admin/assets/js/_src/modules/pushImageUpload__premium_only.js:66
-msgid "Select or upload a notification image"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pushImageUpload__premium_only.js:68
-msgid "Select Notification Image"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pushSubscribers.js:100
-msgid "No Subscribers"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pushSubscribers.js:103
-msgid "There are no push notification subscribers yet."
-msgstr ""
-
-#: admin/assets/js/_src/modules/pushSubscribers.js:184
-msgid "Delete"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pushSubscribers.js:235
-msgid "Are you sure you want to remove this subscriber?"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pwaScoreData.js:114
-msgid "No Action Items"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pwaScoreData.js:117
-msgid "Your PWA seems fully setup and your score is excellent."
-msgstr ""
-
-#: admin/assets/js/_src/modules/pwaScoreData.js:128
-msgid "Action Items"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pwaScoreData.js:156
-msgid "Show All"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pwaUsersData.js:344
-msgid "Your PWA hasn't been installed yet, and there are no current users. Make sure Installation Prompts are enabled to encourage users to install your web app."
-msgstr ""
-
-#: admin/assets/js/_src/modules/pwaUsersData.js:352
-msgid "Your PWA users are evenly distributed across different browsers. While we strive for broad compatibility, Chrome is recommended as the most PWA-friendly."
-msgstr ""
-
-#: admin/assets/js/_src/modules/pwaUsersData.js:355
-msgid "All"
-msgstr ""
-
-#: admin/assets/js/_src/modules/pwaUsersData.js:355
-msgid "Most"
-msgstr ""
-
-#: frontend/assets/js/frontend.js:2468
-#: frontend/assets/js/_src/components/installPrompt.js:990
-#: frontend/assets/js/_src/modules/installButton.js:32
-#: frontend/assets/js/_src/modules/installOverlayBanner.js:63
-#: frontend/assets/js/_src/modules/installOverlayCheckout__premium_only.js:62
-#: frontend/assets/js/_src/modules/installOverlayFeed__premium_only.js:83
-#: frontend/assets/js/_src/modules/installOverlayMenu__premium_only.js:94
-#: frontend/assets/js/_src/modules/installOverlaySnackbar__premium_only.js:79
-msgid "Install Web App"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:479
-msgid "Checking installation capabilities..."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:534
-msgid "Click to Install"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:538
-msgid "Tap to Install"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:693
-#: frontend/assets/js/_src/components/installPrompt.js:697
-#: frontend/assets/js/_src/components/installPrompt.js:701
-#: frontend/assets/js/_src/components/installPrompt.js:705
-#: frontend/assets/js/_src/components/installPrompt.js:726
-#: frontend/assets/js/_src/components/installPrompt.js:732
-#: frontend/assets/js/_src/components/installPrompt.js:738
-#: frontend/assets/js/_src/components/installPrompt.js:758
-#: frontend/assets/js/_src/components/installPrompt.js:763
-msgid "Tap the Menu Icon"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:693
-#: frontend/assets/js/_src/components/installPrompt.js:697
-#: frontend/assets/js/_src/components/installPrompt.js:701
-msgid "Tap the menu icon (three dots), located at the top-right of your screen."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:694
-#: frontend/assets/js/_src/components/installPrompt.js:718
-#: frontend/assets/js/_src/components/installPrompt.js:723
-#: frontend/assets/js/_src/components/installPrompt.js:729
-#: frontend/assets/js/_src/components/installPrompt.js:735
-#: frontend/assets/js/_src/components/installPrompt.js:741
-#: frontend/assets/js/_src/components/installPrompt.js:746
-msgid "Select \"Add to Home Screen\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:694
-msgid "Tap the \"Add to Home Screen\" option from the menu."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:695
-#: frontend/assets/js/_src/components/installPrompt.js:703
-#: frontend/assets/js/_src/components/installPrompt.js:719
-#: frontend/assets/js/_src/components/installPrompt.js:724
-#: frontend/assets/js/_src/components/installPrompt.js:730
-#: frontend/assets/js/_src/components/installPrompt.js:736
-#: frontend/assets/js/_src/components/installPrompt.js:742
-#: frontend/assets/js/_src/components/installPrompt.js:747
-msgid "Confirm by Tapping \"Add\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:695
-#: frontend/assets/js/_src/components/installPrompt.js:703
-msgid "Tap the \"Add\" text on the browser installation dialog."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:698
-msgid "Select \"Install\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:698
-#: frontend/assets/js/_src/components/installPrompt.js:702
-msgid "Tap the \"Install\" option from the menu."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:699
-msgid "Confirm by Tapping \"Add to Home Screen\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:699
-msgid "Tap the \"Add to Home Screen\" button on the browser installation dialog."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:702
-msgid "Select \"Home Screen\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:705
-#: frontend/assets/js/_src/components/installPrompt.js:726
-#: frontend/assets/js/_src/components/installPrompt.js:738
-msgid "Tap the menu icon (three horizontal lines) located at the bottom-right of your screen."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:706
-msgid "Select \"Add to Phone\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:706
-msgid "Tap the \"Add to Phone\" option from the menu"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:707
-msgid "Confirm by Tapping \"Install\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:707
-msgid "Tap the \"Install\" text on the browser installation dialog."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:709
-#: frontend/assets/js/_src/components/installPrompt.js:749
-#: frontend/assets/js/_src/components/installPrompt.js:768
-msgid "Copy the Page URL"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:709
-#: frontend/assets/js/_src/components/installPrompt.js:749
-#: frontend/assets/js/_src/components/installPrompt.js:768
-msgid "Click the button below to copy the page's URL."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:710
-#: frontend/assets/js/_src/components/installPrompt.js:769
-msgid "Open the Google Chrome Browser"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:710
-msgid "Launch the Google Chrome web browser from your home screen."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:711
-#: frontend/assets/js/_src/components/installPrompt.js:751
-#: frontend/assets/js/_src/components/installPrompt.js:770
-msgid "Paste and Open the URL"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:711
-#: frontend/assets/js/_src/components/installPrompt.js:770
-msgid "Paste the copied URL into Google Chrome's address bar and open the page."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:715
-msgid "Tap the Menu button"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:715
-msgid "Open Safari menu (three horizontal dots) located at the bottom-right of the address bar."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:716
-msgid "Select \"Share\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:716
-msgid "Tap the \"Share\" option, which is the first item in the menu at the top-center of your screen."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:717
-#: frontend/assets/js/_src/components/installPrompt.js:722
-#: frontend/assets/js/_src/components/installPrompt.js:728
-#: frontend/assets/js/_src/components/installPrompt.js:734
-#: frontend/assets/js/_src/components/installPrompt.js:740
-#: frontend/assets/js/_src/components/installPrompt.js:745
-msgid "Tap the More button"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:717
-#: frontend/assets/js/_src/components/installPrompt.js:722
-#: frontend/assets/js/_src/components/installPrompt.js:728
-#: frontend/assets/js/_src/components/installPrompt.js:734
-#: frontend/assets/js/_src/components/installPrompt.js:740
-#: frontend/assets/js/_src/components/installPrompt.js:745
-msgid "Tap the \"More\" button (three horizontal dots) located at the bottom-right of the share dialog."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:718
-#: frontend/assets/js/_src/components/installPrompt.js:723
-#: frontend/assets/js/_src/components/installPrompt.js:729
-#: frontend/assets/js/_src/components/installPrompt.js:735
-#: frontend/assets/js/_src/components/installPrompt.js:741
-#: frontend/assets/js/_src/components/installPrompt.js:746
-msgid "Tap the \"Add to Home Screen\" option, represented by the plus [+] icon."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:719
-#: frontend/assets/js/_src/components/installPrompt.js:724
-#: frontend/assets/js/_src/components/installPrompt.js:730
-#: frontend/assets/js/_src/components/installPrompt.js:736
-#: frontend/assets/js/_src/components/installPrompt.js:742
-#: frontend/assets/js/_src/components/installPrompt.js:747
-msgid "Tap the \"Add\" button at the top-right corner of your screen."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:721
-#: frontend/assets/js/_src/components/installPrompt.js:727
-#: frontend/assets/js/_src/components/installPrompt.js:733
-#: frontend/assets/js/_src/components/installPrompt.js:739
-#: frontend/assets/js/_src/components/installPrompt.js:744
-msgid "Tap the Share Icon"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:721
-msgid "Tap the share icon located at the top-right of your browser address bar."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:727
-#: frontend/assets/js/_src/components/installPrompt.js:739
-msgid "Tap the share icon in the dialog overlay that the browser opens."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:732
-msgid "Tap the menu icon (three dots), located at the bottom-right of your screen."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:733
-msgid "Tap the share icon located at the top of the dialog overlay that browser opens."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:744
-msgid "Tap the share icon located at the right side of the browser's address bar."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:750
-msgid "Open the Safari Browser"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:750
-msgid "Launch the Safari web browser from your home screen."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:751
-msgid "Paste the copied URL into Safari's address bar and open the page."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:754
-#: frontend/assets/js/_src/components/installPrompt.js:773
-msgid "Installation Not Supported"
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:754
-msgid "Your operating system does not support web app installation. Please try accessing the website on an Android or iOS mobile device."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:758
-#: frontend/assets/js/_src/components/installPrompt.js:763
-msgid "Tap the menu icon (three dots) in the top-right corner of your browser window."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:759
-msgid "Expand \"Cast, save and share\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:759
-msgid "Hover over the \"Cast, Save, and Share\" menu item to expand its options."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:760
-msgid "Select \"Install page as app...\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:760
-msgid "Click on \"Install page as app...\" from the menu."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:761
-#: frontend/assets/js/_src/components/installPrompt.js:766
-msgid "Confirm by Clicking \"Install\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:761
-#: frontend/assets/js/_src/components/installPrompt.js:766
-msgid "Click the \"Install\" button in the browser's installation dialog."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:764
-msgid "Expand \"Apps\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:764
-msgid "Hover over the \"Apps\" menu item to expand its options."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:765
-msgid "Select \"Install this site as app\""
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:765
-msgid "Click on \"Install this site as app\" from the menu."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:769
-msgid "Launch the Google Chrome web browser from your start menu."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:773
-msgid "Your device does not support web app installation. Please try accessing the website on a mobile or desktop device."
-msgstr ""
-
-#: frontend/assets/js/_src/components/installPrompt.js:1010
-msgid "Close Dialog"
-msgstr ""
-
-#: frontend/assets/js/_src/modules/darkMode__premium_only.js:392
-#: frontend/assets/js/_src/modules/darkMode__premium_only.js:451
+#: assets/js/darkMode__premium_only.js:459
+#: assets/js/darkMode__premium_only.js:518
 msgid "Toggle dark mode"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/idleDetection__premium_only.js:159
+#: assets/js/idleDetection.js:177
 msgid "You've been idle for a while."
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlayBanner.js:64
+#: assets/js/installButton.js:84
+#: assets/js/installOverlayBanner.js:134
+#: assets/js/installOverlayCheckout__premium_only.js:143
+#: assets/js/installOverlayFeed__premium_only.js:173
+#: assets/js/installOverlayMenu__premium_only.js:182
+#: assets/js/installOverlaySnackbar__premium_only.js:150
+#: assets/js/installPrompt.js:1014
+msgid "Install Web App"
+msgstr ""
+
+#: assets/js/installOverlayBanner.js:135
 msgid "Get our web app. It won't take up space on your device."
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlayBanner.js:218
-#: frontend/assets/js/_src/modules/installOverlayCheckout__premium_only.js:158
-#: frontend/assets/js/_src/modules/installOverlayFeed__premium_only.js:178
-#: frontend/assets/js/_src/modules/installOverlayMenu__premium_only.js:189
-#: frontend/assets/js/_src/modules/installOverlaySnackbar__premium_only.js:178
+#: assets/js/installOverlayBanner.js:289
+#: assets/js/installOverlayCheckout__premium_only.js:239
+#: assets/js/installOverlayFeed__premium_only.js:268
+#: assets/js/installOverlayMenu__premium_only.js:277
+#: assets/js/installOverlaySnackbar__premium_only.js:249
 msgid "Install Now"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlayBlog__premium_only.js:315
+#: assets/js/installOverlayBlog__premium_only.js:386
 msgid "Read this article in our web app"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlayBlog__premium_only.js:324
+#: assets/js/installOverlayBlog__premium_only.js:395
 msgid "Open"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlayBlog__premium_only.js:333
+#: assets/js/installOverlayBlog__premium_only.js:404
 msgid "Continue"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlayCheckout__premium_only.js:63
+#: assets/js/installOverlayCheckout__premium_only.js:144
 msgid "Keep track of your orders. Our web app is fast, small and works offline."
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlayFeed__premium_only.js:84
+#: assets/js/installOverlayFeed__premium_only.js:174
 msgid "Keep reading, even when you're on the train!"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlayMenu__premium_only.js:95
+#: assets/js/installOverlayMenu__premium_only.js:183
 msgid "Find what you need faster by installing our web app!"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/installOverlaySnackbar__premium_only.js:80
+#: assets/js/installOverlaySnackbar__premium_only.js:151
 msgid "Installing uses no storage and offers a quick way back to our web app."
 msgstr ""
 
-#: frontend/assets/js/_src/modules/offlineForms__premium_only.js:467
+#: assets/js/installPrompt.js:503
+msgid "Checking installation capabilities..."
+msgstr ""
+
+#: assets/js/installPrompt.js:558
+msgid "Click to Install"
+msgstr ""
+
+#: assets/js/installPrompt.js:562
+msgid "Tap to Install"
+msgstr ""
+
+#: assets/js/installPrompt.js:717
+#: assets/js/installPrompt.js:721
+#: assets/js/installPrompt.js:725
+#: assets/js/installPrompt.js:729
+#: assets/js/installPrompt.js:750
+#: assets/js/installPrompt.js:756
+#: assets/js/installPrompt.js:762
+#: assets/js/installPrompt.js:782
+#: assets/js/installPrompt.js:787
+msgid "Tap the Menu Icon"
+msgstr ""
+
+#: assets/js/installPrompt.js:717
+#: assets/js/installPrompt.js:721
+#: assets/js/installPrompt.js:725
+msgid "Tap the menu icon (three dots), located at the top-right of your screen."
+msgstr ""
+
+#: assets/js/installPrompt.js:718
+#: assets/js/installPrompt.js:742
+#: assets/js/installPrompt.js:747
+#: assets/js/installPrompt.js:753
+#: assets/js/installPrompt.js:759
+#: assets/js/installPrompt.js:765
+#: assets/js/installPrompt.js:770
+msgid "Select \"Add to Home Screen\""
+msgstr ""
+
+#: assets/js/installPrompt.js:718
+msgid "Tap the \"Add to Home Screen\" option from the menu."
+msgstr ""
+
+#: assets/js/installPrompt.js:719
+#: assets/js/installPrompt.js:727
+#: assets/js/installPrompt.js:743
+#: assets/js/installPrompt.js:748
+#: assets/js/installPrompt.js:754
+#: assets/js/installPrompt.js:760
+#: assets/js/installPrompt.js:766
+#: assets/js/installPrompt.js:771
+msgid "Confirm by Tapping \"Add\""
+msgstr ""
+
+#: assets/js/installPrompt.js:719
+#: assets/js/installPrompt.js:727
+msgid "Tap the \"Add\" text on the browser installation dialog."
+msgstr ""
+
+#: assets/js/installPrompt.js:722
+msgid "Select \"Install\""
+msgstr ""
+
+#: assets/js/installPrompt.js:722
+#: assets/js/installPrompt.js:726
+msgid "Tap the \"Install\" option from the menu."
+msgstr ""
+
+#: assets/js/installPrompt.js:723
+msgid "Confirm by Tapping \"Add to Home Screen\""
+msgstr ""
+
+#: assets/js/installPrompt.js:723
+msgid "Tap the \"Add to Home Screen\" button on the browser installation dialog."
+msgstr ""
+
+#: assets/js/installPrompt.js:726
+msgid "Select \"Home Screen\""
+msgstr ""
+
+#: assets/js/installPrompt.js:729
+#: assets/js/installPrompt.js:750
+#: assets/js/installPrompt.js:762
+msgid "Tap the menu icon (three horizontal lines) located at the bottom-right of your screen."
+msgstr ""
+
+#: assets/js/installPrompt.js:730
+msgid "Select \"Add to Phone\""
+msgstr ""
+
+#: assets/js/installPrompt.js:730
+msgid "Tap the \"Add to Phone\" option from the menu"
+msgstr ""
+
+#: assets/js/installPrompt.js:731
+msgid "Confirm by Tapping \"Install\""
+msgstr ""
+
+#: assets/js/installPrompt.js:731
+msgid "Tap the \"Install\" text on the browser installation dialog."
+msgstr ""
+
+#: assets/js/installPrompt.js:733
+#: assets/js/installPrompt.js:773
+#: assets/js/installPrompt.js:792
+msgid "Copy the Page URL"
+msgstr ""
+
+#: assets/js/installPrompt.js:733
+#: assets/js/installPrompt.js:773
+#: assets/js/installPrompt.js:792
+msgid "Click the button below to copy the page's URL."
+msgstr ""
+
+#: assets/js/installPrompt.js:734
+#: assets/js/installPrompt.js:793
+msgid "Open the Google Chrome Browser"
+msgstr ""
+
+#: assets/js/installPrompt.js:734
+msgid "Launch the Google Chrome web browser from your home screen."
+msgstr ""
+
+#: assets/js/installPrompt.js:735
+#: assets/js/installPrompt.js:775
+#: assets/js/installPrompt.js:794
+msgid "Paste and Open the URL"
+msgstr ""
+
+#: assets/js/installPrompt.js:735
+#: assets/js/installPrompt.js:794
+msgid "Paste the copied URL into Google Chrome's address bar and open the page."
+msgstr ""
+
+#: assets/js/installPrompt.js:739
+msgid "Tap the Menu button"
+msgstr ""
+
+#: assets/js/installPrompt.js:739
+msgid "Open Safari menu (three horizontal dots) located at the bottom-right of the address bar."
+msgstr ""
+
+#: assets/js/installPrompt.js:740
+msgid "Select \"Share\""
+msgstr ""
+
+#: assets/js/installPrompt.js:740
+msgid "Tap the \"Share\" option, which is the first item in the menu at the top-center of your screen."
+msgstr ""
+
+#: assets/js/installPrompt.js:741
+#: assets/js/installPrompt.js:746
+#: assets/js/installPrompt.js:752
+#: assets/js/installPrompt.js:758
+#: assets/js/installPrompt.js:764
+#: assets/js/installPrompt.js:769
+msgid "Tap the More button"
+msgstr ""
+
+#: assets/js/installPrompt.js:741
+#: assets/js/installPrompt.js:746
+#: assets/js/installPrompt.js:752
+#: assets/js/installPrompt.js:758
+#: assets/js/installPrompt.js:764
+#: assets/js/installPrompt.js:769
+msgid "Tap the \"More\" button (three horizontal dots) located at the bottom-right of the share dialog."
+msgstr ""
+
+#: assets/js/installPrompt.js:742
+#: assets/js/installPrompt.js:747
+#: assets/js/installPrompt.js:753
+#: assets/js/installPrompt.js:759
+#: assets/js/installPrompt.js:765
+#: assets/js/installPrompt.js:770
+msgid "Tap the \"Add to Home Screen\" option, represented by the plus [+] icon."
+msgstr ""
+
+#: assets/js/installPrompt.js:743
+#: assets/js/installPrompt.js:748
+#: assets/js/installPrompt.js:754
+#: assets/js/installPrompt.js:760
+#: assets/js/installPrompt.js:766
+#: assets/js/installPrompt.js:771
+msgid "Tap the \"Add\" button at the top-right corner of your screen."
+msgstr ""
+
+#: assets/js/installPrompt.js:745
+#: assets/js/installPrompt.js:751
+#: assets/js/installPrompt.js:757
+#: assets/js/installPrompt.js:763
+#: assets/js/installPrompt.js:768
+msgid "Tap the Share Icon"
+msgstr ""
+
+#: assets/js/installPrompt.js:745
+msgid "Tap the share icon located at the top-right of your browser address bar."
+msgstr ""
+
+#: assets/js/installPrompt.js:751
+#: assets/js/installPrompt.js:763
+msgid "Tap the share icon in the dialog overlay that the browser opens."
+msgstr ""
+
+#: assets/js/installPrompt.js:756
+msgid "Tap the menu icon (three dots), located at the bottom-right of your screen."
+msgstr ""
+
+#: assets/js/installPrompt.js:757
+msgid "Tap the share icon located at the top of the dialog overlay that browser opens."
+msgstr ""
+
+#: assets/js/installPrompt.js:768
+msgid "Tap the share icon located at the right side of the browser's address bar."
+msgstr ""
+
+#: assets/js/installPrompt.js:774
+msgid "Open the Safari Browser"
+msgstr ""
+
+#: assets/js/installPrompt.js:774
+msgid "Launch the Safari web browser from your home screen."
+msgstr ""
+
+#: assets/js/installPrompt.js:775
+msgid "Paste the copied URL into Safari's address bar and open the page."
+msgstr ""
+
+#: assets/js/installPrompt.js:778
+#: assets/js/installPrompt.js:797
+msgid "Installation Not Supported"
+msgstr ""
+
+#: assets/js/installPrompt.js:778
+msgid "Your operating system does not support web app installation. Please try accessing the website on an Android or iOS mobile device."
+msgstr ""
+
+#: assets/js/installPrompt.js:782
+#: assets/js/installPrompt.js:787
+msgid "Tap the menu icon (three dots) in the top-right corner of your browser window."
+msgstr ""
+
+#: assets/js/installPrompt.js:783
+msgid "Expand \"Cast, save and share\""
+msgstr ""
+
+#: assets/js/installPrompt.js:783
+msgid "Hover over the \"Cast, Save, and Share\" menu item to expand its options."
+msgstr ""
+
+#: assets/js/installPrompt.js:784
+msgid "Select \"Install page as app...\""
+msgstr ""
+
+#: assets/js/installPrompt.js:784
+msgid "Click on \"Install page as app...\" from the menu."
+msgstr ""
+
+#: assets/js/installPrompt.js:785
+#: assets/js/installPrompt.js:790
+msgid "Confirm by Clicking \"Install\""
+msgstr ""
+
+#: assets/js/installPrompt.js:785
+#: assets/js/installPrompt.js:790
+msgid "Click the \"Install\" button in the browser's installation dialog."
+msgstr ""
+
+#: assets/js/installPrompt.js:788
+msgid "Expand \"Apps\""
+msgstr ""
+
+#: assets/js/installPrompt.js:788
+msgid "Hover over the \"Apps\" menu item to expand its options."
+msgstr ""
+
+#: assets/js/installPrompt.js:789
+msgid "Select \"Install this site as app\""
+msgstr ""
+
+#: assets/js/installPrompt.js:789
+msgid "Click on \"Install this site as app\" from the menu."
+msgstr ""
+
+#: assets/js/installPrompt.js:793
+msgid "Launch the Google Chrome web browser from your start menu."
+msgstr ""
+
+#: assets/js/installPrompt.js:797
+msgid "Your device does not support web app installation. Please try accessing the website on a mobile or desktop device."
+msgstr ""
+
+#: assets/js/installPrompt.js:1034
+msgid "Close Dialog"
+msgstr ""
+
+#: assets/js/offlineForms__premium_only.js:480
 msgid "No Internet Connection"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/offlineForms__premium_only.js:471
+#: assets/js/offlineForms__premium_only.js:484
 msgid "You’re currently offline. Your form submission data will be saved and be automatically processed in the background when you’re back online within 24 hours. Would you like to proceed?"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/offlineNotification__premium_only.js:38
-#: frontend/assets/js/_src/modules/offlineNotification__premium_only.js:170
+#: assets/js/offlineNotification__premium_only.js:51
+#: assets/js/offlineNotification__premium_only.js:183
 msgid "Connection lost. Attempting to reconnect..."
 msgstr ""
 
-#: frontend/assets/js/_src/modules/offlineNotification__premium_only.js:59
+#: assets/js/offlineNotification__premium_only.js:72
 msgid "Successfully reconnected to the internet!"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/pullDownRefresh__premium_only.js:103
+#: assets/js/pullDownRefresh__premium_only.js:116
 msgid "Release to refresh"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/pullDownRefresh__premium_only.js:105
-#: frontend/assets/js/_src/modules/pullDownRefresh__premium_only.js:235
+#: assets/js/pullDownRefresh__premium_only.js:118
+#: assets/js/pullDownRefresh__premium_only.js:248
 msgid "Pull down to refresh"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/pullDownRefresh__premium_only.js:125
+#: assets/js/pullDownRefresh__premium_only.js:138
 msgid "Refreshing..."
 msgstr ""
 
-#: frontend/assets/js/_src/modules/pushNotificationsButton.js:189
+#: assets/js/pushButton.js:207
 msgid "Enable / Disable Push Notifications"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/pushNotificationsPrompt__premium_only.js:85
+#: assets/js/pushPrompt__premium_only.js:124
 msgid "We would like to show you notifications for the latest news and updates."
 msgstr ""
 
-#: frontend/assets/js/_src/modules/pushNotificationsPrompt__premium_only.js:222
+#: assets/js/pushPrompt__premium_only.js:261
 msgid "Dismiss"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/pushNotificationsPrompt__premium_only.js:225
+#: assets/js/pushPrompt__premium_only.js:264
 msgid "Allow Notifications"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/shakeRefresh__premium_only.js:158
+#: assets/js/shakeRefresh__premium_only.js:171
 msgid "Shake detected! Refreshing the page..."
 msgstr ""
 
-#: frontend/assets/js/_src/modules/shareButton__premium_only.js:106
+#: assets/js/shareButton.js:119
 msgid "Share"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/toastMessages__premium_only.js:105
+#: assets/js/toastMessages__premium_only.js:118
 msgid "Homepage Opened"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/toastMessages__premium_only.js:108
+#: assets/js/toastMessages__premium_only.js:121
 msgid "Page Not Found"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/toastMessages__premium_only.js:111
+#: assets/js/toastMessages__premium_only.js:124
 msgid "Search Results"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/toastMessages__premium_only.js:114
+#: assets/js/toastMessages__premium_only.js:127
 msgid "Article Opened"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/toastMessages__premium_only.js:117
+#: assets/js/toastMessages__premium_only.js:130
 msgid "Shop Opened"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/toastMessages__premium_only.js:120
+#: assets/js/toastMessages__premium_only.js:133
 msgid "Product Opened"
 msgstr ""
 
-#: frontend/assets/js/_src/modules/toastMessages__premium_only.js:123
+#: assets/js/toastMessages__premium_only.js:136
 msgid "Page Opened"
+msgstr ""
+
+#: includes/admin/_src/js/components/imageAttachment.js:29
+msgid "Select or upload"
+msgstr ""
+
+#: includes/admin/_src/js/components/imageAttachment.js:31
+msgid "Select"
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:10
+msgid "Advanced Feature"
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:11
+msgid "This feature is only available in the Pro version"
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:17
+msgid "Upgrade and Unlock All Pro 🚀 Features"
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:28
+msgid "Unlock All Features"
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:29
+msgid "Unlock and gain full access to every feature, setting, and customization option without limitations."
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:38
+msgid "Get Dedicated Support"
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:39
+msgid "Get support from friendly, top-tier professionals ready to answer your questions and provide hands-on assistance."
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:50
+msgid "Free Pro Plugins"
+msgstr ""
+
+#: includes/admin/_src/js/components/proFeaturePopup.js:51
+msgid "The Pro plan includes access to all existing and future Pro plugins developed by DaftPlug at no additional cost."
+msgstr ""
+
+#: includes/admin/_src/js/components/select.js:119
+msgid "Search..."
+msgstr ""
+
+#: includes/admin/_src/js/components/settings.js:34
+msgid "Warning"
+msgstr ""
+
+#: includes/admin/_src/js/components/settings.js:34
+msgid "Settings saved but PWA assets generation failed."
+msgstr ""
+
+#: includes/admin/_src/js/components/settings.js:140
+msgid "Saving..."
+msgstr ""
+
+#: includes/admin/_src/js/components/settings.js:140
+msgid "Changes are being saved."
+msgstr ""
+
+#: includes/admin/_src/js/components/settings.js:178
+msgid "Settings Saved"
+msgstr ""
+
+#: includes/admin/_src/js/components/settings.js:178
+msgid "Changes have been saved."
+msgstr ""
+
+#: includes/admin/_src/js/components/settings.js:192
+msgid "Save Failed"
+msgstr ""
+
+#: includes/admin/_src/js/components/settings.js:192
+msgid "Changes have failed to be saved."
+msgstr ""
+
+#: includes/admin/_src/js/modules/appScreenshotsUpload__premium_only.js:123
+msgid "Select or upload App Screenshots"
+msgstr ""
+
+#: includes/admin/_src/js/modules/appScreenshotsUpload__premium_only.js:125
+msgid "Select Screenshots"
+msgstr ""
+
+#: includes/admin/_src/js/modules/appShortcutIconUpload__premium_only.js:34
+msgid "Select or upload an App Shortcut Icon"
+msgstr ""
+
+#: includes/admin/_src/js/modules/appShortcutIconUpload__premium_only.js:36
+msgid "Select App Shortcut Icon"
+msgstr ""
+
+#: includes/admin/_src/js/modules/getMobileApps__premium_only.js:56
+msgid "Thank you for the payment! We are starting to create apps for you and will send it to you soon."
+msgstr ""
+
+#: includes/admin/_src/js/modules/getMobileApps__premium_only.js:76
+msgid "Payment failed! Please try again or contact us on support@daftplug.com"
+msgstr ""
+
+#: includes/admin/_src/js/modules/pushModal.js:89
+#: includes/admin/_src/js/modules/pushModal.js:101
+#: includes/admin/_src/js/modules/pushModal.js:105
+msgid "Fail"
+msgstr ""
+
+#: includes/admin/_src/js/modules/pushModal.js:89
+msgid "Notifications are not supported by your browser."
+msgstr ""
+
+#: includes/admin/_src/js/modules/pushModal.js:101
+msgid "You need to accept the notifications permission to preview."
+msgstr ""
+
+#: includes/admin/_src/js/modules/pushModal.js:105
+msgid "Push notifications are blocked by your browser."
+msgstr ""
+
+#: includes/admin/_src/js/modules/pushSubscribers.js:98
+msgid "No Subscribers"
+msgstr ""
+
+#: includes/admin/_src/js/modules/pushSubscribers.js:101
+msgid "There are no push notification subscribers yet."
+msgstr ""
+
+#: includes/admin/_src/js/modules/pushSubscribers.js:182
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/_src/js/modules/pushSubscribers.js:233
+msgid "Are you sure you want to remove this subscriber?"
+msgstr ""
+
+#: includes/admin/_src/js/modules/pwaScoreData.js:111
+msgid "No Action Items"
+msgstr ""
+
+#: includes/admin/_src/js/modules/pwaScoreData.js:114
+msgid "Your PWA seems fully setup and your score is excellent."
+msgstr ""
+
+#: includes/admin/_src/js/modules/pwaScoreData.js:125
+msgid "Action Items"
+msgstr ""
+
+#: includes/admin/_src/js/modules/pwaScoreData.js:157
+msgid "Show All"
+msgstr ""
+
+#: includes/admin/_src/js/modules/pwaUsersData.js:348
+#: includes/admin/_src/js/modules/pwaUsersData.js:389
+#: includes/admin/_src/js/modules/pwaUsersData.js:423
+#: includes/admin/_src/js/modules/pwaUsersData.js:516
+msgid "PWA Installs"
 msgstr ""
