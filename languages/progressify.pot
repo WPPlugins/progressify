@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.1.0\n"
+"Project-Id-Version: Progressify 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-01-24T11:09:55+00:00\n"
+"POT-Creation-Date: 2026-03-09T11:10:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -38,14 +38,13 @@ msgstr ""
 msgid "https://daftplug.com/"
 msgstr ""
 
-#: includes/admin/Admin.php:406
+#: includes/admin/Admin.php:350
 #: includes/admin/pages/dashboard.php:11
 #: includes/admin/pages/push-notifications.php:10
-#: includes/admin/_src/js/components/proFeaturePopup.js:18
 msgid "Upgrade to Pro 🚀"
 msgstr ""
 
-#: includes/admin/Admin.php:409
+#: includes/admin/Admin.php:353
 msgid "Settings"
 msgstr ""
 
@@ -403,374 +402,321 @@ msgid "Smooth Page Transitions"
 msgstr ""
 
 #: includes/admin/pages/settings-app-capabilities.php:42
-msgid "Smooth Page Transitions feature offers a native app-like experience by loading content without full page reloads, adding smooth slide and fade transitions plus a progress bar during loading."
+msgid "Smooth Page Transitions feature offers a native app-like experience by loading pages with fade transitions."
 msgstr ""
 
 #: includes/admin/pages/settings-app-capabilities.php:47
-msgid "Smoothly load pages without full page reloads."
+msgid "Smoothly load pages with fade transitions."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:67
-msgid "Loading Progress Bar"
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:74
-msgid "Enabling this options shows a page transition progress on top of the screen as the page loads."
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:79
-msgid "Display a progress bar at the top of the screen during page transitions."
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:93
-msgid "Transition Type"
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:100
-msgid "Select the type of transition you want your pages to be swiped with."
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:105
-msgid "Select Transition Type"
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:109
-msgid "Makes the content fade out when leaving, and fade in when entering."
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:110
-#: includes/admin/pages/settings-ui-components.php:918
-msgid "Fade"
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:112
-msgid "Makes the content slide out to one direction, and slide in from the other."
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:113
-msgid "Slide"
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:119
-msgid "Compatibility Mode"
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:126
-msgid "Enable this only if certain features on your website stop working, and you notice issues where page navigation reloads the entire page instead of transitioning smoothly."
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:135
-msgid "Use custom content wrapper and force script reinitialization."
-msgstr ""
-
-#: includes/admin/pages/settings-app-capabilities.php:157
+#: includes/admin/pages/settings-app-capabilities.php:75
 msgid "Data Safety"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:160
+#: includes/admin/pages/settings-app-capabilities.php:78
 msgid "Features that protect user input and prevent accidental data loss."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:171
+#: includes/admin/pages/settings-app-capabilities.php:89
 msgid "Autosave Forms"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:178
+#: includes/admin/pages/settings-app-capabilities.php:96
 msgid "The Autosave Forms feature saves users’ form entries before submission, preserving data if they refresh the page or return later."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:183
+#: includes/admin/pages/settings-app-capabilities.php:101
 msgid "Autosave users’ form entries before submission."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:201
+#: includes/admin/pages/settings-app-capabilities.php:119
 msgid "Persist on Submit"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:208
+#: includes/admin/pages/settings-app-capabilities.php:126
 msgid "Saves and preserves filled out form values even after the form is submitted."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:217
+#: includes/admin/pages/settings-app-capabilities.php:135
 msgid "Persist form values even after the form is submitted."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:227
+#: includes/admin/pages/settings-app-capabilities.php:145
 msgid "Persistent Storage"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:234
+#: includes/admin/pages/settings-app-capabilities.php:152
 msgid "Persistent storage allows your web app to request persistent storage, ensuring that important data is reliably stored on the user's device without being automatically cleared, even under storage pressure. It can help protect critical data from eviction, and reduce the chance of data loss."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:238
+#: includes/admin/pages/settings-app-capabilities.php:156
 msgid "Mark cached website content as persistent to prevent deletion."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:252
+#: includes/admin/pages/settings-app-capabilities.php:170
 msgid "Content Indexing"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:259
+#: includes/admin/pages/settings-app-capabilities.php:177
 msgid "Content Indexing allows web applications to add URLs and metadata of offline-capable pages to a local index maintained by the browser. This improves the offline experience and discoverability of already-cached pages by enabling the browser to surface those pages when users are likely to want to view them. These pages could also be used to improve on-device search and augment browsing history."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:264
+#: includes/admin/pages/settings-app-capabilities.php:182
 msgid "Add URLs of offline-capable pages to a local index maintained by the browser."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:288
+#: includes/admin/pages/settings-app-capabilities.php:206
 msgid "System Integration"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:291
+#: includes/admin/pages/settings-app-capabilities.php:209
 msgid "Features that allow your app to interact directly with operating system services and other apps."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:301
+#: includes/admin/pages/settings-app-capabilities.php:219
 msgid "URL Protocol Handler"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:308
+#: includes/admin/pages/settings-app-capabilities.php:226
 msgid "URL Protocol Handler lets PWAs open specific protocol links for a smooth experience. When registered, the PWA opens on clicking a link with the set scheme and receives the URL."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:313
+#: includes/admin/pages/settings-app-capabilities.php:231
 msgid "Let your PWA open specific protocol links for a smooth experience."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:329
+#: includes/admin/pages/settings-app-capabilities.php:247
 msgid "Protocol"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:340
+#: includes/admin/pages/settings-app-capabilities.php:258
 msgid "Enter Protocol"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:344
+#: includes/admin/pages/settings-app-capabilities.php:262
 msgid "URL"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:355
+#: includes/admin/pages/settings-app-capabilities.php:273
 #: includes/admin/pages/settings-ui-components.php:496
 #: includes/admin/pages/settings-ui-components.php:535
 msgid "Enter URL"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:364
+#: includes/admin/pages/settings-app-capabilities.php:282
 msgid "File Handler"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:371
+#: includes/admin/pages/settings-app-capabilities.php:289
 msgid "File Handler lets your web app register to receive files from other sites or apps through a file URL scheme, useful for processing files or documents."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:376
+#: includes/admin/pages/settings-app-capabilities.php:294
 msgid "Let your web app receive files from other sites or apps."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:394
+#: includes/admin/pages/settings-app-capabilities.php:312
 msgid "File Action"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:401
+#: includes/admin/pages/settings-app-capabilities.php:319
 msgid "Enter the action of your web app. File action is a URL or your file URL scheme that your web app will open to when handling the given file."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:405
-#: includes/admin/pages/settings-app-capabilities.php:489
+#: includes/admin/pages/settings-app-capabilities.php:323
+#: includes/admin/pages/settings-app-capabilities.php:407
 msgid "Enter Action"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:410
+#: includes/admin/pages/settings-app-capabilities.php:328
 msgid "File Types"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:417
+#: includes/admin/pages/settings-app-capabilities.php:335
 msgid "Select the file MIME types that your web app can handle using above file action."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:422
+#: includes/admin/pages/settings-app-capabilities.php:340
 msgid "Select File Types"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:426
+#: includes/admin/pages/settings-app-capabilities.php:344
 msgid "Image/PNG"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:427
+#: includes/admin/pages/settings-app-capabilities.php:345
 msgid "Image/JPEG"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:428
+#: includes/admin/pages/settings-app-capabilities.php:346
 msgid "Image/GIF"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:429
+#: includes/admin/pages/settings-app-capabilities.php:347
 msgid "Image/WebP"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:430
+#: includes/admin/pages/settings-app-capabilities.php:348
 msgid "Audio/MP3"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:431
+#: includes/admin/pages/settings-app-capabilities.php:349
 msgid "Audio/MP4"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:432
+#: includes/admin/pages/settings-app-capabilities.php:350
 msgid "Audio/OGG"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:433
+#: includes/admin/pages/settings-app-capabilities.php:351
 msgid "Audio/WAV"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:434
+#: includes/admin/pages/settings-app-capabilities.php:352
 msgid "Video/MP4"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:435
+#: includes/admin/pages/settings-app-capabilities.php:353
 msgid "Video/WebM"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:436
+#: includes/admin/pages/settings-app-capabilities.php:354
 msgid "Text/CSV"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:437
+#: includes/admin/pages/settings-app-capabilities.php:355
 msgid "Application/XML"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:438
+#: includes/admin/pages/settings-app-capabilities.php:356
 msgid "Application/JSON"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:439
+#: includes/admin/pages/settings-app-capabilities.php:357
 msgid "Application/PDF"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:440
+#: includes/admin/pages/settings-app-capabilities.php:358
 msgid "Application/ZIP"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:450
+#: includes/admin/pages/settings-app-capabilities.php:368
 msgid "Web Share Target"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:457
+#: includes/admin/pages/settings-app-capabilities.php:375
 msgid "Web Share Target adds a system share picker and lets your web app register to receive shared data from other sites or apps through a share URL scheme, ideal for social networking apps."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:462
+#: includes/admin/pages/settings-app-capabilities.php:380
 msgid "Let your web app receive shared data from other sites or apps."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:478
+#: includes/admin/pages/settings-app-capabilities.php:396
 msgid "Share Action"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:493
+#: includes/admin/pages/settings-app-capabilities.php:411
 msgid "URL Query"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:504
+#: includes/admin/pages/settings-app-capabilities.php:422
 msgid "Enter URL Query"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:521
+#: includes/admin/pages/settings-app-capabilities.php:439
 msgid "Device Feedback"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:524
+#: includes/admin/pages/settings-app-capabilities.php:442
 msgid "Features that provide physical or sensory feedback to user interactions on supported devices."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:535
+#: includes/admin/pages/settings-app-capabilities.php:453
 msgid "Vibrations"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:542
+#: includes/admin/pages/settings-app-capabilities.php:460
 msgid "Vibrations create feedback on taps for mobile users, helping them sense when they tap or click on your site."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:547
+#: includes/admin/pages/settings-app-capabilities.php:465
 msgid "Provide haptic feedback on taps for mobile users."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:570
+#: includes/admin/pages/settings-app-capabilities.php:488
 msgid "Activity Awareness"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:573
+#: includes/admin/pages/settings-app-capabilities.php:491
 msgid "Features that allow your app to manage screen behavior, detect and respond to changes in user activity or attention."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:583
+#: includes/admin/pages/settings-app-capabilities.php:501
 msgid "Idle Detection"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:590
+#: includes/admin/pages/settings-app-capabilities.php:508
 msgid "Idle Detection alerts your site when a user is inactive, like no input, screensaver activation, screen lock, or switching screens. When enabled, it can prompt users to update content after idle is detected."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:595
+#: includes/admin/pages/settings-app-capabilities.php:513
 msgid "Detect when users are inactive and prompt to refresh content."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:611
+#: includes/admin/pages/settings-app-capabilities.php:529
 msgid "Threshold"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:618
+#: includes/admin/pages/settings-app-capabilities.php:536
 msgid "Choose how many minutes to wait until the user is considered idle."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:622
+#: includes/admin/pages/settings-app-capabilities.php:540
 msgid "Enter Threshold"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:631
+#: includes/admin/pages/settings-app-capabilities.php:549
 msgid "Screen Wake Lock"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:638
+#: includes/admin/pages/settings-app-capabilities.php:556
 msgid "Screen wake lock stops the device from dimming or locking the screen while your web app runs, allowing experiences that once needed platform-specific apps."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:643
+#: includes/admin/pages/settings-app-capabilities.php:561
 msgid "Stops the device from dimming or locking the screen."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:669
+#: includes/admin/pages/settings-app-capabilities.php:587
 msgid "Background Processing"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:672
+#: includes/admin/pages/settings-app-capabilities.php:590
 msgid "Features that allow your app to run tasks and sync data outside of active user sessions."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:683
+#: includes/admin/pages/settings-app-capabilities.php:601
 msgid "Background Sync"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:690
+#: includes/admin/pages/settings-app-capabilities.php:608
 msgid "Background sync lets you defer actions until the user has stable connectivity. This ensures that crucial requests made while your web app is offline can be replayed when the user comes back online."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:695
+#: includes/admin/pages/settings-app-capabilities.php:613
 msgid "Defer actions and requests until the user has stable connectivity."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:712
+#: includes/admin/pages/settings-app-capabilities.php:630
 msgid "Periodic Background Sync"
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:719
+#: includes/admin/pages/settings-app-capabilities.php:637
 msgid "Periodic Background Sync enables web applications to periodically synchronize data in the background, bringing web apps closer to the behavior of a platform-specific app. It lets your website to always show fresh content in PWA by downloading data in the background when the app or page is not being used."
 msgstr ""
 
-#: includes/admin/pages/settings-app-capabilities.php:725
+#: includes/admin/pages/settings-app-capabilities.php:643
 msgid "Periodically sync data in the background to always show fresh content in PWA."
 msgstr ""
 
@@ -824,111 +770,120 @@ msgid "Checkout"
 msgstr ""
 
 #: includes/admin/pages/settings-installation.php:192
-msgid "Installation Button"
+msgid "Installation Page"
 msgstr ""
 
 #: includes/admin/pages/settings-installation.php:199
-msgid "Installation button is a customizable button that can be placed anywhere on your site using a shortcode. When clicked, it triggers an installation prompt, allowing users to easily add your web app to their home screens. You can insert an installation button anywhere on your website using the shortcode below."
+msgid "Installation Page is a dedicated page which features your web app as an app store installation page with your app icon, name, screenshots and information. You can share this page with others to encourage them to install your web app."
 msgstr ""
 
 #: includes/admin/pages/settings-installation.php:215
 #: includes/admin/pages/settings-installation.php:246
+#: includes/admin/pages/settings-installation.php:277
 #: assets/js/installPrompt.js:443
 msgid "Copied"
 msgstr ""
 
 #: includes/admin/pages/settings-installation.php:223
-msgid "Installation URL"
+msgid "Installation Button"
 msgstr ""
 
 #: includes/admin/pages/settings-installation.php:230
-msgid "Installation URL is a link to the homepage of your web app with an additional parameter to trigger the installation prompt as soon as the user lands on your website. You can share this URL with your users who wants to install your web app or use it in your marketing materials, like buttons on your website, social media posts, or emails."
+msgid "Installation button is a customizable button that can be placed anywhere on your site using a shortcode. When clicked, it triggers an installation prompt, allowing users to easily add your web app to their home screens. You can insert an installation button anywhere on your website using the shortcode below."
 msgstr ""
 
 #: includes/admin/pages/settings-installation.php:254
-#: includes/admin/pages/settings-installation.php:267
-msgid "Installation QR Code"
+msgid "Installation URL"
 msgstr ""
 
 #: includes/admin/pages/settings-installation.php:261
+msgid "Installation URL is a link to the homepage of your web app with an additional parameter to trigger the installation prompt as soon as the user lands on your website. You can share this URL with your users who wants to install your web app or use it in your marketing materials, like buttons on your website, social media posts, or emails."
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:285
+#: includes/admin/pages/settings-installation.php:298
+msgid "Installation QR Code"
+msgstr ""
+
+#: includes/admin/pages/settings-installation.php:292
 msgid "This QR code directs users to your homepage, where they can access the installation prompt and set up your PWA effortlessly."
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:274
+#: includes/admin/pages/settings-installation.php:305
 msgid "Download Image"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:282
+#: includes/admin/pages/settings-installation.php:313
 msgid "Text"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:289
+#: includes/admin/pages/settings-installation.php:320
 msgid "Set the text to display as the title on installation prompts and as the label on the installation button. "
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:293
+#: includes/admin/pages/settings-installation.php:324
 msgid "Enter Text"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:297
+#: includes/admin/pages/settings-installation.php:328
 #: includes/admin/pages/settings-push-notifications.php:78
 msgid "Timeout"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:304
+#: includes/admin/pages/settings-installation.php:335
 msgid "Choose how many days to wait to show installation overlays again if they were dismissed."
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:308
+#: includes/admin/pages/settings-installation.php:339
 #: includes/admin/pages/settings-push-notifications.php:89
 msgid "Enter Timeout"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:318
+#: includes/admin/pages/settings-installation.php:349
 msgid "Edit Banner"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:331
-#: includes/admin/pages/settings-installation.php:358
-#: includes/admin/pages/settings-installation.php:384
-#: includes/admin/pages/settings-installation.php:410
-#: includes/admin/pages/settings-installation.php:437
+#: includes/admin/pages/settings-installation.php:362
+#: includes/admin/pages/settings-installation.php:389
+#: includes/admin/pages/settings-installation.php:415
+#: includes/admin/pages/settings-installation.php:441
+#: includes/admin/pages/settings-installation.php:468
 msgid "Message"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:333
+#: includes/admin/pages/settings-installation.php:364
 msgid "Enter Banner Message"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:345
+#: includes/admin/pages/settings-installation.php:376
 msgid "Edit Snackbar"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:360
+#: includes/admin/pages/settings-installation.php:391
 msgid "Enter Snackbar Message"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:371
+#: includes/admin/pages/settings-installation.php:402
 msgid "Edit Menu"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:386
+#: includes/admin/pages/settings-installation.php:417
 msgid "Enter Menu Message"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:397
+#: includes/admin/pages/settings-installation.php:428
 msgid "Edit Feed"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:412
+#: includes/admin/pages/settings-installation.php:443
 msgid "Enter Feed Message"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:424
+#: includes/admin/pages/settings-installation.php:455
 msgid "Edit Checkout"
 msgstr ""
 
-#: includes/admin/pages/settings-installation.php:439
+#: includes/admin/pages/settings-installation.php:470
 msgid "Enter Checkout Message"
 msgstr ""
 
@@ -1668,6 +1623,10 @@ msgstr ""
 
 #: includes/admin/pages/settings-ui-components.php:917
 msgid "Smooth transition with fade in and fade out effects, creating a seamless and visually appealing loading experience."
+msgstr ""
+
+#: includes/admin/pages/settings-ui-components.php:918
+msgid "Fade"
 msgstr ""
 
 #: includes/admin/pages/settings-ui-components.php:928
@@ -2431,6 +2390,10 @@ msgstr ""
 msgid "New Comment by %1$s"
 msgstr ""
 
+#: includes/views/install-page.php:129
+msgid "About"
+msgstr ""
+
 #: includes/views/offline-fallback-page.php:16
 #: includes/views/offline-fallback-page.php:22
 msgid "You're Offline"
@@ -2887,42 +2850,6 @@ msgstr ""
 
 #: includes/admin/_src/js/components/imageAttachment.js:31
 msgid "Select"
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:10
-msgid "Advanced Feature"
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:11
-msgid "This feature is only available in the Pro version"
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:17
-msgid "Upgrade and Unlock All Pro 🚀 Features"
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:28
-msgid "Unlock All Features"
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:29
-msgid "Unlock and gain full access to every feature, setting, and customization option without limitations."
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:38
-msgid "Get Dedicated Support"
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:39
-msgid "Get support from friendly, top-tier professionals ready to answer your questions and provide hands-on assistance."
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:50
-msgid "Free Pro Plugins"
-msgstr ""
-
-#: includes/admin/_src/js/components/proFeaturePopup.js:51
-msgid "The Pro plan includes access to all existing and future Pro plugins developed by DaftPlug at no additional cost."
 msgstr ""
 
 #: includes/admin/_src/js/components/select.js:119

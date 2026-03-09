@@ -1,6 +1,6 @@
 <?php
 
-use DaftPlug\Progressify\Utils;
+use DaftPlug\Progressify\Helper\Utils;
 
 if (!defined('ABSPATH')) {
   exit();

@@ -90,10 +90,10 @@ esc_html_e( 'Upload an icon representing your app, used for home screen and app 
           </button>
         </label>
         <div class="group/attachment relative flex items-center justify-start" data-dp-image-attachment='{
-              "mimes": "png,jpg,jpeg,webp",
-              "minWidth": 100,
-              "minHeight": 100
-            }'>
+          "mimes": "png,jpg,jpeg,webp",
+          "minWidth": 100,
+          "minHeight": 100
+        }'>
           <span class="hidden group-has-[[data-attachment-input]:placeholder-shown]/attachment:flex flex-shrink-0 justify-center items-center size-20 border-2 border-dotted border-gray-300 text-gray-400 rounded-full cursor-pointer" data-attachment-placeholder>
             <svg class="flex-shrink-0 size-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
               <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>

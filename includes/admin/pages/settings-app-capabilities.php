@@ -38,7 +38,7 @@ echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_o
           <div class="grow">
             <h3 class="flex items-center text-sm text-gray-800 font-semibold">
               <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[9px] leading-none font-medium bg-yellow-50 border border-yellow-300 text-yellow-600">Beta</span>' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
 ?>
               <?php 
 esc_html_e( 'Smooth Page Transitions', 'progressify' );
@@ -50,14 +50,14 @@ esc_html_e( 'Smooth Page Transitions', 'progressify' );
                 </svg>
                 <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
                   <?php 
-esc_html_e( 'Smooth Page Transitions feature offers a native app-like experience by loading content without full page reloads, adding smooth slide and fade transitions plus a progress bar during loading.', 'progressify' );
+esc_html_e( 'Smooth Page Transitions feature offers a native app-like experience by loading pages with fade transitions.', 'progressify' );
 ?>
                 </span>
               </button>
             </h3>
             <p class="mt-0.5 text-xs text-gray-500">
               <?php 
-esc_html_e( 'Smoothly load pages without full page reloads.', 'progressify' );
+esc_html_e( 'Smoothly load pages with fade transitions.', 'progressify' );
 ?>
             </p>
           </div>
@@ -68,98 +68,6 @@ esc_html_e( 'Smoothly load pages without full page reloads.', 'progressify' );
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
-          "field": "smoothPageTransitions",
-          "value": "on",
-          "mode": "visibility"
-        }'>
-          <div id="settingSmoothPageTransitionsProgressBar" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
-            <label for="smoothPageTransitionsProgressBar" class="cursor-pointer flex gap-x-3">
-              <div class="grow">
-                <h3 class="flex items-center text-sm text-gray-800 font-semibold">
-                  <?php 
-esc_html_e( 'Loading Progress Bar', 'progressify' );
-?>
-                  <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
-                    <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                      <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
-                      <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
-                    </svg>
-                    <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-                      <?php 
-esc_html_e( 'Enabling this options shows a page transition progress on top of the screen as the page loads.', 'progressify' );
-?>
-                    </span>
-                  </button>
-                </h3>
-                <p class="mt-0.5 text-xs text-gray-500">
-                  <?php 
-esc_html_e( 'Display a progress bar at the top of the screen during page transitions.', 'progressify' );
-?>
-                </p>
-              </div>
-              <div class="flex justify-between items-center">
-                <div class="relative inline-block">
-                  <input type="checkbox" id="smoothPageTransitionsProgressBar" name="smoothPageTransitionsProgressBar" class="relative w-11 h-6 !p-px bg-gray-100 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start" <?php 
-?>>
-                </div>
-              </div>
-            </label>
-          </div>
-          <div id="settingSmoothPageTransitionsTransition">
-            <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
-              <?php 
-esc_html_e( 'Transition Type', 'progressify' );
-?>
-              <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
-                <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
-                  <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
-                </svg>
-                <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-                  <?php 
-esc_html_e( 'Select the type of transition you want your pages to be swiped with.', 'progressify' );
-?>
-                </span>
-              </button>
-            </label>
-            <select name="smoothPageTransitionsTransition" required="true" data-dp-select='{
-              "placeholder": "<?php 
-esc_html_e( 'Select Transition Type', 'progressify' );
-?>"
-            }'>
-              <?php 
-?>
-            </select>
-          </div>
-          <div id="settingSmoothPageTransitionsCompatibilityMode">
-            <div class="mb-1.5 flex items-center text-sm font-medium text-gray-800">
-              <?php 
-esc_html_e( 'Compatibility Mode', 'progressify' );
-?>
-              <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
-                <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
-                  <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
-                </svg>
-                <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-                  <?php 
-esc_html_e( 'Enable this only if certain features on your website stop working, and you notice issues where page navigation reloads the entire page instead of transitioning smoothly.', 'progressify' );
-?>
-                </span>
-              </button>
-            </div>
-            <div class="flex gap-x-3 rounded-lg bg-white">
-              <label class="flex items-center gap-x-1.5 cursor-pointer">
-                <input type="checkbox" name="smoothPageTransitionsCompatibilityMode" class="shrink-0 checked:before:!content-none bg-transparent border-gray-300 [&:not(:checked)]:focus:!border-gray-300 shadow-none rounded text-blue-600 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" <?php 
-?>>
-                <span class="text-sm"><?php 
-esc_html_e( 'Use custom content wrapper and force script reinitialization.', 'progressify' );
-?></span>
-              </label>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </fieldset>

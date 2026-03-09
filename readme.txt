@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -107,6 +107,11 @@ Progressify is compatible with any device that supports modern browsers—includ
 5. **App-like UI Components** - Seamlessly integrate features such as loaders, pull-to-refresh, dark mode, navigation tabs, and more.
 
 == Changelog ==
+
+= 1.1.1 =
+* New: Dedicated installation page.
+* Improvement: Improved plugin activation screen.
+* Improvement: Smooth Page Transitions feature is now using View Transitions API.
 
 = 1.1.0 =
 * New: Show subscription controls for logged in users only.
