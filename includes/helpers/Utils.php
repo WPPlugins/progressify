@@ -1,5 +1,5 @@
 <?php
-namespace DaftPlug\Progressify\Helper;
+namespace DaftPlug\Progressify\Helpers;
 
 use DeviceDetector\DeviceDetector;
 
@@ -33,23 +33,24 @@ final class Utils
     return false;
   }
 
-  public static function isCurrentDeviceSupported($supportedDevices = null, $supportAllDevices = null)
+  public static function enqueueUaDetector()
   {
-    if ($supportAllDevices === null) {
-      $supportAllDevices = self::getSetting('supportAllDevices');
+    $dependencies = [];
+
+    if (!wp_script_is('progressify-ua-detector', 'registered')) {
+      wp_register_script('progressify-ua-parser', plugins_url('assets/js/vendor/ua-parser.min.js', PROGRESSIFY_FILE), [], '1.0.41', true);
+      $dependencies[] = 'progressify-ua-parser';
+
+      wp_register_script('progressify-ua-detector', plugins_url('assets/js/vendor/uaDetector.js', PROGRESSIFY_FILE), $dependencies, PROGRESSIFY_VERSION, true);
+      $dependencies[] = 'progressify-ua-detector';
+
+      wp_localize_script('progressify-ua-detector', 'progressify_ua_detector_vars', [
+        'supportAllPlatforms' => self::getSetting('supportAllPlatforms'),
+        'supportedPlatforms' => (array) self::getSetting('supportedPlatforms'),
+      ]);
     }
 
-    if ($supportAllDevices === 'on') {
-      return true;
-    }
-
-    if ($supportedDevices === null) {
-      $supportedDevices = (array) self::getSetting('supportedDevices');
-    }
-
-    $supportedDevices = (array) $supportedDevices;
-
-    return (self::isPlatform('smartphone') && in_array('smartphone', $supportedDevices, true)) || (self::isPlatform('tablet') && in_array('tablet', $supportedDevices, true)) || (self::isPlatform('desktop') && in_array('desktop', $supportedDevices, true));
+    wp_enqueue_script('progressify-ua-detector');
   }
 
   public static function isPluginActive($pluginSlug)
@@ -69,6 +70,7 @@ final class Utils
       'ultimatemember' => 'ultimate-member/ultimate-member.php',
       'wprocket' => 'wp-rocket/wp-rocket.php',
       'lightspeed' => 'lightspeed-cache/lightspeed-cache.php',
+      'fluentcommunity' => 'fluent-community/fluent-community.php',
     ];
 
     return is_plugin_active($paths[strtolower($pluginSlug)] ?? "{$pluginSlug}/{$pluginSlug}.php");

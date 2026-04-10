@@ -134,6 +134,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     for (let i = 0; i < retries; i++) {
       try {
         const pwaUserId = await getOrCreatePwaUserId();
+        const clientUserData = window.ProgressifyUADetector ? window.ProgressifyUADetector.getUserData() : {};
         const response = await fetch(`${pwaTrackerJsVars.restUrl}progressify/v1/pwa-users/upsert`, {
           method: 'PUT',
           credentials: 'include',
@@ -141,7 +142,12 @@ document.addEventListener('DOMContentLoaded', async function () {
             'X-WP-Nonce': pwaTrackerJsVars.restNonce,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ pwaUserId }),
+          body: JSON.stringify({
+            pwaUserId,
+            device: clientUserData.device,
+            os: clientUserData.os,
+            browser: clientUserData.browser,
+          }),
         });
 
         if (!response.ok) {

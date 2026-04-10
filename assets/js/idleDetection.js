@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported || !window.ProgressifyUADetector.isMobile()) return;
+
   const idleDetectionJsVars = window['progressify_idle_detection_js_vars'] || {};
 
   if (!('IdleDetector' in window)) {

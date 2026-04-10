@@ -1,0 +1,773 @@
+<?php
+
+use DaftPlug\Progressify\Features\WebAppManifest\PwaAssets;
+use DaftPlug\Progressify\Helpers\Utils;
+if ( !defined( 'ABSPATH' ) ) {
+    exit;
+}
+$progressifyUpgradeUrl = esc_url( Utils::getPricingUrl() );
+$progressifyUpgradeLink = sprintf( '<a class="font-bold hover:underline cursor-pointer" href="%s" target="_blank">%s</a>', $progressifyUpgradeUrl, esc_html__( 'Upgrade to Pro 🚀', 'progressify' ) );
+?>
+
+<!-- Push Notifications Subscribers -->
+<div id="pushNotificationsSubscribers" class="max-w-6xl 2xl:max-w-7xl w-full mx-auto flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl">
+  <div class="px-6 py-4 grid gap-3 md:flex md:justify-between md:items-center border-b border-gray-200">
+    <div>
+      <h2 class="text-lg font-semibold text-gray-800">
+        <?php 
+esc_html_e( 'Push Notifications Subscribers', 'progressify' );
+?>
+      </h2>
+      <p class="text-sm text-gray-600">
+        <?php 
+esc_html_e( 'List of your users who are subscribed for push notifications.', 'progressify' );
+?>
+      </p>
+    </div>
+    <button type="button" id="send-notification-button" class="hidden w-max py-2 px-3 items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="send-notification-popup" data-dp-open-overlay="#send-notification-popup">
+      <svg class="flex-shrink-0 size-4" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+      <?php 
+esc_html_e( 'Send Push Notification', 'progressify' );
+?>
+    </button>
+  </div>
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="hidden bg-gray-50">
+      <tr>
+        <th scope="col" class="ps-6 py-3 text-start">
+          <div class="flex items-center gap-x-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
+              <?php 
+esc_html_e( 'Country', 'progressify' );
+?>
+            </span>
+          </div>
+        </th>
+        <th scope="col" class="ps-6 py-3 text-start">
+          <div class="flex items-center gap-x-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
+              <?php 
+esc_html_e( 'Operating System', 'progressify' );
+?>
+            </span>
+          </div>
+        </th>
+        <th scope="col" class="px-6 py-3 text-start">
+          <div class="flex items-center gap-x-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
+              <?php 
+esc_html_e( 'Browser', 'progressify' );
+?>
+            </span>
+          </div>
+        </th>
+        <th scope="col" class="px-6 py-3 text-start">
+          <div class="flex items-center gap-x-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
+              <?php 
+esc_html_e( 'Date', 'progressify' );
+?>
+            </span>
+          </div>
+        </th>
+        <th scope="col" class="px-6 py-3 text-end">
+          <div class="flex items-center gap-x-2">
+            <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
+              <?php 
+esc_html_e( 'Actions', 'progressify' );
+?>
+            </span>
+          </div>
+        </th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      <tr>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block w-7 h-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow">
+                <p class="bg-gray-200 rounded-full h-2 w-18 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded-full animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <p class="w-20 h-2.5 bg-gray-200 rounded-full animate-pulse"></p>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-1.5">
+            <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block w-7 h-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow">
+                <p class="bg-gray-200 rounded-full h-2 w-18 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded-full animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <p class="w-20 h-2.5 bg-gray-200 rounded-full animate-pulse"></p>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-1.5">
+            <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block w-7 h-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow">
+                <p class="bg-gray-200 rounded-full h-2 w-18 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded-full animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <p class="w-20 h-2.5 bg-gray-200 rounded-full animate-pulse"></p>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-1.5">
+            <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block w-7 h-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow">
+                <p class="bg-gray-200 rounded-full h-2 w-18 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded-full animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <p class="w-20 h-2.5 bg-gray-200 rounded-full animate-pulse"></p>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-1.5">
+            <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block w-7 h-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow">
+                <p class="bg-gray-200 rounded-full h-2 w-18 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded-full animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <p class="w-20 h-2.5 bg-gray-200 rounded-full animate-pulse"></p>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-1.5">
+            <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block w-7 h-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow">
+                <p class="bg-gray-200 rounded-full h-2 w-18 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded-full animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <p class="w-20 h-2.5 bg-gray-200 rounded-full animate-pulse"></p>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-1.5">
+            <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block w-7 h-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow">
+                <p class="bg-gray-200 rounded-full h-2 w-18 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <div class="flex items-center gap-x-1.5">
+              <span class="inline-block size-5 rounded-full animate-pulse bg-gray-200"></span>
+              <div class="grow space-y-1">
+                <p class="bg-gray-200 rounded-full h-2 w-16 animate-pulse"></p>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-2.5">
+            <p class="w-20 h-2.5 bg-gray-200 rounded-full animate-pulse"></p>
+          </div>
+        </td>
+        <td class="size-px whitespace-nowrap">
+          <div class="px-6 py-1.5">
+            <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="px-6 py-4 grid gap-3 md:flex md:justify-between md:items-center border-t border-gray-200">
+    <div class="relative flex items-center gap-x-4">
+      <p class="text-sm text-gray-600">
+        <?php 
+esc_html_e( 'Total:', 'progressify' );
+?>
+        <span class="font-semibold text-gray-800" id="totalSubscribers">0</span>
+      </p>
+    </div>
+    <div class="hidden gap-x-2" id="pagination">
+      <button type="button" class="py-1.5 px-2 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 data-[disabled=true]::opacity-50 data-[disabled=true]::pointer-events-none" id="prevButton">
+        <svg class="flex-shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        <?php 
+esc_html_e( 'Prev', 'progressify' );
+?>
+      </button>
+      <button type="button" class="py-1.5 px-2 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 data-[disabled=true]::opacity-50 data-[disabled=true]::pointer-events-none" id="nextButton">
+        <?php 
+esc_html_e( 'Next', 'progressify' );
+?>
+        <svg class="flex-shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- Send Push Notification Modal -->
+<form id="send-notification-popup" class="fixed inset-0 z-[99999] invisible data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:duration-300 opacity-0 ease-out transition-all max-w-xl w-full !m-auto h-max flex items-center" role="dialog" tabindex="-1" aria-labelledby="send-notification-popup-label" data-dp-overlay="#send-notification-popup">
+  <div class="w-full max-h-[calc(100vh-6rem)] flex flex-col bg-white rounded-xl pointer-events-auto shadow-[0_10px_40px_10px_rgba(0,0,0,0.08)]">
+    <div class="py-2.5 px-4 flex justify-between items-center border-b">
+      <div class="flex items-center gap-x-1.5">
+        <h3 id="send-notification-popup-label" class="text-base font-medium text-gray-800">
+          <?php 
+esc_html_e( 'Send Push Notification', 'progressify' );
+?>
+        </h3>
+        <button type="button" class="group/tooltip relative cursor-help mt-0.5 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
+          <svg class="shrink-0 size-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <path d="M12 17h.01"></path>
+          </svg>
+          <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
+            <?php 
+esc_html_e( 'The push notification will be sent to all of your subscribers.', 'progressify' );
+?>
+          </span>
+        </button>
+      </div>
+      <button type="button" class="size-6 inline-flex justify-center items-center gap-x-2 rounded-full border border-transparent bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" aria-label="Close" data-dp-close-overlay="#send-notification-popup">
+        <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="p-4 space-y-7 overflow-x-hidden [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-gray-300">
+      <?php 
+?>
+      <div class="w-full flex items-center bg-blue-50 rounded-xl p-3">
+        <div class="shrink-0 relative size-14">
+          <?php 
+echo ( esc_html( Utils::getSetting( 'appIcon' ) ) ? '<img class="size-full rounded-xl shadow-sm" src="' . esc_url( PwaAssets::getPwaIconUrl( 'maskable', 180 ) ) . '">' : '<div class="size-full rounded-xl shadow-sm bg-gray-200"></div>' );
+?>
+          <span class="flex absolute top-0 end-0 -mt-1.5 -me-1.5">
+            <span class="animate-ping absolute inline-flex size-full rounded-full bg-red-400 opacity-75"></span>
+            <span class="relative inline-flex items-center justify-center size-[18px] text-[11px] leading-none bg-red-500 text-white rounded-full">
+              1
+            </span>
+          </span>
+        </div>
+        <p class="ms-4 text-wrap text-[13px] text-blue-600">
+          <?php 
+echo wp_kses_post( $progressifyUpgradeLink . ' ' . esc_html__( 'to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app.', 'progressify' ) );
+?>
+        </p>
+      </div>
+      <?php 
+?>
+      <div class="<?php 
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
+?>">
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php 
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+?>
+          <?php 
+esc_html_e( 'Notification Image', 'progressify' );
+?>
+          <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
+            <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+              <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+            </svg>
+            <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
+              <?php 
+esc_html_e( 'Adds a large image to notification.', 'progressify' );
+?>
+            </span>
+          </button>
+        </label>
+        <div class="group/attachment relative flex items-center justify-start" data-dp-image-attachment='{
+          "mimes": "png,jpg,jpeg,webp"
+        }'>
+          <div class="relative hidden group-has-[[data-attachment-input]:placeholder-shown]/attachment:flex flex-col items-center justify-center text-center rounded-xl w-full h-40 border border-dashed border-gray-300 overflow-hidden cursor-pointer" data-attachment-placeholder>
+            <svg class="w-14 text-gray-400 mx-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
+              <circle cx="9" cy="9" r="2"></circle>
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+            </svg>
+            <div class="mt-1 flex flex-wrap justify-center text-sm leading-6 font-medium text-gray-800">
+              <?php 
+esc_html_e( 'Click to select an image', 'progressify' );
+?>
+            </div>
+            <p class="text-xs text-gray-400">
+              <?php 
+esc_html_e( 'Select an image to display in your notification.', 'progressify' );
+?>
+            </p>
+          </div>
+          <div class="group group-has-[[data-attachment-input]:placeholder-shown]/attachment:hidden flex relative items-center justify-center rounded-xl w-full h-40 overflow-hidden">
+            <img class="flex-shrink-0 size-full object-cover" src="" alt="<?php 
+esc_html_e( 'Notification Image', 'progressify' );
+?>" data-attachment-image />
+            <span class="opacity-0 group-hover:opacity-100 flex absolute size-full items-center justify-center bg-black/45 transition cursor-pointer" data-attachment-delete>
+              <span class="size-5 inline-flex justify-center items-center gap-x-1.5 font-medium text-sm rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm hover:bg-gray-50 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none focus:outline-none focus:bg-gray-50">
+                <svg class="flex-shrink-0 size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18"></path>
+                  <path d="M6 6 18 18"></path>
+                </svg>
+              </span>
+            </span>
+          </div>
+          <input type="text" name="notificationImage" class="!block absolute pointer-events-none w-px left-0 appearance-none opacity-0" placeholder="" data-attachment-input />
+        </div>
+      </div>
+      <div>
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php 
+esc_html_e( 'Notification Title', 'progressify' );
+?>
+          <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
+            <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+              <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+            </svg>
+            <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
+              <?php 
+esc_html_e( 'Enter the title of your notification.', 'progressify' );
+?>
+            </span>
+          </button>
+        </label>
+        <input name="notificationTitle" type="text" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
+esc_html_e( 'Enter Notification Title', 'progressify' );
+?>" autocomplete="off" autofocus required>
+      </div>
+      <div>
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php 
+esc_html_e( 'Notification Message', 'progressify' );
+?>
+          <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
+            <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+              <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+            </svg>
+            <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
+              <?php 
+esc_html_e( 'Enter the message of your notification.', 'progressify' );
+?>
+            </span>
+          </button>
+        </label>
+        <textarea name="notificationMessage" class="overflow-hidden resize-none py-2 px-3 block w-full min-h-24 border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none [field-sizing:content]" placeholder="<?php 
+esc_html_e( 'Enter Notification Message', 'progressify' );
+?>" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required></textarea>
+      </div>
+      <div>
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php 
+esc_html_e( 'Notification URL', 'progressify' );
+?>
+          <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
+            <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+              <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+            </svg>
+            <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
+              <?php 
+esc_html_e( 'Enter the URL of your notification. Your users will be redirected to this URL after they click on your notification.', 'progressify' );
+?>
+            </span>
+          </button>
+        </label>
+        <input name="notificationUrl" type="url" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
+esc_html_e( 'Enter Notification URL', 'progressify' );
+?>" value="<?php 
+echo esc_url( Utils::getHomeUrl() );
+?>" autocomplete="off" required>
+      </div>
+      <div class="<?php 
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
+?>">
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php 
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+?>
+          <?php 
+esc_html_e( 'Action Buttons', 'progressify' );
+?>
+          <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
+            <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+              <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+            </svg>
+            <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
+              <?php 
+esc_html_e( 'Adds action buttons to your notification. You can add up to two action buttons per notification. However, not all browsers support action buttons, so they will only be displayed for users with compatible browsers.', 'progressify' );
+?>
+            </span>
+          </button>
+        </label>
+        <div class="space-y-3" data-dp-copy-markup-wrapper="notificationActionButtons">
+          <div class="flex gap-2" data-dp-copy-markup-target="notificationActionButton">
+            <div class="flex-grow">
+              <input name="notificationActionButtons[text]" type="text" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
+esc_html_e( 'Enter Action Button Text', 'progressify' );
+?>">
+            </div>
+            <div class="flex-grow">
+              <input name="notificationActionButtons[url]" type="url" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
+esc_html_e( 'Enter Action Button URL', 'progressify' );
+?>">
+            </div>
+            <div class="flex-none flex items-center ml-1.5">
+              <button type="button" class="py-1 px-1 inline-flex justify-center items-center gap-x-1.5 font-medium text-sm rounded-full bg-gray-100 border border-transparent text-gray-600 hover:bg-gray-200 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none focus:outline-none focus:bg-gray-200" data-dp-copy-markup-delete="notificationActionButton" aria-label="<?php 
+esc_html_e( 'Delete Action Button', 'progressify' );
+?>">
+                <svg class="block flex-shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3 text-end">
+          <button type="button" data-dp-copy-markup='{
+            "wrapper": "notificationActionButtons",
+            "target": "notificationActionButton",
+            "firstShown": true,
+            "limit": 2
+          }' class="py-1.5 px-2 inline-flex items-center gap-x-1 text-xs font-medium rounded-full border border-dashed border-gray-200 bg-white text-gray-800 hover:bg-gray-50 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none focus:outline-none focus:bg-gray-50">
+            <svg class="flex-shrink-0 size-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>
+            <?php 
+esc_html_e( 'Add Action Button', 'progressify' );
+?>
+          </button>
+        </div>
+      </div>
+      <div class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
+?>">
+        <label for="notificationVibration" class="cursor-pointer flex gap-x-3">
+          <div class="grow">
+            <h3 class="flex items-center text-sm text-gray-800 font-semibold">
+              <?php 
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+?>
+              <?php 
+esc_html_e( 'Vibration', 'progressify' );
+?>
+              <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
+                <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+                  <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+                </svg>
+                <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
+                  <?php 
+esc_html_e( 'Allows notification to vibrate the user\'s device as soon as it\'s delivered. This will only work on the mobile and tablet devices as desktop devices do not have vibrations.', 'progressify' );
+?>
+                </span>
+              </button>
+            </h3>
+            <p class="mt-0.5 text-xs text-gray-500">
+              <?php 
+esc_html_e( 'If enabled, your notification will vibrate the user\'s device upon delivery.', 'progressify' );
+?>
+            </p>
+          </div>
+          <div class="flex justify-between items-center">
+            <div class="relative inline-block">
+              <input type="checkbox" id="notificationVibration" name="notificationVibration" class="relative w-11 h-6 !p-px bg-gray-100 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start">
+            </div>
+          </div>
+        </label>
+      </div>
+      <div class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
+?>">
+        <label for="notificationPersistent" class="cursor-pointer flex gap-x-3">
+          <div class="grow">
+            <h3 class="flex items-center text-sm text-gray-800 font-semibold">
+              <?php 
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+?>
+              <?php 
+esc_html_e( 'Persistent', 'progressify' );
+?>
+              <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
+                <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
+                  <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
+                </svg>
+                <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
+                  <?php 
+esc_html_e( 'Your notification will not hide automatically after some time and it will require user interaction to be dismissed.', 'progressify' );
+?>
+                </span>
+              </button>
+            </h3>
+            <p class="mt-0.5 text-xs text-gray-500">
+              <?php 
+esc_html_e( 'If enabled, the notification will remain visible until the user interacts with it.', 'progressify' );
+?>
+            </p>
+          </div>
+          <div class="flex justify-between items-center">
+            <div class="relative inline-block">
+              <input type="checkbox" id="notificationPersistent" name="notificationPersistent" class="relative w-11 h-6 !p-px bg-gray-100 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start">
+            </div>
+          </div>
+        </label>
+      </div>
+    </div>
+    <div class="py-3 px-4 flex justify-end items-center gap-x-2 border-t">
+      <button type="button" class="py-2 px-3 inline-flex justify-center items-center text-start bg-white border border-gray-200 text-gray-800 text-sm font-medium rounded-lg shadow-sm align-middle hover:bg-gray-50 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" id="previewPushNotification">
+        <?php 
+esc_html_e( 'Preview', 'progressify' );
+?>
+      </button>
+      <button type="submit" class="group py-2 px-3 inline-flex justify-center items-center gap-x-2 text-start bg-blue-600 border border-blue-600 text-white text-sm font-medium rounded-lg shadow-sm align-middle hover:bg-blue-700 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none focus:outline-none focus:ring-1 focus:ring-blue-300">
+        <span class="hidden group-data-[sending=true]:inline-block animate-spin size-4 border-[3px] border-current border-t-transparent text-white rounded-full transition" role="status" aria-label="loading">
+          <span class="sr-only"><?php 
+esc_html_e( 'Sending...', 'progressify' );
+?></span>
+        </span>
+        <?php 
+esc_html_e( 'Send Notification', 'progressify' );
+?>
+      </button>
+    </div>
+  </div>
+</form>

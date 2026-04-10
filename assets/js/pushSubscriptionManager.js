@@ -105,6 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
           applicationServerKey: this.urlBase64ToUint8Array(pushSubscriptionManagerJsVars.vapidPublicKey),
         });
 
+        const clientUserData = window.ProgressifyUADetector ? window.ProgressifyUADetector.getUserData() : {};
         const response = await fetch(`${pushSubscriptionManagerJsVars.restUrl}progressify/v1/push-subscription/add`, {
           method: 'POST',
           credentials: 'include',
@@ -117,6 +118,9 @@ document.addEventListener('DOMContentLoaded', function () {
             authKey: subscription.getKey('auth') ? btoa(String.fromCharCode.apply(null, new Uint8Array(subscription.getKey('auth')))) : null,
             p256dhKey: subscription.getKey('p256dh') ? btoa(String.fromCharCode.apply(null, new Uint8Array(subscription.getKey('p256dh')))) : null,
             contentEncoding: (PushManager.supportedContentEncodings || ['aesgcm'])[0],
+            device: clientUserData.device,
+            os: clientUserData.os,
+            browser: clientUserData.browser,
           }),
         });
 

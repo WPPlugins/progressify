@@ -553,7 +553,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     `);
 
-      const { device, os, browser } = installPromptJsVars.userData;
+      const { device, os, browser } = window.ProgressifyUADetector;
       let btnIconSvg = '';
       let btnIconText = wp.i18n.__('Click to Install', 'progressify');
 
@@ -702,7 +702,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     `);
 
-      const { device, os, browser } = installPromptJsVars.userData;
+      const { device, os, browser } = window.ProgressifyUADetector;
       let steps = [];
       let stepNumber = 1;
 

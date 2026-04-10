@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', async function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported) return;
+
   const pushButtonJsVars = window['progressify_push_button_js_vars'] || {};
 
   const getContrastTextColor = (backgroundColor) => {

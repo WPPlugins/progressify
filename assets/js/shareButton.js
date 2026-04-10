@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported) return;
+
   const shareButtonJsVars = window['progressify_share_button_js_vars'] || {};
 
   const getContrastTextColor = (backgroundColor) => {

@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', async function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported) return;
+
   if (!('storage' in navigator && 'persist' in navigator.storage)) {
     console.warn('Persistent storage is not supported in this browser.');
     return;

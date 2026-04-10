@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported) return;
+
   function toggleBlur(isBlur) {
     var val = isBlur ? 'blur(3px)' : 'initial';
     // First, ensure transition is set

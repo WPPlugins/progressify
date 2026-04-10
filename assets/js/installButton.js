@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported) return;
+
   const installButtonJsVars = window['progressify_install_button_js_vars'] || {};
 
   const getContrastTextColor = (backgroundColor) => {

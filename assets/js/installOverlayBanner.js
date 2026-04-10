@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported) return;
+
   const installOverlayBannerJsVars = window['progressify_install_overlay_banner_js_vars'] || {};
 
   const getContrastTextColor = (backgroundColor) => {

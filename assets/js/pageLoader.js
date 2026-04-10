@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported) return;
+
   const pageLoaderJsVars = window['progressify_page_loader_js_vars'] || {};
 
   const getContrastTextColor = (backgroundColor) => {

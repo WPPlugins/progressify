@@ -15,7 +15,8 @@ export function initSettings() {
 }
 
 // Helper function to handle PWA asset generation
-async function handlePwaAssetGeneration(parsedSettings, loadingToast) {
+// Returns true if PWA assets were generated (or not needed), false if generation failed
+async function handlePwaAssetGeneration(parsedSettings) {
   try {
     // Generate PWA assets if the PWA icon or background color is changed
     if (parsedSettings.appIcon && parsedSettings.backgroundColor && (parsedSettings.appIcon !== jsVars.settings.appIcon || parsedSettings.backgroundColor !== jsVars.settings.backgroundColor)) {
@@ -24,15 +25,10 @@ async function handlePwaAssetGeneration(parsedSettings, loadingToast) {
 
       await generateAndSendPwaAssets(iconUrl, backgroundColor);
     }
+    return true;
   } catch (error) {
     console.error('Failed to generate PWA assets:', error);
-
-    // Hide loading toast and show warning
-    loadingToast.css('opacity', '0');
-    setTimeout(() => loadingToast.remove(), 200);
-
-    showToast(wp.i18n.__('Warning', 'progressify'), wp.i18n.__('Settings saved but PWA assets generation failed.', 'progressify'), 'warning', 'top-right', true, false);
-    throw error; // Re-throw to prevent success message
+    return false;
   }
 }
 
@@ -165,17 +161,24 @@ export async function saveSettings(form = null) {
     const data = await response.json();
 
     if (data.status === 'success') {
+      // Update cached settings so subsequent saves don't re-trigger PWA asset generation unnecessarily
+      jsVars.settings = { ...jsVars.settings, ...parsedSettings };
+
       // Handle PWA asset generation if needed
-      await handlePwaAssetGeneration(parsedSettings, loadingToast);
+      const pwaAssetsOk = await handlePwaAssetGeneration(parsedSettings);
 
       // Generate service worker file
       await generateServiceWorkerFile();
 
-      // Hide loading toast and show success message
+      // Hide loading toast and show appropriate message
       loadingToast.css('opacity', '0');
       setTimeout(() => loadingToast.remove(), 200);
 
-      showToast(wp.i18n.__('Settings Saved', 'progressify'), wp.i18n.__('Changes have been saved.', 'progressify'), 'success', 'top-right', true, false);
+      if (pwaAssetsOk) {
+        showToast(wp.i18n.__('Settings Saved', 'progressify'), wp.i18n.__('Changes have been saved.', 'progressify'), 'success', 'top-right', true, false);
+      } else {
+        showToast(wp.i18n.__('Warning', 'progressify'), wp.i18n.__('Settings saved but PWA assets generation failed.', 'progressify'), 'warning', 'top-right', true, false);
+      }
     } else {
       // Hide loading toast before throwing error
       loadingToast.css('opacity', '0');

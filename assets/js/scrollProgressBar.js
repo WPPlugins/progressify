@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ProgressifyUADetector || !window.ProgressifyUADetector.isSupported) return;
+
   const scrollProgressBarJsVars = window['progressify_scroll_progress_bar_js_vars'] || {};
 
   class ProgressifyScrollProgressBar extends HTMLElement {
