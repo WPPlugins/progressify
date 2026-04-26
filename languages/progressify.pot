@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.2.2\n"
+"Project-Id-Version: Progressify 1.2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-10T23:10:14+00:00\n"
+"POT-Creation-Date: 2026-04-26T06:36:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -126,7 +126,7 @@ msgid "Excellent"
 msgstr ""
 
 #: includes/admin/views/dashboard.php:248
-msgid "to unlock precise action items that directly improve your PWA score and help your web app run faster, smoother, and feel truly app-like."
+msgid "to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like."
 msgstr ""
 
 #: includes/admin/views/dashboard.php:270
@@ -155,72 +155,6 @@ msgstr ""
 
 #: includes/admin/views/dashboard.php:300
 msgid "to unlock monthly and yearly analytics."
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:7
-msgid "Get Mobile Apps"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:8
-msgid "Get Android and iOS apps that mirror your website in real-time, requiring no updates, and publish your web app to the Google Play Store and App Store to reach more users."
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:13
-#: includes/admin/views/settings-web-app-manifest.php:547
-msgid "Android"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:28
-#: includes/admin/views/get-mobile-apps__premium_only.php:106
-msgid "one-time payment"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:31
-msgid "Perfect for bringing your web app to Android devices through the Google Play Store."
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:43
-msgid "Includes an Android app package"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:51
-msgid "Publish to Google Play Store"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:59
-msgid "Reach 2.5+ billion Android users"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:67
-msgid "No app updates required"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:74
-msgid "Android & iOS"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:97
-msgid "Discount Applied"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:109
-msgid "Ideal for reaching both Android and iOS users via the Google Play Store and Apple App Store."
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:121
-msgid "Everything from the Android"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:129
-msgid "Plus an iOS app package"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:137
-msgid "Also publish to Apple App Store"
-msgstr ""
-
-#: includes/admin/views/get-mobile-apps__premium_only.php:145
-msgid "Reach an additional 1.5+ billion iOS users"
 msgstr ""
 
 #: includes/admin/views/push-notifications.php:19
@@ -917,8 +851,8 @@ msgstr ""
 
 #: includes/admin/views/settings-offline-usage.php:81
 #: includes/admin/views/settings-web-app-manifest.php:286
-#: includes/admin/views/settings-web-app-manifest.php:652
-#: includes/admin/views/settings-web-app-manifest.php:700
+#: includes/admin/views/settings-web-app-manifest.php:647
+#: includes/admin/views/settings-web-app-manifest.php:695
 msgid "Enter Path"
 msgstr ""
 
@@ -1731,7 +1665,7 @@ msgid "Makes each page individually installable by pulling app details from the 
 msgstr ""
 
 #: includes/admin/views/settings-web-app-manifest.php:64
-#: includes/admin/views/settings-web-app-manifest.php:691
+#: includes/admin/views/settings-web-app-manifest.php:686
 msgid "App Icon"
 msgstr ""
 
@@ -2093,54 +2027,52 @@ msgstr ""
 msgid "Related application option gives you the ability to list your native applications related to your web app, for cross-promotion or additional functionality. So if you will relate your native application to your PWA, the browser will prompt the user with your native app instead of the PWA web app. If you don't have a native application for your web app, you can request them by clicking the \"Generate Mobile Apps\" button on the header or navigation menu."
 msgstr ""
 
-#. translators: %1$s: opening anchor tag, %2$s: closing anchor tag.
-#: includes/admin/views/settings-web-app-manifest.php:537
-#, php-format
-msgid "Don't have native apps? You can %1$sget mobile apps%2$s now."
-msgstr ""
-
-#: includes/admin/views/settings-web-app-manifest.php:545
-#: includes/admin/views/settings-web-app-manifest.php:588
+#: includes/admin/views/settings-web-app-manifest.php:540
+#: includes/admin/views/settings-web-app-manifest.php:583
 msgid "Select Platform"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:550
+#: includes/admin/views/settings-web-app-manifest.php:542
+msgid "Android"
+msgstr ""
+
+#: includes/admin/views/settings-web-app-manifest.php:545
 msgid "iOS"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:553
+#: includes/admin/views/settings-web-app-manifest.php:548
 msgid "Windows"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:558
-#: includes/admin/views/settings-web-app-manifest.php:591
+#: includes/admin/views/settings-web-app-manifest.php:553
+#: includes/admin/views/settings-web-app-manifest.php:586
 msgid "Enter App ID"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:581
-#: includes/admin/views/settings-web-app-manifest.php:609
+#: includes/admin/views/settings-web-app-manifest.php:576
+#: includes/admin/views/settings-web-app-manifest.php:604
 msgid "Add Related Application"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:619
+#: includes/admin/views/settings-web-app-manifest.php:614
 msgid "App Shortcuts"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:626
+#: includes/admin/views/settings-web-app-manifest.php:621
 msgid "App shortcuts help users quickly start common or recommended tasks within your web app. Easy access to those tasks from anywhere the app icon is displayed will enhance users productivity as well as increase their engagement with the web app. The app shortcuts menu is invoked by right-clicking the app icon in the taskbar (Windows) or dock (macOS) on the user's desktop, or long pressing the app's launcher icon on Android."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:643
+#: includes/admin/views/settings-web-app-manifest.php:638
 msgid "App Shortcut Icon"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:647
-#: includes/admin/views/settings-web-app-manifest.php:695
+#: includes/admin/views/settings-web-app-manifest.php:642
+#: includes/admin/views/settings-web-app-manifest.php:690
 msgid "Enter Shortcut Name"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:676
-#: includes/admin/views/settings-web-app-manifest.php:719
+#: includes/admin/views/settings-web-app-manifest.php:671
+#: includes/admin/views/settings-web-app-manifest.php:714
 msgid "Add App Shortcut"
 msgstr ""
 
@@ -2171,6 +2103,10 @@ msgstr ""
 
 #: includes/features/dashboard/classes/PwaScorecard.php:34
 msgid "Get Android and iOS mobile apps"
+msgstr ""
+
+#: includes/features/dashboard/classes/PwaScorecard.php:36
+msgid "Send an email to support@daftplug.com with the email address used during your Pro purchase and the website URL where the plugin is active, and we'll generate and deliver your Android and iOS apps directly to you."
 msgstr ""
 
 #: includes/features/dashboard/classes/PwaScorecard.php:41
@@ -2922,14 +2858,6 @@ msgstr ""
 
 #: includes/admin/_src/js/modules/appShortcutIconUpload__premium_only.js:36
 msgid "Select App Shortcut Icon"
-msgstr ""
-
-#: includes/admin/_src/js/modules/getMobileApps__premium_only.js:56
-msgid "Thank you for the payment! We are starting to create apps for you and will send it to you soon."
-msgstr ""
-
-#: includes/admin/_src/js/modules/getMobileApps__premium_only.js:76
-msgid "Payment failed! Please try again or contact us on support@daftplug.com"
 msgstr ""
 
 #: includes/admin/_src/js/modules/pushModal.js:89

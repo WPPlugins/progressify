@@ -59,7 +59,7 @@ $progressifyBackgroundTextColor = progressifyGetContrastTextColor($progressifyBa
   <meta name="twitter:description" content="<?php echo esc_attr($progressifyAppDescription); ?>">
   <meta name="twitter:image" content="<?php echo esc_url($progressifyAppIcon); ?>">
   <?php // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Standalone HTML page outside WP context, wp_enqueue_script() is not available. ?>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="<?php echo esc_url(plugins_url('assets/js/vendor/tailwindcss-browser.min.js', PROGRESSIFY_FILE)); ?>"></script>
   <style type="text/tailwindcss">
     @theme {
       --color-themeColor: <?php echo esc_attr($progressifyThemeColor); ?>;

@@ -28,7 +28,7 @@ class PwaScorecard {
                 'condition' => empty( Utils::getSetting( 'relatedApplications' ) ) || count( Utils::getSetting( 'relatedApplications' ) ) === 1 && empty( Utils::getSetting( 'relatedApplications' )[0]['platform'] ) && empty( Utils::getSetting( 'relatedApplications' )[0]['id'] ),
                 'title'     => esc_html__( 'Get Android and iOS mobile apps', 'progressify' ),
                 'icon'      => '<img class="size-4" src="' . plugins_url( 'assets/media/icons/operating-systems/androios.png', PROGRESSIFY_FILE ) . '" alt="Androios"/>',
-                'link'      => admin_url( 'admin.php?page=progressify-get-mobile-apps' ),
+                'tooltip'   => esc_html__( 'Send an email to support@daftplug.com with the email address used during your Pro purchase and the website URL where the plugin is active, and we\'ll generate and deliver your Android and iOS apps directly to you.', 'progressify' ),
             ],
             'https'                           => [
                 'weight'    => 10,

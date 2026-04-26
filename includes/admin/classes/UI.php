@@ -151,8 +151,8 @@ class UI {
 
     public function redirectMainPageToDashboard() {
         global $pagenow;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- No form processing, just admin menu routing.
         if ( $pagenow === 'admin.php' && isset( $_GET['page'] ) && sanitize_text_field( wp_unslash( $_GET['page'] ) ) === 'progressify' ) {
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- No form processing, just admin menu routing.
             wp_safe_redirect( admin_url( 'admin.php?page=progressify-dashboard' ) );
             exit;
         }

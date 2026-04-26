@@ -253,7 +253,7 @@ esc_html_e( 'Excellent', 'progressify' );
         <div class="mt-5 w-full flex flex-col bg-blue-50 rounded-xl p-3">
           <p class="text-wrap text-[13px] text-blue-600">
             <?php 
-echo wp_kses_post( $progressifyUpgradeLink . ' ' . esc_html__( 'to unlock precise action items that directly improve your PWA score and help your web app run faster, smoother, and feel truly app-like.', 'progressify' ) );
+echo wp_kses_post( $progressifyUpgradeLink . ' ' . esc_html__( 'to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like.', 'progressify' ) );
 ?>
           </p>
           <a class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 rounded-lg bg-blue-600 w-fit cursor-pointer" href="<?php 

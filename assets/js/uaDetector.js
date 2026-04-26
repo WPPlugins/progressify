@@ -1,3 +1,4 @@
+
 /**
  * Progressify UA Detector
  * Client-side device, OS, and browser detection using UAParser.js

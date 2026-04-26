@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
       this.startY = 0;
       this.SWIPE_THRESHOLD = window.innerWidth;
       this.VERTICAL_LIMIT = 100;
-      this.LOCK_DISTANCE = 40;
+      this.LOCK_DISTANCE = 30;
       this.CIRCLE_SIZE = 50;
       this.EDGE_ZONE = 30;
     }

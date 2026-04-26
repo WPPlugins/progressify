@@ -58,7 +58,6 @@ const modulesMap = {
     { init: initAppShortcutIconUpload, name: 'appShortcutIconUpload' },
     { init: initCustomCssJsEditor, name: 'customCssJsEditor' },
   ],
-  
 };
 
 // Initialize modules in the desired order

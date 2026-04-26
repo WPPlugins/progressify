@@ -679,8 +679,6 @@ esc_html_e( 'Related application option gives you the ability to list your nativ
               </span>
             </button>
           </label>
-          <?php 
-?>
         </div>
         <?php 
 ?>
