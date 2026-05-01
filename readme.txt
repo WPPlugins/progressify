@@ -110,6 +110,9 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 == Changelog ==
 
+= 1.2.4 =
+* Fix: Fixed JS error on UA Detector.
+
 = 1.2.3 =
 * Improvement: Android and iOS app generation is now FREE
 * Improvement: Stability improvements.

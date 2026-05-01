@@ -36,7 +36,7 @@ final class Utils
   public static function enqueueUaDetector()
   {
     if (!wp_script_is('progressify-ua-detector', 'registered')) {
-      wp_register_script('progressify-ua-parser', plugins_url('assets/vendor/js/ua-parser.min.js', PROGRESSIFY_FILE), [], PROGRESSIFY_VERSION, true);
+      wp_register_script('progressify-ua-parser', plugins_url('assets/js/vendor/ua-parser.min.js', PROGRESSIFY_FILE), [], PROGRESSIFY_VERSION, true);
       wp_register_script('progressify-ua-detector', plugins_url('assets/js/uaDetector.js', PROGRESSIFY_FILE), ['progressify-ua-parser'], PROGRESSIFY_VERSION, true);
       wp_localize_script('progressify-ua-detector', 'progressify_ua_detector_vars', [
         'supportAllPlatforms' => self::getSetting('supportAllPlatforms'),
