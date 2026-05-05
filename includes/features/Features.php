@@ -2,7 +2,7 @@
 
 namespace DaftPlug\Progressify;
 
-require_once __DIR__ . '/dashboard/Dashboard.php';
+require_once __DIR__ . '/metrics/Metrics.php';
 require_once __DIR__ . '/web-app-manifest/WebAppManifest.php';
 require_once __DIR__ . '/installation/Installation.php';
 require_once __DIR__ . '/offline-usage/OfflineUsage.php';
@@ -18,7 +18,7 @@ class Features
 {
   public function __construct()
   {
-    new Features\Dashboard();
+    new Features\Metrics();
     new Features\WebAppManifest();
     new Features\Installation();
     new Features\OfflineUsage();

@@ -1,6 +1,6 @@
 <?php
 
-namespace DaftPlug\Progressify\Features\Dashboard;
+namespace DaftPlug\Progressify\Features\Metrics;
 
 use DaftPlug\Progressify\Helpers\Utils;
 if ( !defined( 'ABSPATH' ) ) {

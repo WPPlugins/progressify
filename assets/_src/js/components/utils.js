@@ -30,7 +30,7 @@ export function showToast(title, description, type, position = 'bottom-right', a
   let toastWrapper = $daftplugAdmin.find(`.toast-wrapper[data-position="${position}"]`);
 
   if (!toastWrapper.length) {
-    toastWrapper = jQuery(`<div class="toast-wrapper fixed ${positionClasses.join(' ')} space-y-3 z-[99999]" data-position="${position}"></div>`);
+    toastWrapper = jQuery(`<div class="toast-wrapper fixed ${positionClasses.join(' ')} space-y-3 z-[9999999]" data-position="${position}"></div>`);
     $daftplugAdmin.append(toastWrapper);
   }
 

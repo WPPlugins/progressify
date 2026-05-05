@@ -12,7 +12,7 @@ class UI {
         add_filter( 'plugin_action_links_' . PROGRESSIFY_BASENAME, [$this, 'addPluginActionLinks'] );
         add_action( 'admin_enqueue_scripts', [$this, 'loadAssets'] );
         add_action( 'admin_menu', [$this, 'addMenuPages'] );
-        add_action( 'admin_init', [$this, 'redirectMainPageToDashboard'] );
+        add_action( 'admin_init', [$this, 'redirectMainPageToOverview'] );
         \DaftPlug\Progressify\progressify_pro()->add_filter( 'pricing_url', [$this, 'customizePricingUrl'] );
         \DaftPlug\Progressify\progressify_pro()->add_filter(
             'is_submenu_visible',
@@ -149,11 +149,11 @@ class UI {
         return $links;
     }
 
-    public function redirectMainPageToDashboard() {
+    public function redirectMainPageToOverview() {
         global $pagenow;
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- No form processing, just admin menu routing.
         if ( $pagenow === 'admin.php' && isset( $_GET['page'] ) && sanitize_text_field( wp_unslash( $_GET['page'] ) ) === 'progressify' ) {
-            wp_safe_redirect( admin_url( 'admin.php?page=progressify-dashboard' ) );
+            wp_safe_redirect( admin_url( 'admin.php?page=progressify-overview' ) );
             exit;
         }
     }
@@ -164,27 +164,18 @@ class UI {
             'Progressify',
             'manage_options',
             'progressify',
-            [$this, 'renderDashboardPage'],
+            [$this, 'renderOverviewPage'],
             plugins_url( 'assets/media/icons/menu.png', PROGRESSIFY_FILE ),
             55
         );
         add_submenu_page(
             'progressify',
-            'Dashboard',
-            'Dashboard',
+            'Overview',
+            'Overview',
             'manage_options',
-            'progressify-dashboard',
-            [$this, 'renderDashboardPage'],
+            'progressify-overview',
+            [$this, 'renderOverviewPage'],
             1
-        );
-        add_submenu_page(
-            'progressify',
-            'Push Notifications',
-            'Push Notifications',
-            'manage_options',
-            'progressify-push-notifications',
-            [$this, 'renderPushNotificationsPage'],
-            2
         );
         add_submenu_page(
             'progressify',
@@ -193,7 +184,7 @@ class UI {
             'manage_options',
             'progressify-settings',
             [$this, 'renderSettingsPage'],
-            3
+            2
         );
         remove_submenu_page( 'progressify', 'progressify' );
         $this->addMenuSeparators();
@@ -311,12 +302,8 @@ class UI {
 <?php 
     }
 
-    public function renderDashboardPage() {
-        return $this->renderPage( 'dashboard' );
-    }
-
-    public function renderPushNotificationsPage() {
-        return $this->renderPage( 'push-notifications' );
+    public function renderOverviewPage() {
+        return $this->renderPage( 'overview' );
     }
 
     public function renderSettingsPage() {

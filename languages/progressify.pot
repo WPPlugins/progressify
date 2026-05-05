@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.2.4\n"
+"Project-Id-Version: Progressify 1.2.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-01T13:54:02+00:00\n"
+"POT-Creation-Date: 2026-05-05T12:11:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -39,8 +39,7 @@ msgid "https://daftplug.com/"
 msgstr ""
 
 #: includes/admin/classes/UI.php:162
-#: includes/admin/views/dashboard.php:11
-#: includes/admin/views/push-notifications.php:11
+#: includes/admin/views/overview.php:11
 msgid "Upgrade to Pro 🚀"
 msgstr ""
 
@@ -48,278 +47,250 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:19
+#: includes/admin/views/overview.php:19
 msgid "Active PWA Users"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:27
+#: includes/admin/views/overview.php:27
 msgid "Number of users who installed your web app and are actively using it as PWA."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:63
+#: includes/admin/views/overview.php:66
 msgid "to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:73
-#: includes/admin/views/dashboard.php:258
+#: includes/admin/views/overview.php:76
+#: includes/admin/views/overview.php:261
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:94
+#: includes/admin/views/overview.php:97
 msgid "Support All Platforms"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:101
+#: includes/admin/views/overview.php:104
 msgid "The feature controls whether all platforms are supported by the PWA features. If turned off, PWA and plugin features will only apply to selected platforms."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:106
+#: includes/admin/views/overview.php:109
 msgid "Enable PWA and plugin features for all platforms."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:123
+#: includes/admin/views/overview.php:126
 msgid "Supported Platforms"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:130
+#: includes/admin/views/overview.php:133
 msgid "Select platform types that will support plugin features."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:135
+#: includes/admin/views/overview.php:138
 msgid "Select Supported Platforms"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:139
+#: includes/admin/views/overview.php:142
 msgid "Mobile Browsers"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:143
+#: includes/admin/views/overview.php:146
 msgid "Desktop Browsers"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:147
+#: includes/admin/views/overview.php:150
 msgid "Installed PWAs"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:159
+#: includes/admin/views/overview.php:162
 msgid "PWA Scorecard"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:167
+#: includes/admin/views/overview.php:170
 msgid "The scorecard shows the status and overall condition of your PWA setup. Your goal should be to resolve all action items and achieve an excellent score."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:194
+#: includes/admin/views/overview.php:197
 msgid "Bad"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:200
+#: includes/admin/views/overview.php:203
 msgid "Average"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:206
+#: includes/admin/views/overview.php:209
 msgid "Good"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:212
+#: includes/admin/views/overview.php:215
 msgid "Excellent"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:248
+#: includes/admin/views/overview.php:251
 msgid "to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:270
-msgid "PWA Installations"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:278
-msgid "The chart displays the historical data of your web app installations over time."
-msgstr ""
-
-#: includes/admin/views/dashboard.php:285
-msgid "Last 7 Days"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:289
-msgid "Last 28 Days"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:293
-msgid "Last 12 Months"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:300
-msgid "Install chart shows data for the last 7 days."
-msgstr ""
-
-#: includes/admin/views/dashboard.php:300
-msgid "to unlock monthly and yearly analytics."
-msgstr ""
-
-#: includes/admin/views/push-notifications.php:19
+#: includes/admin/views/overview.php:274
 msgid "Push Notifications Subscribers"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:22
+#: includes/admin/views/overview.php:277
 msgid "List of your users who are subscribed for push notifications."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:30
-#: includes/admin/views/push-notifications.php:427
+#: includes/admin/views/overview.php:285
+#: includes/admin/views/overview.php:501
 msgid "Send Push Notification"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:39
+#: includes/admin/views/overview.php:294
 msgid "Country"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:46
+#: includes/admin/views/overview.php:301
 msgid "Operating System"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:53
+#: includes/admin/views/overview.php:308
 msgid "Browser"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:60
+#: includes/admin/views/overview.php:315
 msgid "Date"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:67
+#: includes/admin/views/overview.php:322
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:401
+#: includes/admin/views/overview.php:472
 msgid "Total:"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:410
+#: includes/admin/views/overview.php:481
 msgid "Prev"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:413
+#: includes/admin/views/overview.php:484
 msgid "Next"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:436
+#: includes/admin/views/overview.php:510
 msgid "The push notification will be sent to all of your subscribers."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:460
+#: includes/admin/views/overview.php:534
 msgid "to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:467
-#: includes/admin/views/push-notifications.php:495
+#: includes/admin/views/overview.php:541
+#: includes/admin/views/overview.php:569
 msgid "Notification Image"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:474
+#: includes/admin/views/overview.php:548
 msgid "Adds a large image to notification."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:488
+#: includes/admin/views/overview.php:562
 msgid "Click to select an image"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:491
+#: includes/admin/views/overview.php:565
 msgid "Select an image to display in your notification."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:510
+#: includes/admin/views/overview.php:584
 msgid "Notification Title"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:517
+#: includes/admin/views/overview.php:591
 msgid "Enter the title of your notification."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:521
+#: includes/admin/views/overview.php:595
 msgid "Enter Notification Title"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:525
+#: includes/admin/views/overview.php:599
 msgid "Notification Message"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:532
+#: includes/admin/views/overview.php:606
 msgid "Enter the message of your notification."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:536
+#: includes/admin/views/overview.php:610
 msgid "Enter Notification Message"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:540
+#: includes/admin/views/overview.php:614
 msgid "Notification URL"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:547
+#: includes/admin/views/overview.php:621
 msgid "Enter the URL of your notification. Your users will be redirected to this URL after they click on your notification."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:551
+#: includes/admin/views/overview.php:625
 msgid "Enter Notification URL"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:556
+#: includes/admin/views/overview.php:630
 msgid "Action Buttons"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:563
+#: includes/admin/views/overview.php:637
 msgid "Adds action buttons to your notification. You can add up to two action buttons per notification. However, not all browsers support action buttons, so they will only be displayed for users with compatible browsers."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:570
+#: includes/admin/views/overview.php:644
 msgid "Enter Action Button Text"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:573
+#: includes/admin/views/overview.php:647
 msgid "Enter Action Button URL"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:576
+#: includes/admin/views/overview.php:650
 msgid "Delete Action Button"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:596
+#: includes/admin/views/overview.php:670
 msgid "Add Action Button"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:605
+#: includes/admin/views/overview.php:679
 msgid "Vibration"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:612
+#: includes/admin/views/overview.php:686
 msgid "Allows notification to vibrate the user's device as soon as it's delivered. This will only work on the mobile and tablet devices as desktop devices do not have vibrations."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:617
+#: includes/admin/views/overview.php:691
 msgid "If enabled, your notification will vibrate the user's device upon delivery."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:632
+#: includes/admin/views/overview.php:706
 msgid "Persistent"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:639
+#: includes/admin/views/overview.php:713
 msgid "Your notification will not hide automatically after some time and it will require user interaction to be dismissed."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:644
+#: includes/admin/views/overview.php:718
 msgid "If enabled, the notification will remain visible until the user interacts with it."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:657
+#: includes/admin/views/overview.php:731
 msgid "Preview"
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:661
+#: includes/admin/views/overview.php:735
 msgid "Sending..."
 msgstr ""
 
-#: includes/admin/views/push-notifications.php:663
+#: includes/admin/views/overview.php:737
 msgid "Send Notification"
 msgstr ""
 
@@ -2101,58 +2072,6 @@ msgstr ""
 msgid "Push Notifications"
 msgstr ""
 
-#: includes/features/dashboard/classes/PwaScorecard.php:34
-msgid "Get Android and iOS mobile apps"
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:36
-msgid "Send an email to support@daftplug.com with the email address used during your Pro purchase and the website URL where the plugin is active, and we'll generate and deliver your Android and iOS apps directly to you."
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:41
-msgid "Enable secure HTTPS on your server"
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:43
-msgid "It appears you do not have a secure HTTPS server and PWA requires HTTPS connection to function correctly. Please set up it on your server or contact to your hosting provider to enable it for you."
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:48
-msgid "Upload or select your PWA App Icon"
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:55
-msgid "Define your PWA App Name"
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:62
-msgid "Generate PWA Assets (Maskable Icon, Splash Screens, QR Installation)"
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:65
-msgid "It appears PWA assets are not generated. Please go to the Web App Manifest settings and choose App Icon and Background Color so that Progressify will try to re-generate your PWA assets."
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:70
-msgid "Generate ServiceWorker and make it accessible"
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:73
-msgid "It appears the ServiceWorker is not generated and accessible. Please go to the settings and Progressify will automatically try to re-generate ServiceWorker."
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:78
-msgid "Choose your PWA web app categories"
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:84
-msgid "Enable one of the Installation Prompts"
-msgstr ""
-
-#: includes/features/dashboard/classes/PwaScorecard.php:91
-msgid "Enable Push Notification Prompt or Button"
-msgstr ""
-
 #: includes/features/installation/views/install-page.php:108
 #: assets/js/installOverlayBanner.js:291
 #: assets/js/installOverlayCheckout__premium_only.js:241
@@ -2164,6 +2083,58 @@ msgstr ""
 
 #: includes/features/installation/views/install-page.php:130
 msgid "About"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:34
+msgid "Get Android and iOS mobile apps"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:36
+msgid "Send an email to support@daftplug.com with the email address used during your Pro purchase and the website URL where the plugin is active, and we'll generate and deliver your Android and iOS apps directly to you."
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:41
+msgid "Enable secure HTTPS on your server"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:43
+msgid "It appears you do not have a secure HTTPS server and PWA requires HTTPS connection to function correctly. Please set up it on your server or contact to your hosting provider to enable it for you."
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:48
+msgid "Upload or select your PWA App Icon"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:55
+msgid "Define your PWA App Name"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:62
+msgid "Generate PWA Assets (Maskable Icon, Splash Screens, QR Installation)"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:65
+msgid "It appears PWA assets are not generated. Please go to the Web App Manifest settings and choose App Icon and Background Color so that Progressify will try to re-generate your PWA assets."
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:70
+msgid "Generate ServiceWorker and make it accessible"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:73
+msgid "It appears the ServiceWorker is not generated and accessible. Please go to the settings and Progressify will automatically try to re-generate ServiceWorker."
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:78
+msgid "Choose your PWA web app categories"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:84
+msgid "Enable one of the Installation Prompts"
+msgstr ""
+
+#: includes/features/metrics/classes/PwaScorecard.php:91
+msgid "Enable Push Notification Prompt or Button"
 msgstr ""
 
 #: includes/features/offline-usage/views/offline-fallback-page.php:16
@@ -2359,7 +2330,7 @@ msgid "The notification was sent."
 msgstr ""
 
 #: includes/features/push-notifications/classes/Notifications.php:531
-#: includes/admin/_src/js/modules/pushModal.js:51
+#: assets/_src/js/modules/pushModal.js:51
 msgid "Sending failed. There was an error on server."
 msgstr ""
 
@@ -2800,119 +2771,117 @@ msgstr ""
 msgid "Page Opened"
 msgstr ""
 
-#: includes/admin/_src/js/components/imageAttachment.js:29
+#: assets/_src/js/components/imageAttachment.js:29
 msgid "Select or upload"
 msgstr ""
 
-#: includes/admin/_src/js/components/imageAttachment.js:31
+#: assets/_src/js/components/imageAttachment.js:31
 msgid "Select"
 msgstr ""
 
-#: includes/admin/_src/js/components/select.js:119
+#: assets/_src/js/components/select.js:119
 msgid "Search..."
 msgstr ""
 
-#: includes/admin/_src/js/components/settings.js:136
+#: assets/_src/js/components/settings.js:136
 msgid "Saving..."
 msgstr ""
 
-#: includes/admin/_src/js/components/settings.js:136
+#: assets/_src/js/components/settings.js:136
 msgid "Changes are being saved."
 msgstr ""
 
-#: includes/admin/_src/js/components/settings.js:178
+#: assets/_src/js/components/settings.js:178
 msgid "Settings Saved"
 msgstr ""
 
-#: includes/admin/_src/js/components/settings.js:178
+#: assets/_src/js/components/settings.js:178
 msgid "Changes have been saved."
 msgstr ""
 
-#: includes/admin/_src/js/components/settings.js:180
+#: assets/_src/js/components/settings.js:180
 msgid "Warning"
 msgstr ""
 
-#: includes/admin/_src/js/components/settings.js:180
+#: assets/_src/js/components/settings.js:180
 msgid "Settings saved but PWA assets generation failed."
 msgstr ""
 
-#: includes/admin/_src/js/components/settings.js:195
+#: assets/_src/js/components/settings.js:195
 msgid "Save Failed"
 msgstr ""
 
-#: includes/admin/_src/js/components/settings.js:195
+#: assets/_src/js/components/settings.js:195
 msgid "Changes have failed to be saved."
 msgstr ""
 
-#: includes/admin/_src/js/modules/appScreenshotsUpload__premium_only.js:123
+#: assets/_src/js/modules/appScreenshotsUpload__premium_only.js:123
 msgid "Select or upload App Screenshots"
 msgstr ""
 
-#: includes/admin/_src/js/modules/appScreenshotsUpload__premium_only.js:125
+#: assets/_src/js/modules/appScreenshotsUpload__premium_only.js:125
 msgid "Select Screenshots"
 msgstr ""
 
-#: includes/admin/_src/js/modules/appShortcutIconUpload__premium_only.js:34
+#: assets/_src/js/modules/appShortcutIconUpload__premium_only.js:34
 msgid "Select or upload an App Shortcut Icon"
 msgstr ""
 
-#: includes/admin/_src/js/modules/appShortcutIconUpload__premium_only.js:36
+#: assets/_src/js/modules/appShortcutIconUpload__premium_only.js:36
 msgid "Select App Shortcut Icon"
 msgstr ""
 
-#: includes/admin/_src/js/modules/pushModal.js:89
-#: includes/admin/_src/js/modules/pushModal.js:101
-#: includes/admin/_src/js/modules/pushModal.js:105
+#: assets/_src/js/modules/pushModal.js:89
+#: assets/_src/js/modules/pushModal.js:101
+#: assets/_src/js/modules/pushModal.js:105
 msgid "Fail"
 msgstr ""
 
-#: includes/admin/_src/js/modules/pushModal.js:89
+#: assets/_src/js/modules/pushModal.js:89
 msgid "Notifications are not supported by your browser."
 msgstr ""
 
-#: includes/admin/_src/js/modules/pushModal.js:101
+#: assets/_src/js/modules/pushModal.js:101
 msgid "You need to accept the notifications permission to preview."
 msgstr ""
 
-#: includes/admin/_src/js/modules/pushModal.js:105
+#: assets/_src/js/modules/pushModal.js:105
 msgid "Push notifications are blocked by your browser."
 msgstr ""
 
-#: includes/admin/_src/js/modules/pushSubscribers.js:98
+#: assets/_src/js/modules/pushSubscribers.js:98
 msgid "No Subscribers"
 msgstr ""
 
-#: includes/admin/_src/js/modules/pushSubscribers.js:101
+#: assets/_src/js/modules/pushSubscribers.js:101
 msgid "There are no push notification subscribers yet."
 msgstr ""
 
-#: includes/admin/_src/js/modules/pushSubscribers.js:182
+#: assets/_src/js/modules/pushSubscribers.js:182
 msgid "Delete"
 msgstr ""
 
-#: includes/admin/_src/js/modules/pushSubscribers.js:233
+#: assets/_src/js/modules/pushSubscribers.js:233
 msgid "Are you sure you want to remove this subscriber?"
 msgstr ""
 
-#: includes/admin/_src/js/modules/pwaScoreData.js:111
+#: assets/_src/js/modules/pwaScoreData.js:111
 msgid "No Action Items"
 msgstr ""
 
-#: includes/admin/_src/js/modules/pwaScoreData.js:114
+#: assets/_src/js/modules/pwaScoreData.js:114
 msgid "Your PWA seems fully setup and your score is excellent."
 msgstr ""
 
-#: includes/admin/_src/js/modules/pwaScoreData.js:125
+#: assets/_src/js/modules/pwaScoreData.js:125
 msgid "Action Items"
 msgstr ""
 
-#: includes/admin/_src/js/modules/pwaScoreData.js:157
+#: assets/_src/js/modules/pwaScoreData.js:157
 msgid "Show All"
 msgstr ""
 
-#: includes/admin/_src/js/modules/pwaUsersData.js:348
-#: includes/admin/_src/js/modules/pwaUsersData.js:389
-#: includes/admin/_src/js/modules/pwaUsersData.js:423
-#: includes/admin/_src/js/modules/pwaUsersData.js:516
+#: assets/_src/js/modules/pwaUsersData.js:142
+#: assets/_src/js/modules/pwaUsersData.js:207
 msgid "PWA Installs"
 msgstr ""

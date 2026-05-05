@@ -415,7 +415,7 @@ echo esc_attr( Utils::getSetting( 'installationPromptsTimeout' ) );
     </div>
   </fieldset>
   <!-- Edit Banner Modal -->
-  <div id="edit-banner-popup" class="fixed inset-0 z-[99999] invisible data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:duration-300 opacity-0 ease-out transition-all max-w-xl w-full !m-auto h-max flex items-center" role="dialog" tabindex="-1" data-dp-overlay="#edit-banner-popup">
+  <div id="edit-banner-popup" class="fixed inset-0 z-[999999] invisible data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:duration-300 opacity-0 ease-out transition-all max-w-xl w-full !m-auto h-max flex items-center" role="dialog" tabindex="-1" data-dp-overlay="#edit-banner-popup">
     <div class="w-full max-h-[calc(100vh-2rem)] flex flex-col bg-white rounded-xl pointer-events-auto shadow-[0_10px_40px_10px_rgba(0,0,0,0.08)]">
       <div class="py-2.5 px-4 flex justify-between items-center border-b">
         <div class="flex items-center gap-x-1.5">

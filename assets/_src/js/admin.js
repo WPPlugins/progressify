@@ -45,17 +45,14 @@ const components = [
 
 // Modules that should load based on page URL
 const modulesMap = {
-  'progressify-dashboard': [
+  'progressify-overview': [
     { init: initPwaUsersData, name: 'pwaUsersData' },
     { init: initPwaScoreData, name: 'pwaScoreData' },
-  ],
-  'progressify-push-notifications': [
     { init: initPushSubscribers, name: 'pushSubscribers' },
     { init: initPushModal, name: 'pushModal' },
   ],
   'progressify-settings': [
-    { init: initAppScreenshotsUpload, name: 'appScreenshotsUpload' },
-    { init: initAppShortcutIconUpload, name: 'appShortcutIconUpload' },
+    
     { init: initCustomCssJsEditor, name: 'customCssJsEditor' },
   ],
 };

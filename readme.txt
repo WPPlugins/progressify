@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.5
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -110,6 +110,10 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 == Changelog ==
 
+= 1.2.5 =
+* Improvement: Simplified admin area.
+* Improvement: Various stability improvements.
+
 = 1.2.4 =
 * Fix: Fixed JS error on UA Detector.
 
@@ -179,7 +183,7 @@ Notes:
 
 This plugin uses modern tooling (Tailwind CSS and esbuild) to produce minified assets for distribution. The human‑readable source code is included in the plugin:
 
-- Admin JS and CSS source: `includes/admin/_src/`
+- Admin JS and CSS source: `assets/_src/`
 
 Build prerequisites: Node.js and npm.
 

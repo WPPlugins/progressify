@@ -1,6 +1,6 @@
 <?php
 
-namespace DaftPlug\Progressify\Features\Dashboard;
+namespace DaftPlug\Progressify\Features\Metrics;
 
 use DaftPlug\Progressify\Helpers\Utils;
 if ( !defined( 'ABSPATH' ) ) {
@@ -214,11 +214,12 @@ class PwaUsersAnalytics {
                     // Cache for 5 minutes
                 }
                 // Cache installations data
-                $installations_cache_key = 'progressify_installations' . md5( $ninetyDaysAgo );
+                $thirtyDaysAgo = gmdate( 'Y-m-d H:i:s', strtotime( '-30 days', $nowTimestamp ) );
+                $installations_cache_key = 'progressify_installations' . md5( $thirtyDaysAgo );
                 $installations = wp_cache_get( $installations_cache_key, 'progressify' );
                 if ( false === $installations ) {
                     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-                    $installations = ( $wpdb->get_results( "SELECT DATE(first_open_date) as date, COUNT(*) as count FROM {$wpdb->progressify_pwa_users_table} GROUP BY DATE(first_open_date) ORDER BY date ASC" ) ?: [] );
+                    $installations = ( $wpdb->get_results( $wpdb->prepare( "SELECT DATE(first_open_date) as date, COUNT(*) as count FROM {$wpdb->progressify_pwa_users_table} WHERE first_open_date >= %s GROUP BY DATE(first_open_date) ORDER BY date ASC", $thirtyDaysAgo ) ) ?: [] );
                     wp_cache_set(
                         $installations_cache_key,
                         $installations,
