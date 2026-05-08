@@ -43,19 +43,24 @@ const components = [
   { init: initTooltip, name: 'tooltip' },
 ];
 
-// Modules that should load based on page URL
-const modulesMap = {
-  'progressify-overview': [
-    { init: initPwaUsersData, name: 'pwaUsersData' },
-    { init: initPwaScoreData, name: 'pwaScoreData' },
-    { init: initPushSubscribers, name: 'pushSubscribers' },
-    { init: initPushModal, name: 'pushModal' },
-  ],
-  'progressify-settings': [
-    
-    { init: initCustomCssJsEditor, name: 'customCssJsEditor' },
-  ],
-};
+const modulesMap = [
+  {
+    pages: ['progressify', 'progressify-overview'],
+    modules: [
+      { init: initPwaUsersData, name: 'pwaUsersData' },
+      { init: initPwaScoreData, name: 'pwaScoreData' },
+      { init: initPushSubscribers, name: 'pushSubscribers' },
+      { init: initPushModal, name: 'pushModal' },
+    ],
+  },
+  {
+    pages: ['progressify-settings'],
+    modules: [
+      { init: initCustomCssJsEditor, name: 'customCssJsEditor' },
+      
+    ],
+  },
+];
 
 // Initialize modules in the desired order
 const initializeModules = async () => {
@@ -68,8 +73,9 @@ const initializeModules = async () => {
   });
 
   // Initialize url-specific modules
-  Object.entries(modulesMap).forEach(([urlPart, modules]) => {
-    if (window.location.href.includes(urlPart)) {
+  const currentPage = new URLSearchParams(window.location.search).get('page');
+  modulesMap.forEach(({ pages, modules }) => {
+    if (pages.includes(currentPage)) {
       modules.forEach((module) => {
         if (!initializedModules.has(module.name)) {
           module.init();

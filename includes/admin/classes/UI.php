@@ -12,7 +12,6 @@ class UI {
         add_filter( 'plugin_action_links_' . PROGRESSIFY_BASENAME, [$this, 'addPluginActionLinks'] );
         add_action( 'admin_enqueue_scripts', [$this, 'loadAssets'] );
         add_action( 'admin_menu', [$this, 'addMenuPages'] );
-        add_action( 'admin_init', [$this, 'redirectMainPageToOverview'] );
         \DaftPlug\Progressify\progressify_pro()->add_filter( 'pricing_url', [$this, 'customizePricingUrl'] );
         \DaftPlug\Progressify\progressify_pro()->add_filter(
             'is_submenu_visible',
@@ -147,15 +146,6 @@ class UI {
         $links['upgrade'] = '<a href="' . Utils::getPricingUrl() . '" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;display:inline-flex;align-items:center;gap:4px;">' . __( 'Upgrade to Pro 🚀', 'progressify' ) . '</a>';
         $links['settings'] = '<a href="' . esc_url( admin_url( 'admin.php?page=progressify' ) ) . '">' . __( 'Settings', 'progressify' ) . '</a>';
         return $links;
-    }
-
-    public function redirectMainPageToOverview() {
-        global $pagenow;
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- No form processing, just admin menu routing.
-        if ( $pagenow === 'admin.php' && isset( $_GET['page'] ) && sanitize_text_field( wp_unslash( $_GET['page'] ) ) === 'progressify' ) {
-            wp_safe_redirect( admin_url( 'admin.php?page=progressify-overview' ) );
-            exit;
-        }
     }
 
     public function addMenuPages() {

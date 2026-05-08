@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.2.5\n"
+"Project-Id-Version: Progressify 1.2.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-05T12:11:29+00:00\n"
+"POT-Creation-Date: 2026-05-08T20:58:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -38,12 +38,12 @@ msgstr ""
 msgid "https://daftplug.com/"
 msgstr ""
 
-#: includes/admin/classes/UI.php:162
+#: includes/admin/classes/UI.php:161
 #: includes/admin/views/overview.php:11
 msgid "Upgrade to Pro 🚀"
 msgstr ""
 
-#: includes/admin/classes/UI.php:165
+#: includes/admin/classes/UI.php:164
 msgid "Settings"
 msgstr ""
 

@@ -4,7 +4,7 @@
 Plugin Name: Progressify
 Description: Empower your website with Progressive Web App (PWA) features and give it a true app-like experience with install prompts, offline access, push notifications, advanced UI components, powerful web capabilities, detailed analytics, & more.
 Plugin URI: https://daftplug.com/progressify/
-Version: 1.2.5
+Version: 1.2.6
 Author: DaftPlug
 Author URI: https://daftplug.com/
 License: GPLv3
@@ -68,7 +68,7 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
     // Signal that SDK was initiated.
     do_action( 'progressify_pro_loaded' );
     // Define Constants
-    define( 'PROGRESSIFY_VERSION', '1.2.5' );
+    define( 'PROGRESSIFY_VERSION', '1.2.6' );
     define( 'PROGRESSIFY_FILE', __FILE__ );
     define( 'PROGRESSIFY_BASENAME', plugin_basename( __FILE__ ) );
     define( 'PROGRESSIFY_DIR_URL', plugin_dir_url( __FILE__ ) );
