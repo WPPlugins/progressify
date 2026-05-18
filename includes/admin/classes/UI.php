@@ -229,6 +229,15 @@ class UI {
             $dependencies = [];
             $dependencies[] = 'wp-i18n';
             $dependencies[] = 'jquery';
+            // Load Freemius
+            wp_enqueue_script(
+                'progressify-freemius',
+                'https://checkout.freemius.com/js/v1/',
+                $dependencies,
+                PROGRESSIFY_VERSION,
+                true
+            );
+            $dependencies[] = 'progressify-freemius';
             // load admin styles and scripts
             wp_enqueue_style(
                 'progressify-admin',
@@ -236,7 +245,6 @@ class UI {
                 [],
                 PROGRESSIFY_VERSION
             );
-            // Load admin script
             wp_enqueue_script(
                 'progressify-admin',
                 plugins_url( 'assets/js/admin.min.js', PROGRESSIFY_FILE ),
@@ -262,7 +270,6 @@ class UI {
                 'pluginDirUrl' => PROGRESSIFY_DIR_URL,
                 'iconUrl'      => PwaAssets::getPwaIconUrl( 'maskable', 180 ),
                 'adminUrl'     => trailingslashit( admin_url( '/', 'https' ) ),
-                'pricingUrl'   => Utils::getPricingUrl(),
                 'hasActivePro' => \DaftPlug\Progressify\progressify_pro()->can_use_premium_code(),
                 'settings'     => get_option( 'progressify_settings', [] ),
             ] ) );

@@ -7,7 +7,7 @@ import { initDropdown } from './components/dropdown.js';
 import { initInputValidation } from './components/inputValidation.js';
 import { initOverlay } from './components/overlay.js';
 import { initPagePathInput } from './components/pagePathInput.js';
-import { initProFeatureRedirect } from './components/proFeatureRedirect.js';
+import { initProFeaturePopup } from './components/proFeaturePopup.js';
 import { initSelect } from './components/select.js';
 import { initSettings } from './components/settings.js';
 import { initTabs } from './components/tabs.js';
@@ -36,7 +36,7 @@ const components = [
   { init: initInputValidation, name: 'inputValidation' },
   { init: initOverlay, name: 'overlay' },
   { init: initPagePathInput, name: 'pagePathInput' },
-  { init: initProFeatureRedirect, name: 'proFeatureRedirect' },
+  { init: initProFeaturePopup, name: 'proFeaturePopup' },
   { init: initSelect, name: 'select' },
   { init: initSettings, name: 'settings' },
   { init: initTabs, name: 'tabs' },

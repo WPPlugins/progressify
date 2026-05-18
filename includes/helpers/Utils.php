@@ -211,7 +211,7 @@ final class Utils
 
   public static function getPricingUrl($utmSource = 'plugin-admin-area')
   {
-    return "https://daftplug.com/progressify/?utm_source={$utmSource}&utm_medium=upgrade-page&utm_campaign=progressify-upgrade#pricing";
+    return "https://daftplug.com/pricing/?utm_source={$utmSource}&utm_medium=upgrade-page&utm_campaign=progressify-upgrade";
   }
 
   public static function getContent($file)

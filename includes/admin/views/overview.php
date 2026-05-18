@@ -5,8 +5,6 @@ use DaftPlug\Progressify\Helpers\Utils;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
-$progressifyUpgradeUrl = esc_url( Utils::getPricingUrl() );
-$progressifyUpgradeLink = sprintf( '<a class="font-bold hover:underline cursor-pointer" href="%s" target="_blank">%s</a>', $progressifyUpgradeUrl, esc_html__( 'Upgrade to Pro 🚀', 'progressify' ) );
 ?>
 
 <div class="max-w-6xl 2xl:max-w-7xl w-full mx-auto">
@@ -43,24 +41,14 @@ esc_attr_e( 'Number of users who installed your web app and are actively using i
         <div class="mt-4 w-full flex flex-col bg-blue-50 rounded-xl p-3">
           <p class="text-wrap text-[13px] text-blue-600">
             <?php 
-echo wp_kses_post( $progressifyUpgradeLink . ' ' . esc_html__( 'to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users.', 'progressify' ) );
+esc_html_e( 'Upgrade to Pro to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users.', 'progressify' );
 ?>
           </p>
-          <a class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 rounded-lg bg-blue-600 w-fit cursor-pointer" href="<?php 
-echo esc_url( Utils::getPricingUrl() );
-?>" target="_blank">
-            <svg class="size-4 shrink-0 text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-            </svg>
-            <span class="text-xs text-transparent font-medium text-white">
-              <?php 
-esc_html_e( 'Upgrade to Pro', 'progressify' );
+          <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
+            <?php 
+esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
 ?>
-            </span>
-          </a>
+          </button>
         </div>
         <?php 
 ?>
@@ -256,24 +244,14 @@ esc_html_e( 'Excellent', 'progressify' );
         <div class="mt-5 w-full flex flex-col bg-blue-50 rounded-xl p-3">
           <p class="text-wrap text-[13px] text-blue-600">
             <?php 
-echo wp_kses_post( $progressifyUpgradeLink . ' ' . esc_html__( 'to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like.', 'progressify' ) );
+esc_html_e( 'Upgrade to Pro to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like.', 'progressify' );
 ?>
           </p>
-          <a class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 rounded-lg bg-blue-600 w-fit cursor-pointer" href="<?php 
-echo esc_url( Utils::getPricingUrl() );
-?>" target="_blank">
-            <svg class="size-4 shrink-0 text-white" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-            </svg>
-            <span class="text-xs text-transparent font-medium text-white">
-              <?php 
-esc_html_e( 'Upgrade to Pro', 'progressify' );
+          <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
+            <?php 
+esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
 ?>
-            </span>
-          </a>
+          </button>
         </div>
         <?php 
 ?>
@@ -529,7 +507,7 @@ esc_html_e( 'Next', 'progressify' );
 </div>
 
 <!-- Send Push Notification Modal -->
-<form id="send-notification-popup" class="fixed inset-0 z-[999999] invisible data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:duration-300 opacity-0 ease-out transition-all max-w-xl w-full !m-auto h-max flex items-center" role="dialog" tabindex="-1" aria-labelledby="send-notification-popup-label" data-dp-overlay="#send-notification-popup">
+<form id="send-notification-popup" class="fixed inset-0 z-[100000] invisible data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:duration-300 opacity-0 ease-out transition-all max-w-xl w-full !m-auto h-max flex items-center" role="dialog" tabindex="-1" aria-labelledby="send-notification-popup-label" data-dp-overlay="#send-notification-popup">
   <div class="w-full max-h-[calc(100vh-6rem)] flex flex-col bg-white rounded-xl pointer-events-auto shadow-[0_10px_40px_10px_rgba(0,0,0,0.08)]">
     <div class="py-2.5 px-4 flex justify-between items-center border-b">
       <div class="flex items-center gap-x-1.5">
@@ -561,7 +539,7 @@ esc_html_e( 'The push notification will be sent to all of your subscribers.', 'p
     <div class="p-4 space-y-7 overflow-x-hidden [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-gray-300">
       <?php 
 ?>
-      <div class="w-full flex items-center bg-blue-50 rounded-xl p-3">
+      <div class="w-full flex items-start bg-blue-50 rounded-xl p-3">
         <div class="shrink-0 relative size-14">
           <?php 
 echo ( esc_html( Utils::getSetting( 'appIcon' ) ) ? '<img class="size-full rounded-xl shadow-sm" src="' . esc_url( PwaAssets::getPwaIconUrl( 'maskable', 180 ) ) . '">' : '<div class="size-full rounded-xl shadow-sm bg-gray-200"></div>' );
@@ -573,11 +551,18 @@ echo ( esc_html( Utils::getSetting( 'appIcon' ) ) ? '<img class="size-full round
             </span>
           </span>
         </div>
-        <p class="ms-4 text-wrap text-[13px] text-blue-600">
-          <?php 
-echo wp_kses_post( $progressifyUpgradeLink . ' ' . esc_html__( 'to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app.', 'progressify' ) );
+        <div class="ms-4">
+          <span class="text-wrap text-[13px] text-blue-600">
+            <?php 
+esc_html_e( 'Upgrade to Pro to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app.', 'progressify' );
 ?>
-        </p>
+          </span>
+          <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
+            <?php 
+esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
+?>
+          </button>
+        </div>
       </div>
       <?php 
 ?>
