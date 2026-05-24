@@ -1,11 +1,11 @@
-=== Progressify - All-in-One Progressive Web App (PWA) on Autopilot ===
+=== Progressify - All-in-One Progressive Web App (PWA) ===
 
 Contributors: daftplug
 Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.7
+Stable tag: 1.3.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -109,6 +109,8 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 
 == Changelog ==
+= 1.3.0 =
+* Improvement: Code stability and compatibility with WordPress 7.0
 
 = 1.2.7 =
 * Fix: Push notifications popup overlap issue

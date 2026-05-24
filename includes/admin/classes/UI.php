@@ -129,7 +129,7 @@ class UI {
     }
 
     public function customizePricingUrl( $url ) {
-        return Utils::getPricingUrl();
+        return Utils::getUpgradeUrl();
     }
 
     public function showContactOrSupportForum( $is_visible, $menu_id ) {
@@ -143,7 +143,7 @@ class UI {
     }
 
     public function addPluginActionLinks( $links ) {
-        $links['upgrade'] = '<a href="' . Utils::getPricingUrl() . '" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;display:inline-flex;align-items:center;gap:4px;">' . __( 'Upgrade to Pro 🚀', 'progressify' ) . '</a>';
+        $links['upgrade'] = '<a href="' . Utils::getUpgradeUrl() . '" style="color:#2563eb;font-weight:700;display:inline-flex;align-items:center;gap:4px;">' . __( 'Upgrade to Pro 🚀', 'progressify' ) . '</a>';
         $links['settings'] = '<a href="' . esc_url( admin_url( 'admin.php?page=progressify' ) ) . '">' . __( 'Settings', 'progressify' ) . '</a>';
         return $links;
     }
@@ -221,7 +221,7 @@ class UI {
             true
         );
         wp_enqueue_script( 'progressify-upgrade-menu-item-edit' );
-        $js = "\r\n        document.addEventListener('DOMContentLoaded', function () {\r\n          const fsUpgradeItems = document.querySelectorAll(\r\n            'span.fs-submenu-item.pricing.upgrade-mode'\r\n          );\r\n\r\n          fsUpgradeItems.forEach(function(fsUpgradeItem) {\r\n            fsUpgradeItem.textContent = 'Upgrade to Pro 🚀';\r\n            fsUpgradeItem.style.color = '#fff';\r\n            fsUpgradeItem.style.fontWeight = '500';\r\n            fsUpgradeItem.style.fontSize = '12px';\r\n            fsUpgradeItem.style.lineHeight = '1';\r\n            fsUpgradeItem.style.background = '#155dfc';\r\n            fsUpgradeItem.style.padding = '9px';\r\n            fsUpgradeItem.style.display = 'flex';\r\n            fsUpgradeItem.style.alignItems = 'center';\r\n            fsUpgradeItem.style.justifyContent = 'center';\r\n            fsUpgradeItem.style.borderRadius = '6px';\r\n            fsUpgradeItem.style.border = '1px solid transparent';\r\n            fsUpgradeItem.style.textDecoration = 'none';\r\n            fsUpgradeItem.style.boxShadow = 'none';\r\n          });\r\n        });\r\n      ";
+        $js = "\r\n        document.addEventListener('DOMContentLoaded', function () {\r\n          const fsUpgradeItems = document.querySelectorAll(\r\n            'span.fs-submenu-item.pricing.upgrade-mode'\r\n          );\r\n\r\n          fsUpgradeItems.forEach(function(fsUpgradeItem) {\r\n            const parentLink = fsUpgradeItem.closest('a');\r\n            if (parentLink) {\r\n              parentLink.removeAttribute('target');\r\n              parentLink.removeAttribute('rel');\r\n            }\r\n\r\n            fsUpgradeItem.textContent = 'Upgrade to Pro 🚀';\r\n            fsUpgradeItem.style.color = '#fff';\r\n            fsUpgradeItem.style.fontWeight = '500';\r\n            fsUpgradeItem.style.fontSize = '12px';\r\n            fsUpgradeItem.style.lineHeight = '1';\r\n            fsUpgradeItem.style.background = '#155dfc';\r\n            fsUpgradeItem.style.padding = '9px';\r\n            fsUpgradeItem.style.display = 'flex';\r\n            fsUpgradeItem.style.alignItems = 'center';\r\n            fsUpgradeItem.style.justifyContent = 'center';\r\n            fsUpgradeItem.style.borderRadius = '6px';\r\n            fsUpgradeItem.style.border = '1px solid transparent';\r\n            fsUpgradeItem.style.textDecoration = 'none';\r\n            fsUpgradeItem.style.boxShadow = 'none';\r\n          });\r\n        });\r\n      ";
         wp_add_inline_script( 'progressify-upgrade-menu-item-edit', $js );
         if ( $hook && strpos( $hook, 'progressify' ) !== false ) {
             remove_all_actions( 'admin_notices' );
