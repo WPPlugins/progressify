@@ -3,14 +3,23 @@
 namespace DaftPlug\Progressify\Features\OfflineUsage;
 
 use DaftPlug\Progressify\Helpers\Utils;
+use DaftPlug\Progressify\Features\OfflineUsage\OfflineFeatures;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 class ServiceWorker {
+    const SERVICE_WORKER_QUERY_VAR = 'progressify_serviceworker';
+
     public function __construct() {
         add_action( 'rest_api_init', [$this, 'registerRoutes'] );
-        add_action( 'parse_request', [$this, 'renderServiceWorker'] );
+        add_filter( 'query_vars', [$this, 'registerQueryVar'] );
+        add_action( 'template_redirect', [$this, 'renderServiceWorker'], 0 );
         add_action( 'wp_head', [$this, 'renderRegisterServiceWorker'] );
+    }
+
+    public function registerQueryVar( $vars ) {
+        $vars[] = self::SERVICE_WORKER_QUERY_VAR;
+        return $vars;
     }
 
     public function registerRoutes() {
@@ -24,20 +33,20 @@ class ServiceWorker {
     }
 
     public function renderServiceWorker() {
-        global $wp;
-        global $wp_query;
-        if ( !$wp_query->is_main_query() ) {
+        if ( !get_query_var( self::SERVICE_WORKER_QUERY_VAR ) ) {
             return;
         }
-        if ( isset( $wp->request ) && $wp->request === 'serviceworker.webworker' ) {
-            $wp_query->set( 'serviceworker.webworker', 1 );
-            nocache_headers();
-            header( 'X-Robots-Tag: noindex, follow' );
-            header( 'Content-Type: application/javascript; charset=utf-8' );
-            header( 'Service-Worker-Allowed: /' );
-            include PROGRESSIFY_UPLOAD_DIR . 'scripts/serviceworker.js';
+        nocache_headers();
+        header( 'X-Robots-Tag: noindex, follow' );
+        header( 'Content-Type: application/javascript; charset=utf-8' );
+        header( 'Service-Worker-Allowed: /' );
+        $swPath = PROGRESSIFY_UPLOAD_DIR . 'scripts/serviceworker.js';
+        if ( !file_exists( $swPath ) ) {
+            status_header( 404 );
             exit;
         }
+        include $swPath;
+        exit;
     }
 
     public function generateServiceWorkerFile() {
@@ -82,7 +91,7 @@ class ServiceWorker {
     }
 
     public function buildServiceWorkerData() {
-        $offlineFallbackPage = Utils::getHomeUrl( '/offline-fallback', false );
+        $offlineFallbackPage = OfflineFeatures::getOfflineFallbackUrl( false );
         $cachingStrategy = 'NetworkFirst';
         $cacheExpiration = ( intval( Utils::getSetting( 'offlineCacheExpirationTime' ) ) ?: 10 );
         $serviceWorker = $this->loadWorkbox( '7.3.0' );
@@ -136,7 +145,8 @@ class ServiceWorker {
     }
 
     public static function getServiceWorkerUrl( $encoded = true ) {
-        return ( $encoded ? wp_json_encode( Utils::getHomeUrl( '/serviceworker.webworker', false ) ) : Utils::getHomeUrl( '/serviceworker.webworker', false ) );
+        $url = add_query_arg( self::SERVICE_WORKER_QUERY_VAR, '1', Utils::getHomeUrl( '/', false ) );
+        return ( $encoded ? wp_json_encode( $url ) : $url );
     }
 
 }

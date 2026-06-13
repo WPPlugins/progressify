@@ -7,24 +7,32 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 class OfflineFeatures {
+    const OFFLINE_FALLBACK_QUERY_VAR = 'progressify_offline_fallback';
+
     public function __construct() {
-        add_action( 'parse_request', [$this, 'renderOfflineFallbackPage'] );
+        add_filter( 'query_vars', [$this, 'registerQueryVar'] );
+        add_action( 'template_redirect', [$this, 'renderOfflineFallbackPage'], 0 );
+    }
+
+    public function registerQueryVar( $vars ) {
+        $vars[] = self::OFFLINE_FALLBACK_QUERY_VAR;
+        return $vars;
     }
 
     public function renderOfflineFallbackPage() {
-        global $wp;
-        global $wp_query;
-        if ( !$wp_query->is_main_query() ) {
+        if ( !get_query_var( self::OFFLINE_FALLBACK_QUERY_VAR ) ) {
             return;
         }
-        if ( isset( $wp->request ) && $wp->request === 'offline-fallback' ) {
-            $wp_query->set( 'offline-fallback', 1 );
-            nocache_headers();
-            header( 'X-Robots-Tag: noindex, follow' );
-            header( 'Content-Type: text/html; charset=utf-8' );
-            include path_join( __DIR__, '../views/offline-fallback-page.php' );
-            exit;
-        }
+        nocache_headers();
+        header( 'X-Robots-Tag: noindex, follow' );
+        header( 'Content-Type: text/html; charset=utf-8' );
+        include path_join( __DIR__, '../views/offline-fallback-page.php' );
+        exit;
+    }
+
+    public static function getOfflineFallbackUrl( $encoded = true ) {
+        $url = add_query_arg( self::OFFLINE_FALLBACK_QUERY_VAR, '1', Utils::getHomeUrl( '/', false ) );
+        return ( $encoded ? wp_json_encode( $url ) : $url );
     }
 
 }

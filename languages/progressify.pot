@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.3.0\n"
+"Project-Id-Version: Progressify 1.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-24T20:13:49+00:00\n"
+"POT-Creation-Date: 2026-06-13T18:27:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -652,170 +652,170 @@ msgstr ""
 msgid "Periodically sync data in the background to always show fresh content in PWA."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:23
+#: includes/admin/views/settings-installation.php:24
 msgid "Installation Prompts"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:26
+#: includes/admin/views/settings-installation.php:27
 msgid "Installation prompts help users add your web app to their home screens with a click on install buttons, appearing in key spots to boost installation chances."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:35
+#: includes/admin/views/settings-installation.php:36
 msgid "Installation Overlays"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:42
+#: includes/admin/views/settings-installation.php:43
 msgid "Enable installation overlays to display to users, such as a banner, menu, feed, blog, or snackbar, to encourage them to add your web app to their home screens. Try not to enable them all to avoid spamming users with the installation banners."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:54
+#: includes/admin/views/settings-installation.php:55
 msgid "Banner"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:60
-#: includes/admin/views/settings-installation.php:83
-#: includes/admin/views/settings-installation.php:107
-#: includes/admin/views/settings-installation.php:132
-#: includes/admin/views/settings-installation.php:156
-#: includes/admin/views/settings-installation.php:182
+#: includes/admin/views/settings-installation.php:61
+#: includes/admin/views/settings-installation.php:84
+#: includes/admin/views/settings-installation.php:108
+#: includes/admin/views/settings-installation.php:133
+#: includes/admin/views/settings-installation.php:157
+#: includes/admin/views/settings-installation.php:183
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:75
+#: includes/admin/views/settings-installation.php:76
 msgid "Snackbar"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:99
+#: includes/admin/views/settings-installation.php:100
 msgid "Menu"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:124
+#: includes/admin/views/settings-installation.php:125
 msgid "Feed"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:148
+#: includes/admin/views/settings-installation.php:149
 msgid "Blog"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:174
+#: includes/admin/views/settings-installation.php:175
 msgid "Checkout"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:193
+#: includes/admin/views/settings-installation.php:194
 msgid "Installation Page"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:200
+#: includes/admin/views/settings-installation.php:201
 msgid "Installation Page is a dedicated page which features your web app as an app store installation page with your app icon, name, screenshots and information. You can share this page with others to encourage them to install your web app."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:216
-#: includes/admin/views/settings-installation.php:247
-#: includes/admin/views/settings-installation.php:278
+#: includes/admin/views/settings-installation.php:217
+#: includes/admin/views/settings-installation.php:248
+#: includes/admin/views/settings-installation.php:279
 #: assets/js/installPrompt.js:443
 msgid "Copied"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:224
+#: includes/admin/views/settings-installation.php:225
 msgid "Installation Button"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:231
+#: includes/admin/views/settings-installation.php:232
 msgid "Installation button is a customizable button that can be placed anywhere on your site using a shortcode. When clicked, it triggers an installation prompt, allowing users to easily add your web app to their home screens. You can insert an installation button anywhere on your website using the shortcode below."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:255
+#: includes/admin/views/settings-installation.php:256
 msgid "Installation URL"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:262
+#: includes/admin/views/settings-installation.php:263
 msgid "Installation URL is a link to the homepage of your web app with an additional parameter to trigger the installation prompt as soon as the user lands on your website. You can share this URL with your users who wants to install your web app or use it in your marketing materials, like buttons on your website, social media posts, or emails."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:286
-#: includes/admin/views/settings-installation.php:299
+#: includes/admin/views/settings-installation.php:287
+#: includes/admin/views/settings-installation.php:300
 msgid "Installation QR Code"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:293
+#: includes/admin/views/settings-installation.php:294
 msgid "This QR code directs users to your homepage, where they can access the installation prompt and set up your PWA effortlessly."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:306
+#: includes/admin/views/settings-installation.php:307
 msgid "Download Image"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:314
+#: includes/admin/views/settings-installation.php:315
 msgid "Text"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:321
+#: includes/admin/views/settings-installation.php:322
 msgid "Set the text to display as the title on installation prompts and as the label on the installation button. "
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:325
+#: includes/admin/views/settings-installation.php:326
 msgid "Enter Text"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:329
+#: includes/admin/views/settings-installation.php:330
 #: includes/admin/views/settings-push-notifications.php:80
 msgid "Timeout"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:336
+#: includes/admin/views/settings-installation.php:337
 msgid "Choose how many days to wait to show installation overlays again if they were dismissed."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:340
+#: includes/admin/views/settings-installation.php:341
 #: includes/admin/views/settings-push-notifications.php:91
 msgid "Enter Timeout"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:350
+#: includes/admin/views/settings-installation.php:351
 msgid "Edit Banner"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:363
-#: includes/admin/views/settings-installation.php:390
-#: includes/admin/views/settings-installation.php:416
-#: includes/admin/views/settings-installation.php:442
-#: includes/admin/views/settings-installation.php:469
+#: includes/admin/views/settings-installation.php:364
+#: includes/admin/views/settings-installation.php:391
+#: includes/admin/views/settings-installation.php:417
+#: includes/admin/views/settings-installation.php:443
+#: includes/admin/views/settings-installation.php:470
 msgid "Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:365
+#: includes/admin/views/settings-installation.php:366
 msgid "Enter Banner Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:377
+#: includes/admin/views/settings-installation.php:378
 msgid "Edit Snackbar"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:392
+#: includes/admin/views/settings-installation.php:393
 msgid "Enter Snackbar Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:403
+#: includes/admin/views/settings-installation.php:404
 msgid "Edit Menu"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:418
+#: includes/admin/views/settings-installation.php:419
 msgid "Enter Menu Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:429
+#: includes/admin/views/settings-installation.php:430
 msgid "Edit Feed"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:444
+#: includes/admin/views/settings-installation.php:445
 msgid "Enter Feed Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:456
+#: includes/admin/views/settings-installation.php:457
 msgid "Edit Checkout"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:471
+#: includes/admin/views/settings-installation.php:472
 msgid "Enter Checkout Message"
 msgstr ""
 
@@ -2099,7 +2099,7 @@ msgstr ""
 msgid "Push Notifications"
 msgstr ""
 
-#: includes/features/installation/views/install-page.php:108
+#: includes/features/installation/views/install-page.php:111
 #: assets/js/installOverlayBanner.js:291
 #: assets/js/installOverlayCheckout__premium_only.js:241
 #: assets/js/installOverlayFeed__premium_only.js:270
@@ -2108,7 +2108,7 @@ msgstr ""
 msgid "Install Now"
 msgstr ""
 
-#: includes/features/installation/views/install-page.php:130
+#: includes/features/installation/views/install-page.php:133
 msgid "About"
 msgstr ""
 

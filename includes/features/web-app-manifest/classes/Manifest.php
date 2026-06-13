@@ -8,9 +8,17 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 class Manifest {
+    const MANIFEST_QUERY_VAR = 'progressify_manifest';
+
     public function __construct() {
+        add_filter( 'query_vars', [$this, 'registerQueryVar'] );
+        add_action( 'template_redirect', [$this, 'renderManifest'], 0 );
         add_action( 'wp_head', [$this, 'renderMetaTags'], 0 );
-        add_action( 'parse_request', [$this, 'renderManifest'] );
+    }
+
+    public function registerQueryVar( $vars ) {
+        $vars[] = self::MANIFEST_QUERY_VAR;
+        return $vars;
     }
 
     public function renderMetaTags() {
@@ -18,20 +26,15 @@ class Manifest {
     }
 
     public function renderManifest() {
-        global $wp;
-        global $wp_query;
-        if ( !$wp_query->is_main_query() ) {
+        if ( !get_query_var( self::MANIFEST_QUERY_VAR ) ) {
             return;
         }
-        if ( isset( $wp->request ) && $wp->request === 'manifest.webmanifest' ) {
-            $wp_query->set( 'manifest.webmanifest', 1 );
-            nocache_headers();
-            header( 'X-Robots-Tag: noindex, follow' );
-            header( 'Content-Type: application/manifest+json; charset=utf-8' );
-            $manifest = $this->buildManifestData();
-            wp_send_json( $manifest, 200, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
-            exit;
-        }
+        nocache_headers();
+        header( 'X-Robots-Tag: noindex, follow' );
+        header( 'Content-Type: application/manifest+json; charset=utf-8' );
+        $manifest = $this->buildManifestData();
+        wp_send_json( $manifest, 200, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+        exit;
     }
 
     public function buildManifestData() {
@@ -90,7 +93,7 @@ class Manifest {
     }
 
     public static function getManifestUrl( $encoded = true ) {
-        $manifestUrl = Utils::getHomeUrl( '/manifest.webmanifest', false );
+        $manifestUrl = add_query_arg( self::MANIFEST_QUERY_VAR, '1', Utils::getHomeUrl( '/', false ) );
         return ( $encoded ? wp_json_encode( $manifestUrl ) : $manifestUrl );
     }
 

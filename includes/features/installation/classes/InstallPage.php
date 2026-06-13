@@ -10,30 +10,38 @@ if (!defined('ABSPATH')) {
 
 class InstallPage
 {
+  const INSTALL_PAGE_QUERY_VAR = 'progressify_install_page';
+
   public function __construct()
   {
-    add_action('parse_request', [$this, 'renderInstallPage']);
+    add_filter('query_vars', [$this, 'registerQueryVar']);
+    add_action('template_redirect', [$this, 'renderInstallPage'], 0);
+  }
+
+  public function registerQueryVar($vars)
+  {
+    $vars[] = self::INSTALL_PAGE_QUERY_VAR;
+    return $vars;
   }
 
   public function renderInstallPage()
   {
-    global $wp;
-    global $wp_query;
-
-    if (!$wp_query->is_main_query()) {
+    if (!get_query_var(self::INSTALL_PAGE_QUERY_VAR)) {
       return;
     }
 
-    if (isset($wp->request) && $wp->request === 'install-page') {
-      $wp_query->set('install-page', 1);
+    nocache_headers();
+    header('X-Robots-Tag: noindex, follow');
+    header('Content-Type: text/html; charset=utf-8');
 
-      nocache_headers();
-      header('X-Robots-Tag: noindex, follow');
-      header('Content-Type: text/html; charset=utf-8');
+    include path_join(__DIR__, '../views/install-page.php');
 
-      include path_join(__DIR__, '../views/install-page.php');
+    exit();
+  }
 
-      exit();
-    }
+  public static function getInstallPageUrl($encoded = true)
+  {
+    $url = add_query_arg(self::INSTALL_PAGE_QUERY_VAR, '1', Utils::getHomeUrl('/', false));
+    return $encoded ? wp_json_encode($url) : $url;
   }
 }

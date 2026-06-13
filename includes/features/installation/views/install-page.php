@@ -1,6 +1,7 @@
 <?php
 
 use DaftPlug\Progressify\Features\WebAppManifest\PwaAssets;
+use DaftPlug\Progressify\Features\Installation\InstallPage;
 use DaftPlug\Progressify\Helpers\Utils;
 
 if (!defined('ABSPATH')) {
@@ -21,7 +22,7 @@ function progressifyGetContrastTextColor($backgroundColor)
   return $luminance > 0.5 ? '#000000' : '#ffffff';
 }
 
-$progressifyInstallPage = Utils::getHomeUrl('/install-page', false);
+$progressifyInstallPage = InstallPage::getInstallPageUrl(false);
 $progressifyStartPage = Utils::getHomeUrl(Utils::getSetting('startPagePath'), false);
 $progressifyAppName = trim(Utils::getSetting('appName'));
 $progressifyAppDescription = trim(Utils::getSetting('description'));
@@ -58,7 +59,9 @@ $progressifyBackgroundTextColor = progressifyGetContrastTextColor($progressifyBa
   <meta name="twitter:title" content="<?php echo esc_html($progressifyAppName . ' - ' . $progressifyInstallationPromptsText); ?>">
   <meta name="twitter:description" content="<?php echo esc_attr($progressifyAppDescription); ?>">
   <meta name="twitter:image" content="<?php echo esc_url($progressifyAppIcon); ?>">
-  <?php // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Standalone HTML page outside WP context, wp_enqueue_script() is not available. ?>
+  <?php
+// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Standalone HTML page outside WP context, wp_enqueue_script() is not available.
+?>
   <script src="<?php echo esc_url(plugins_url('assets/js/vendor/tailwindcss-browser.min.js', PROGRESSIFY_FILE)); ?>"></script>
   <style type="text/tailwindcss">
     @theme {

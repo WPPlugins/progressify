@@ -1,6 +1,7 @@
 <?php
 
 use DaftPlug\Progressify\Features\WebAppManifest\PwaAssets;
+use DaftPlug\Progressify\Features\Installation\InstallPage;
 use DaftPlug\Progressify\Helpers\Utils;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -225,10 +226,10 @@ esc_html_e( 'Installation Page is a dedicated page which features your web app a
           </button>
         </label>
         <button type="button" class="group/tooltip relative py-2 px-3 flex justify-center items-center gap-x-2 text-sm font-mono rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" tabindex="-1" data-dp-tooltip='{"trigger": "click", "placement": "top"}' data-clipboard-content="<?php 
-echo esc_url( Utils::getHomeUrl( '/install-page', false ) );
+echo esc_url( InstallPage::getInstallPageUrl( false ) );
 ?>">
           <?php 
-echo esc_url( Utils::getHomeUrl( '/install-page', false ) );
+echo esc_url( InstallPage::getInstallPageUrl( false ) );
 ?>
           <span class="border-s ps-3.5">
             <svg class="clipboard-default size-4 transition" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
