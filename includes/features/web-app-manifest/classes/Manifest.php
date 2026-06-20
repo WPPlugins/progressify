@@ -41,20 +41,23 @@ class Manifest {
         $homeUrlParts = wp_parse_url( Utils::getHomeUrl() );
         $scope = '/';
         if ( isset( $homeUrlParts['path'] ) ) {
-            $scope = $homeUrlParts['path'];
+            $scope = trailingslashit( $homeUrlParts['path'] );
         }
         // Defaults from saved settings
         $manifestName = trim( sanitize_text_field( Utils::getSetting( 'appName' ) ) );
         $manifestShortName = trim( sanitize_text_field( substr( (string) Utils::getSetting( 'shortName' ), 0, 30 ) ) );
         $manifestDescription = trim( sanitize_text_field( Utils::getSetting( 'description' ) ) );
         $manifestStartUrlPath = trim( sanitize_text_field( (string) Utils::getSetting( 'startPagePath' ) ) );
+        // Build an absolute start URL from the home-relative path so it always stays
+        // within the manifest scope, including subdirectory (and subdomain + subdirectory) installs.
+        $manifestStartUrl = add_query_arg( 'utm_source', 'pwa', Utils::getHomeUrl( ( $manifestStartUrlPath !== '' ? $manifestStartUrlPath : '/' ), true ) );
         $manifest = [
             'lang'             => ( get_bloginfo( 'language' ) ?: 'en-US' ),
             'id'               => hash( 'crc32', Utils::getDomainFromUrl( Utils::getHomeUrl() ) ),
             'dir'              => ( is_rtl() ? 'rtl' : 'ltr' ),
             'name'             => $manifestName,
             'scope'            => $scope,
-            'start_url'        => add_query_arg( 'utm_source', 'pwa', ( $manifestStartUrlPath !== '' ? $manifestStartUrlPath : '/' ) ),
+            'start_url'        => $manifestStartUrl,
             'short_name'       => $manifestShortName,
             'description'      => $manifestDescription,
             'display'          => ( \DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? Utils::getSetting( 'displayMode' ) : 'standalone' ),

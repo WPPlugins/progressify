@@ -39,7 +39,7 @@ class ServiceWorker {
         nocache_headers();
         header( 'X-Robots-Tag: noindex, follow' );
         header( 'Content-Type: application/javascript; charset=utf-8' );
-        header( 'Service-Worker-Allowed: /' );
+        header( 'Service-Worker-Allowed: ' . $this->getServiceWorkerScopePath() );
         $swPath = PROGRESSIFY_UPLOAD_DIR . 'scripts/serviceworker.js';
         if ( !file_exists( $swPath ) ) {
             status_header( 404 );
@@ -142,6 +142,12 @@ class ServiceWorker {
     private function getServiceWorkerScope() {
         $homeUrlParts = wp_parse_url( Utils::getHomeUrl() );
         return ( isset( $homeUrlParts['path'] ) ? wp_json_encode( $homeUrlParts['path'] ) : '/' );
+    }
+
+    private function getServiceWorkerScopePath() {
+        $homeUrlParts = wp_parse_url( Utils::getHomeUrl() );
+        $path = ( isset( $homeUrlParts['path'] ) ? trailingslashit( $homeUrlParts['path'] ) : '/' );
+        return $path;
     }
 
     public static function getServiceWorkerUrl( $encoded = true ) {
