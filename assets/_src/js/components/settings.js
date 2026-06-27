@@ -161,11 +161,13 @@ export async function saveSettings(form = null) {
     const data = await response.json();
 
     if (data.status === 'success') {
+      // Handle PWA asset generation if needed.
+      // Must run BEFORE updating the cached settings below, because it compares
+      // the new values against jsVars.settings to detect icon/background changes.
+      const pwaAssetsOk = await handlePwaAssetGeneration(parsedSettings);
+
       // Update cached settings so subsequent saves don't re-trigger PWA asset generation unnecessarily
       jsVars.settings = { ...jsVars.settings, ...parsedSettings };
-
-      // Handle PWA asset generation if needed
-      const pwaAssetsOk = await handlePwaAssetGeneration(parsedSettings);
 
       // Generate service worker file
       await generateServiceWorkerFile();

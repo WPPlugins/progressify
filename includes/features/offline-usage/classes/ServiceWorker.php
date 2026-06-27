@@ -151,7 +151,10 @@ class ServiceWorker {
     }
 
     public static function getServiceWorkerUrl( $encoded = true ) {
-        $url = add_query_arg( self::SERVICE_WORKER_QUERY_VAR, '1', Utils::getHomeUrl( '/', false ) );
+        // Use a trailing-slashed base so add_query_arg yields ".../subdir/?query=1".
+        // An untrailingslashed base (".../subdir?query=1") triggers WordPress's canonical
+        // trailing-slash redirect, and a service worker script behind a redirect fails to register.
+        $url = add_query_arg( self::SERVICE_WORKER_QUERY_VAR, '1', Utils::getHomeUrl( '/', true ) );
         return ( $encoded ? wp_json_encode( $url ) : $url );
     }
 

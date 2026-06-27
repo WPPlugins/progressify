@@ -96,7 +96,8 @@ class Manifest {
     }
 
     public static function getManifestUrl( $encoded = true ) {
-        $manifestUrl = add_query_arg( self::MANIFEST_QUERY_VAR, '1', Utils::getHomeUrl( '/', false ) );
+        // Trailing-slashed base avoids WordPress's canonical trailing-slash redirect on subdirectory installs.
+        $manifestUrl = add_query_arg( self::MANIFEST_QUERY_VAR, '1', Utils::getHomeUrl( '/', true ) );
         return ( $encoded ? wp_json_encode( $manifestUrl ) : $manifestUrl );
     }
 

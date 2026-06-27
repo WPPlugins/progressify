@@ -25,9 +25,37 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const state = await this.getSubscriptionState();
         this.updateState(state);
+
+        // If this device is already subscribed and a user is logged in, re-bind the
+        // subscription to the current user on every visit. This self-heals rows stored
+        // with wp_user_id=0 (stale-nonce / cached app shell), users who subscribed while
+        // logged out and later logged in, and a different user logging in on this device.
+        if (state === 'subscribed' && Number(pushSubscriptionManagerJsVars.wpUserId) > 0) {
+          this.resyncBinding();
+        }
       } catch (error) {
         console.error('Error initializing push notifications:', error);
         this.updateState('blocked');
+      }
+    }
+
+    async resyncBinding() {
+      try {
+        const registration = await navigator.serviceWorker.ready;
+        const subscription = await registration.pushManager.getSubscription();
+        if (!subscription) return;
+
+        await fetch(`${pushSubscriptionManagerJsVars.restUrl}progressify/v1/push-subscription/sync`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'X-WP-Nonce': pushSubscriptionManagerJsVars.restNonce,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ endpoint: subscription.endpoint }),
+        });
+      } catch (error) {
+        console.error('Error re-syncing push subscription binding:', error);
       }
     }
 

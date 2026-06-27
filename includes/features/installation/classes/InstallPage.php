@@ -41,7 +41,8 @@ class InstallPage
 
   public static function getInstallPageUrl($encoded = true)
   {
-    $url = add_query_arg(self::INSTALL_PAGE_QUERY_VAR, '1', Utils::getHomeUrl('/', false));
+    // Trailing-slashed base avoids WordPress's canonical trailing-slash redirect on subdirectory installs.
+    $url = add_query_arg(self::INSTALL_PAGE_QUERY_VAR, '1', Utils::getHomeUrl('/', true));
     return $encoded ? wp_json_encode($url) : $url;
   }
 }

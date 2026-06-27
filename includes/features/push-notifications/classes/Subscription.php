@@ -26,6 +26,11 @@ class Subscription {
             'callback'            => [$this, 'updateSubscription'],
             'permission_callback' => '__return_true',
         ] );
+        register_rest_route( 'progressify/v1', '/push-subscription/sync', [
+            'methods'             => 'POST',
+            'callback'            => [$this, 'syncSubscription'],
+            'permission_callback' => '__return_true',
+        ] );
         register_rest_route( 'progressify/v1', '/push-subscription/remove', [
             'methods'             => 'DELETE',
             'callback'            => [$this, 'removeSubscription'],
@@ -41,7 +46,7 @@ class Subscription {
     }
 
     public function loadSubscriptionAssets() {
-        if ( !Utils::getSetting( 'pushControlsLoggedInOnly' ) == 'on' && !is_user_logged_in() ) {
+        if ( Utils::getSetting( 'pushControlsLoggedInOnly' ) == 'on' && !is_user_logged_in() ) {
             return;
         }
         Utils::enqueueUaDetector();
@@ -58,6 +63,7 @@ class Subscription {
             'restUrl'        => esc_url_raw( get_rest_url() ),
             'restNonce'      => wp_create_nonce( 'wp_rest' ),
             'vapidPublicKey' => PushNotifications::getVapidKeys()['publicKey'],
+            'wpUserId'       => get_current_user_id(),
         ] );
         // Push Button
         if ( Utils::getSetting( 'pushButton' ) == 'on' ) {
@@ -197,6 +203,14 @@ class Subscription {
         $clientBrowser = $request->get_param( 'browser' );
         // Get country data server-side (IP-based, not affected by caching)
         $userData = Utils::getUserData();
+        $currentUserId = get_current_user_id();
+        // Visibility: surface the silent "bound to user 0" case. This happens when a public
+        // request arrives without valid cookie auth (e.g. a stale X-WP-Nonce baked into a
+        // service-worker-cached app shell), so WordPress treats the request as anonymous.
+        if ( $currentUserId === 0 && function_exists( 'error_log' ) ) {
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+            error_log( 'Progressify: push subscription added with wp_user_id=0 (request was not authenticated). Endpoint: ' . $endpoint );
+        }
         $data = [
             'endpoint'         => $endpoint,
             'auth_key'         => $authKey,
@@ -210,7 +224,7 @@ class Subscription {
             'os_icon'          => ( !empty( $clientOs['icon'] ) ? sanitize_text_field( $clientOs['icon'] ) : $userData['os']['icon'] ),
             'browser_name'     => ( !empty( $clientBrowser['name'] ) ? sanitize_text_field( $clientBrowser['name'] ) : $userData['browser']['name'] ),
             'browser_icon'     => ( !empty( $clientBrowser['icon'] ) ? sanitize_text_field( $clientBrowser['icon'] ) : $userData['browser']['icon'] ),
-            'wp_user_id'       => get_current_user_id(),
+            'wp_user_id'       => $currentUserId,
             'date'             => current_time( 'M j, Y' ),
         ];
         $formats = [
@@ -242,6 +256,35 @@ class Subscription {
             // wp_user_id
             '%s',
         ];
+        // The browser returns the same push endpoint for a given device/origin, so a re-subscribe
+        // (e.g. after re-granting permission, or a second user on the same device) hits the unique
+        // endpoint key. Treat this as an upsert instead of erroring with a duplicate-entry: refresh
+        // the keys/device data and re-bind the user. This self-heals a row previously stored with
+        // wp_user_id=0 once the same device subscribes again while authenticated.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+        $existing = $wpdb->get_row( $wpdb->prepare( "SELECT id FROM {$wpdb->progressify_push_notifications_subscribers_table} WHERE endpoint = %s", $endpoint ) );
+        if ( $existing ) {
+            // Never clobber an existing good binding with 0 if this request happens to be anonymous.
+            if ( $currentUserId === 0 ) {
+                unset($data['wp_user_id']);
+            }
+            // Endpoint is the match key; don't rewrite it or the creation date.
+            unset($data['endpoint'], $data['date']);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            $result = $wpdb->update( $wpdb->progressify_push_notifications_subscribers_table, $data, [
+                'endpoint' => $endpoint,
+            ] );
+            if ( $result === false ) {
+                return new \WP_Error('subscription_failed', 'Failed to update subscription: ' . $wpdb->last_error, [
+                    'status' => 500,
+                ]);
+            }
+            wp_cache_delete( 'progressify_push_subscribers_total', 'progressify' );
+            return new \WP_REST_Response([
+                'status'  => 'success',
+                'message' => 'Subscription already existed and was refreshed',
+            ], 200);
+        }
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
         $inserted = $wpdb->insert( $wpdb->progressify_push_notifications_subscribers_table, $data, $formats );
         if ( $inserted ) {
@@ -269,6 +312,55 @@ class Subscription {
         ]);
     }
 
+    /**
+     * Lightweight re-bind of an existing subscription to the current logged-in user.
+     *
+     * Called by the client on each authenticated page load for an already-subscribed device.
+     * This self-heals three cases that the one-time subscribe flow cannot:
+     *   - a row that was stored with wp_user_id=0 (stale-nonce / cached-shell subscribe),
+     *   - a user who subscribed while logged out and later logged in,
+     *   - a different user logging in on a device whose browser subscription is reused as-is.
+     * Only ever writes a real (non-zero) user id, so an anonymous call can never wipe a binding.
+     */
+    public function syncSubscription( \WP_REST_Request $request ) {
+        global $wpdb;
+        $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
+        $endpoint = sanitize_text_field( $request->get_param( 'endpoint' ) );
+        $currentUserId = get_current_user_id();
+        if ( empty( $endpoint ) || $currentUserId === 0 ) {
+            // Nothing to bind (no endpoint, or request not authenticated).
+            return new \WP_REST_Response([
+                'status'  => 'success',
+                'message' => 'No sync needed',
+            ], 200);
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+        $updated = $wpdb->update(
+            $wpdb->progressify_push_notifications_subscribers_table,
+            [
+                'wp_user_id' => $currentUserId,
+            ],
+            [
+                'endpoint' => $endpoint,
+            ],
+            ['%d'],
+            ['%s']
+        );
+        if ( $updated === false ) {
+            return new \WP_Error('sync_failed', 'Failed to sync subscription: ' . $wpdb->last_error, [
+                'status' => 500,
+            ]);
+        }
+        if ( $updated > 0 ) {
+            // A row actually changed - bust the per-user subscriber cache so targeted sends pick it up.
+            wp_cache_delete( 'progressify_push_subscribers_user_' . $currentUserId, 'progressify' );
+        }
+        return new \WP_REST_Response([
+            'status'  => 'success',
+            'message' => 'Subscription synced',
+        ], 200);
+    }
+
     public function updateSubscription( \WP_REST_Request $request ) {
         global $wpdb;
         $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
@@ -276,18 +368,28 @@ class Subscription {
         $newEndpoint = sanitize_text_field( $request->get_param( 'newEndpoint' ) );
         $newAuthKey = sanitize_text_field( $request->get_param( 'newAuthKey' ) );
         $newP256dhKey = sanitize_text_field( $request->get_param( 'newP256dhKey' ) );
+        $updateData = [
+            'endpoint'   => $newEndpoint,
+            'auth_key'   => $newAuthKey,
+            'p256dh_key' => $newP256dhKey,
+        ];
+        $updateFormats = ['%s', '%s', '%s'];
+        // Re-bind to the current user only when the request is authenticated. The service worker's
+        // pushsubscriptionchange handler calls this anonymously, so it will preserve the existing
+        // binding rather than overwrite it with 0.
+        $currentUserId = get_current_user_id();
+        if ( $currentUserId > 0 ) {
+            $updateData['wp_user_id'] = $currentUserId;
+            $updateFormats[] = '%d';
+        }
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
         $updated = $wpdb->update(
             $wpdb->progressify_push_notifications_subscribers_table,
-            [
-                'endpoint'   => $newEndpoint,
-                'auth_key'   => $newAuthKey,
-                'p256dh_key' => $newP256dhKey,
-            ],
+            $updateData,
             [
                 'endpoint' => $oldEndpoint,
             ],
-            ['%s', '%s', '%s'],
+            $updateFormats,
             ['%s']
         );
         if ( $updated !== false ) {
