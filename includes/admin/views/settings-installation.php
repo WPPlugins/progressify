@@ -11,7 +11,7 @@ if ( !defined( 'ABSPATH' ) ) {
   <!-- Installation Prompts -->
   <fieldset id="subsectionInstallationPrompts" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12.35 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v2.35" />
           <path d="M14.8 12.4A1 1 0 0 0 14 12h-4a1 1 0 0 0-1 1v8" />

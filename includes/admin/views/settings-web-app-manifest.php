@@ -9,7 +9,7 @@ if ( !defined( 'ABSPATH' ) ) {
   <!-- App Identity -->
   <fieldset id="subsectionAppIdentity" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
           <path d="M14 2v5a1 1 0 0 0 1 1h5" />
@@ -147,7 +147,7 @@ esc_html_e( 'Upload screenshots of your app to showcase its features and user in
         <?php 
 echo ( \DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<div class="grid grid-cols-3 md:grid-cols-5 gap-3 mb-1.5 [&:not(:has(img))]:hidden" data-screenshots-container=""></div>' : '' );
 ?>
-        <div class="p-12 flex justify-center border border-dashed border-gray-300 rounded-xl" data-attachment-dropzone="">
+        <div class="p-12 flex justify-center border border-dashed border-gray-300 rounded-xl cursor-pointer" data-attachment-dropzone="" data-file-upload="">
           <div class="text-center">
             <svg class="w-16 text-gray-400 mx-auto" width="70" height="46" viewBox="0 0 70 46" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6.05172 9.36853L17.2131 7.5083V41.3608L12.3018 42.3947C9.01306 43.0871 5.79705 40.9434 5.17081 37.6414L1.14319 16.4049C0.515988 13.0978 2.73148 9.92191 6.05172 9.36853Z" fill="currentColor" stroke="currentColor" stroke-width="2" class="fill-white stroke-gray-400"></path>
@@ -162,7 +162,7 @@ echo ( \DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_on
 esc_html_e( 'Drop your screenshots here or', 'progressify' );
 ?>
               </span>
-              <div class="relative cursor-pointer font-semibold text-blue-600 hover:text-blue-700 rounded-lg decoration-2 hover:underline focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2" data-file-upload="">
+              <div class="relative cursor-pointer font-semibold text-blue-600 hover:text-blue-700 rounded-lg decoration-2 hover:underline focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2">
                 <span><?php 
 esc_html_e( 'browse', 'progressify' );
 ?></span>
@@ -286,7 +286,7 @@ esc_html_e( 'Select Categories', 'progressify' );
   <!-- Display Settings -->
   <fieldset id="subsectionDisplaySettings" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 17v4" />
           <path d="m14.305 7.53.923-.382" />
@@ -493,7 +493,7 @@ esc_html_e( 'Lock the orientation of your website to prevent users from rotating
   <!-- Appearance -->
   <fieldset id="subsectionAppearance" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 17v4" />
           <path d="M8 21h8" />
@@ -601,7 +601,7 @@ esc_html_e( 'Background Color', 'progressify' );
   <!-- Advanced Features -->
   <fieldset id="subsectionAdvancedFeatures" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
           <path d="M14 2v5a1 1 0 0 0 1 1h5" />

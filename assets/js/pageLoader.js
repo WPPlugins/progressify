@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (pageLoader) {
         
 
-        document.documentElement.style.paddingRight = `${window.innerWidth - document.documentElement.offsetWidth}px`;
+        document.documentElement.style.scrollbarGutter = 'stable';
         document.documentElement.style.overflow = 'hidden';
         pageLoader.classList.add('visible');
         pageLoader.classList.add('no-transition');
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
         
 
         requestAnimationFrame(() => {
-          document.documentElement.style.paddingRight = `${window.innerWidth - document.documentElement.offsetWidth}px`;
+          document.documentElement.style.scrollbarGutter = 'stable';
           document.documentElement.style.overflow = 'hidden';
           pageLoader.classList.add('visible');
         });
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // Set up the transition end handler before starting the transition
       const handleTransitionEnd = () => {
         document.documentElement.style.removeProperty('overflow');
-        document.documentElement.style.paddingRight = '';
+        document.documentElement.style.removeProperty('scrollbar-gutter');
         pageLoader.style.display = 'none';
         pageLoader.removeEventListener('transitionend', handleTransitionEnd);
       };

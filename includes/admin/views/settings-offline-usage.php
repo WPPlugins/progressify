@@ -9,7 +9,7 @@ if ( !defined( 'ABSPATH' ) ) {
   <!-- Offline Cache -->
   <fieldset id="subsectionOfflineCache" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <ellipse cx="12" cy="5" rx="9" ry="3" />
           <path d="M3 5V19A9 3 0 0 0 15 21.84" />
@@ -172,7 +172,7 @@ echo esc_attr( Utils::getSetting( 'offlineCacheExpirationTime' ) );
   <!-- Offline Capabilities -->
   <fieldset id="subsectionOfflineCapabilities" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="m14.305 19.53.923-.382" />
           <path d="m15.228 16.852-.923-.383" />

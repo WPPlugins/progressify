@@ -85,6 +85,29 @@ class Subscription {
         }
     }
 
+    /**
+     * Version salt for all subscriber-related cache keys. Bumping it on any
+     * subscriber mutation invalidates every derived cache at once (paginated
+     * admin lists, per-target send lists, totals) — individually deleting keys
+     * missed the paginated and per-target ones, so sends and the admin list
+     * could use a 5-minute-stale subscriber set.
+     */
+    public static function getSubscribersCacheVersion() {
+        $version = wp_cache_get( 'progressify_push_subscribers_cache_version', 'progressify' );
+        if ( false === $version ) {
+            $version = 1;
+            wp_cache_set( 'progressify_push_subscribers_cache_version', $version, 'progressify' );
+        }
+        return (int) $version;
+    }
+
+    public static function bumpSubscribersCacheVersion() {
+        if ( false === wp_cache_get( 'progressify_push_subscribers_cache_version', 'progressify' ) ) {
+            wp_cache_set( 'progressify_push_subscribers_cache_version', 1, 'progressify' );
+        }
+        wp_cache_incr( 'progressify_push_subscribers_cache_version', 1, 'progressify' );
+    }
+
     public static function createSubscribersTable() {
         global $wpdb;
         $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
@@ -133,8 +156,9 @@ class Subscription {
             $offset = ($page - 1) * $per_page;
             // Only query if table exists
             if ( $tableExists ) {
+                $cache_version = self::getSubscribersCacheVersion();
                 // Cache total count
-                $total_cache_key = 'progressify_push_subscribers_total';
+                $total_cache_key = 'progressify_push_subscribers_total_' . $cache_version;
                 $total = wp_cache_get( $total_cache_key, 'progressify' );
                 if ( false === $total ) {
                     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
@@ -148,11 +172,13 @@ class Subscription {
                     // Cache for 5 minutes
                 }
                 // Cache subscribers data with pagination
-                $subscribers_cache_key = 'progressify_push_subscribers_' . md5( $page . $per_page . $offset );
+                $subscribers_cache_key = 'progressify_push_subscribers_' . $cache_version . '_' . md5( $page . $per_page . $offset );
                 $subscribers = wp_cache_get( $subscribers_cache_key, 'progressify' );
                 if ( false === $subscribers ) {
+                    // Newest first. Ordered by id, not date: date holds display-formatted
+                    // strings on rows from older versions, which sort alphabetically.
                     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-                    $subscribers = ( $wpdb->get_results( $wpdb->prepare( "SELECT id, endpoint, auth_key, p256dh_key, content_encoding, country_name, country_icon, device_name, device_icon, os_name, os_icon, browser_name, browser_icon, wp_user_id, date FROM {$wpdb->progressify_push_notifications_subscribers_table} ORDER BY date DESC LIMIT %d OFFSET %d", $per_page, $offset ), ARRAY_A ) ?: [] );
+                    $subscribers = ( $wpdb->get_results( $wpdb->prepare( "SELECT id, endpoint, auth_key, p256dh_key, content_encoding, country_name, country_icon, device_name, device_icon, os_name, os_icon, browser_name, browser_icon, wp_user_id, date FROM {$wpdb->progressify_push_notifications_subscribers_table} ORDER BY id DESC LIMIT %d OFFSET %d", $per_page, $offset ), ARRAY_A ) ?: [] );
                     // Format dates and convert icon paths to full URLs
                     foreach ( $subscribers as &$subscriber ) {
                         if ( isset( $subscriber['date'] ) && !empty( $subscriber['date'] ) ) {
@@ -225,7 +251,7 @@ class Subscription {
             'browser_name'     => ( !empty( $clientBrowser['name'] ) ? sanitize_text_field( $clientBrowser['name'] ) : $userData['browser']['name'] ),
             'browser_icon'     => ( !empty( $clientBrowser['icon'] ) ? sanitize_text_field( $clientBrowser['icon'] ) : $userData['browser']['icon'] ),
             'wp_user_id'       => $currentUserId,
-            'date'             => current_time( 'M j, Y' ),
+            'date'             => current_time( 'mysql' ),
         ];
         $formats = [
             '%s',
@@ -279,7 +305,7 @@ class Subscription {
                     'status' => 500,
                 ]);
             }
-            wp_cache_delete( 'progressify_push_subscribers_total', 'progressify' );
+            self::bumpSubscribersCacheVersion();
             return new \WP_REST_Response([
                 'status'  => 'success',
                 'message' => 'Subscription already existed and was refreshed',
@@ -301,7 +327,7 @@ class Subscription {
                 Notifications::sendPushNotification( $endpoint, $notificationData );
             }
             // Clear relevant caches after insert
-            wp_cache_delete( 'progressify_push_subscribers_total', 'progressify' );
+            self::bumpSubscribersCacheVersion();
             return new \WP_REST_Response([
                 'status'  => 'success',
                 'message' => 'Successfully subscribed to push notifications',
@@ -352,8 +378,8 @@ class Subscription {
             ]);
         }
         if ( $updated > 0 ) {
-            // A row actually changed - bust the per-user subscriber cache so targeted sends pick it up.
-            wp_cache_delete( 'progressify_push_subscribers_user_' . $currentUserId, 'progressify' );
+            // A row actually changed - bust the subscriber caches so targeted sends pick it up.
+            self::bumpSubscribersCacheVersion();
         }
         return new \WP_REST_Response([
             'status'  => 'success',
@@ -394,7 +420,7 @@ class Subscription {
         );
         if ( $updated !== false ) {
             // Clear relevant caches after update
-            wp_cache_delete( 'progressify_push_subscribers_total', 'progressify' );
+            self::bumpSubscribersCacheVersion();
             return new \WP_REST_Response([
                 'status'  => 'success',
                 'message' => 'Subscription updated successfully',
@@ -415,7 +441,7 @@ class Subscription {
         ], ['%s'] );
         if ( $deleted ) {
             // Clear relevant caches after delete
-            wp_cache_delete( 'progressify_push_subscribers_total', 'progressify' );
+            self::bumpSubscribersCacheVersion();
             return new \WP_REST_Response([
                 'status'  => 'success',
                 'message' => 'Subscription removed successfully',

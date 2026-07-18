@@ -9,7 +9,7 @@ if ( !defined( 'ABSPATH' ) ) {
   <!-- Navigation Flow -->
   <fieldset id="subsectionNavigationFlow" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="m3 16 4 4 4-4" />
           <path d="M7 20V4" />
@@ -74,7 +74,7 @@ esc_html_e( 'Smoothly load pages with fade transitions.', 'progressify' );
   <!-- Data Safety -->
   <fieldset id="subsectionDataSafety" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <ellipse cx="12" cy="5" rx="9" ry="3" />
           <path d="M3 12a9 3 0 0 0 5 2.69" />
@@ -244,7 +244,7 @@ esc_html_e( 'Add URLs of offline-capable pages to a local index maintained by th
   <!-- System Integration -->
   <fieldset id="subsectionSystemIntegration" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />
           <rect x="14" y="2" width="8" height="8" rx="1" />
@@ -536,7 +536,7 @@ echo esc_html( Utils::getSetting( 'webShareTargetUrlQuery' ) );
   <!-- Device Feedback -->
   <fieldset id="subsectionDeviceFeedback" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="m2 8 2 2-2 2 2 2-2 2" />
           <path d="m22 8-2 2 2 2-2 2 2 2" />
@@ -600,7 +600,7 @@ esc_html_e( 'Provide haptic feedback on taps for mobile users.', 'progressify' )
   <!-- Activity Awareness -->
   <fieldset id="subsectionActivityAwareness" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
         </svg>
@@ -725,7 +725,7 @@ esc_html_e( 'Stops the device from dimming or locking the screen.', 'progressify
   <!-- Background Processing -->
   <fieldset id="subsectionBackgroundProcessing" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <rect x="14" y="14" width="8" height="8" rx="2" />
           <rect x="2" y="2" width="8" height="8" rx="2" />

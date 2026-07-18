@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         requestAnimationFrame(() => {
           const installPrompt = prompt.shadowRoot.querySelector('.install-prompt');
-          document.documentElement.style.paddingRight = `${window.innerWidth - document.documentElement.offsetWidth}px`;
+          document.documentElement.style.scrollbarGutter = 'stable';
           document.documentElement.style.overflow = 'hidden';
           installPrompt.classList.add('visible');
         });
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
           'transitionend',
           () => {
             document.documentElement.style.removeProperty('overflow');
-            document.documentElement.style.paddingRight = '';
+            document.documentElement.style.removeProperty('scrollbar-gutter');
             this.remove();
           },
           { once: true }

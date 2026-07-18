@@ -121,7 +121,7 @@ class Notices {
       <p class="progressify-notice-actions">
         <a href="<?php 
         echo esc_url( Utils::getUpgradeUrl() );
-        ?>" class="button button-primary"><?php 
+        ?>" target="_blank" rel="noopener" class="button button-primary"><?php 
         esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
         ?></a>
         <button type="button" class="button button-secondary progressify-notice-dismiss"><?php 

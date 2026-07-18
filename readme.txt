@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -109,6 +109,17 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 
 == Changelog ==
+
+= 1.3.4 =
+* Fix: Welcome notification was never delivered to new subscribers
+* Fix: Subscribers were removed after temporary delivery failures; now only genuinely expired subscriptions are cleaned up
+* Fix: Subscribers list showed wrong order and could display stale data after changes
+* Fix: Service worker returned 404 after site migrations or uploads cleanup; it now regenerates automatically
+* Improvement: Added tooltips on the floating buttons
+* Improvement: Workbox library is now bundled with the plugin instead of loading from Google CDN, so offline caching works in regions and networks where the CDN is blocked
+* Improvement: Push delivery now uses secure TLS verification when contacting push services
+* Improvement: Better handling of partially filled notification forms
+
 = 1.3.3 =
 * Improvement: Push notifications are now more stable
 * Fix: Offline notification not hiding when reconnected

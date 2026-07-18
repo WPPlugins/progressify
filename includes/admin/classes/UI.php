@@ -143,15 +143,16 @@ class UI {
     }
 
     public function addPluginActionLinks( $links ) {
-        $links['upgrade'] = '<a href="' . Utils::getUpgradeUrl() . '" style="color:#2563eb;font-weight:700;display:inline-flex;align-items:center;gap:4px;">' . __( 'Upgrade to Pro 🚀', 'progressify' ) . '</a>';
+        $links['upgrade'] = '<a href="' . Utils::getUpgradeUrl() . '" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:700;display:inline-flex;align-items:center;gap:4px;">' . __( 'Upgrade to Pro 🚀', 'progressify' ) . '</a>';
         $links['settings'] = '<a href="' . esc_url( admin_url( 'admin.php?page=progressify' ) ) . '">' . __( 'Settings', 'progressify' ) . '</a>';
         return $links;
     }
 
     public function addMenuPages() {
+        $menu_label = 'Progressify';
         add_menu_page(
-            'Progressify',
-            'Progressify',
+            $menu_label,
+            $menu_label,
             'manage_options',
             'progressify',
             [$this, 'renderOverviewPage'],
@@ -221,7 +222,7 @@ class UI {
             true
         );
         wp_enqueue_script( 'progressify-upgrade-menu-item-edit' );
-        $js = "\r\n        document.addEventListener('DOMContentLoaded', function () {\r\n          const fsUpgradeItems = document.querySelectorAll(\r\n            'span.fs-submenu-item.pricing.upgrade-mode'\r\n          );\r\n\r\n          fsUpgradeItems.forEach(function(fsUpgradeItem) {\r\n            const parentLink = fsUpgradeItem.closest('a');\r\n            if (parentLink) {\r\n              parentLink.removeAttribute('target');\r\n              parentLink.removeAttribute('rel');\r\n            }\r\n\r\n            fsUpgradeItem.textContent = 'Upgrade to Pro 🚀';\r\n            fsUpgradeItem.style.color = '#fff';\r\n            fsUpgradeItem.style.fontWeight = '500';\r\n            fsUpgradeItem.style.fontSize = '12px';\r\n            fsUpgradeItem.style.lineHeight = '1';\r\n            fsUpgradeItem.style.background = '#155dfc';\r\n            fsUpgradeItem.style.padding = '9px';\r\n            fsUpgradeItem.style.display = 'flex';\r\n            fsUpgradeItem.style.alignItems = 'center';\r\n            fsUpgradeItem.style.justifyContent = 'center';\r\n            fsUpgradeItem.style.borderRadius = '6px';\r\n            fsUpgradeItem.style.border = '1px solid transparent';\r\n            fsUpgradeItem.style.textDecoration = 'none';\r\n            fsUpgradeItem.style.boxShadow = 'none';\r\n          });\r\n        });\r\n      ";
+        $js = "\r\n        document.addEventListener('DOMContentLoaded', function () {\r\n          const fsUpgradeItems = document.querySelectorAll(\r\n            'span.fs-submenu-item.pricing.upgrade-mode'\r\n          );\r\n\r\n          fsUpgradeItems.forEach(function(fsUpgradeItem) {\r\n            const parentLink = fsUpgradeItem.closest('a');\r\n\r\n            fsUpgradeItem.textContent = 'Upgrade to Pro 🚀';\r\n            fsUpgradeItem.style.color = '#fff';\r\n            fsUpgradeItem.style.fontWeight = '500';\r\n            fsUpgradeItem.style.fontSize = '12px';\r\n            fsUpgradeItem.style.lineHeight = '1';\r\n            fsUpgradeItem.style.background = '#155dfc';\r\n            fsUpgradeItem.style.padding = '9px';\r\n            fsUpgradeItem.style.display = 'flex';\r\n            fsUpgradeItem.style.alignItems = 'center';\r\n            fsUpgradeItem.style.justifyContent = 'center';\r\n            fsUpgradeItem.style.borderRadius = '6px';\r\n            fsUpgradeItem.style.border = '1px solid transparent';\r\n            fsUpgradeItem.style.textDecoration = 'none';\r\n            fsUpgradeItem.style.boxShadow = 'none';\r\n          });\r\n        });\r\n      ";
         wp_add_inline_script( 'progressify-upgrade-menu-item-edit', $js );
         if ( $hook && strpos( $hook, 'progressify' ) !== false ) {
             remove_all_actions( 'admin_notices' );
@@ -229,15 +230,6 @@ class UI {
             $dependencies = [];
             $dependencies[] = 'wp-i18n';
             $dependencies[] = 'jquery';
-            // Load Freemius
-            wp_enqueue_script(
-                'progressify-freemius',
-                'https://checkout.freemius.com/js/v1/',
-                $dependencies,
-                PROGRESSIFY_VERSION,
-                true
-            );
-            $dependencies[] = 'progressify-freemius';
             // load admin styles and scripts
             wp_enqueue_style(
                 'progressify-admin',
@@ -267,6 +259,7 @@ class UI {
             wp_localize_script( 'progressify-admin', 'progressify_admin_js_vars', apply_filters( 'progressify_admin_js_vars', [
                 'siteName'     => get_bloginfo( 'name' ),
                 'homeUrl'      => Utils::getHomeUrl( '/', false ),
+                'upgradeUrl'   => Utils::getUpgradeUrl(),
                 'pluginDirUrl' => PROGRESSIFY_DIR_URL,
                 'iconUrl'      => PwaAssets::getPwaIconUrl( 'maskable', 180 ),
                 'adminUrl'     => trailingslashit( admin_url( '/', 'https' ) ),
@@ -278,22 +271,86 @@ class UI {
 
     public function renderPage( $pageId ) {
         ?>
-<style>
+<style id="progressify-admin-css">
 #wpfooter {
   display: none !important;
 }
 
 #wpbody-content {
+  padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
 </style>
 <div id="daftplugAdmin">
-  <div id="daftplugAdminWrapper" class="relative flex flex-col -ml-2.5 sm:-ml-5 [&_*::-webkit-scrollbar]:w-2 [&_*::-webkit-scrollbar-thumb]:rounded-full [&_*::-webkit-scrollbar-track]:bg-transparent [&_*::-webkit-scrollbar-thumb]:bg-gray-400 [&_*::-webkit-scrollbar-thumb:hover]:bg-gray-500 -daftplugLoading">
+  <div id="daftplugAdminWrapper" class="relative flex flex-col min-h-[calc(100vh-46px)] md:min-h-[calc(100vh-32px)] -ml-2.5 sm:-ml-5 [&_*::-webkit-scrollbar]:w-2 [&_*::-webkit-scrollbar-thumb]:rounded-full [&_*::-webkit-scrollbar-track]:bg-transparent [&_*::-webkit-scrollbar-thumb]:bg-gray-400 [&_*::-webkit-scrollbar-thumb:hover]:bg-gray-500 -daftplugLoading">
+    <header id="header" class="sticky w-full bg-white top-0 md:top-8 z-[9999] border-b border-gray-200 shadow-lg">
+      <div class="flex items-center justify-between w-full py-1.5 px-2 sm:px-5">
+        <a href="<?php 
+        echo esc_url( admin_url( 'admin.php?page=progressify' ) );
+        ?>" class="flex items-center gap-2">
+          <img src="<?php 
+        echo esc_url( plugins_url( 'assets/media/icons/logo.png', PROGRESSIFY_FILE ) );
+        ?>" alt="Progressify Logo" class="size-10">
+          <span class="hidden md:block text-base font-semibold text-gray-800">
+            <?php 
+        esc_html_e( 'Progressify', 'progressify' );
+        ?>
+            <?php 
+        ?>
+          </span>
+        </a>
+        <?php 
+        ?>
+        <a href="<?php 
+        echo esc_url( Utils::getUpgradeUrl() );
+        ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs md:text-sm font-medium px-3.5 py-2 rounded-lg bg-blue-600 text-gray-50 hover:bg-blue-700">
+          <span class="hidden md:block">
+            <?php 
+        esc_html_e( 'Upgrade to Pro', 'progressify' );
+        ?>
+          </span>
+          🚀
+        </a>
+        <?php 
+        ?>
+      </div>
+    </header>
     <main id="content" class="flex flex-col w-full py-5 px-2 sm:px-5">
       <?php 
         include_once path_join( PROGRESSIFY_DIR_PATH, 'includes/admin/views/' . $pageId . '.php' );
         ?>
     </main>
+    <footer id="footer" class="mt-auto w-full">
+      <div class="flex items-center justify-between w-full pb-3 px-2 sm:px-5">
+        <span class="text-xs sm:text-sm text-gray-500">
+          © <?php 
+        echo date( 'Y' );
+        ?> <a href="https://daftplug.com/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 focus:outline-hidden focus:underline">DaftPlug</a>. <?php 
+        esc_html_e( 'All rights reserved.', 'progressify' );
+        ?>
+        </span>
+        <ul>
+          <li class="m-0 p-0 inline-block relative pe-5 text-xs sm:text-sm text-text-gray-500 align-middle last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:end-2 before:-translate-y-1/2 before:w-px before:h-3.5 before:rotate-12 before:bg-gray-400">
+            <a class="hover:text-blue-600 focus:outline-hidden focus:underline" href="<?php 
+        echo esc_url( Utils::getUpgradeUrl() );
+        ?>">
+              About
+            </a>
+          </li>
+          <?php 
+        ?>
+          <li class="m-0 p-0 inline-block relative pe-5 text-xs sm:text-sm text-text-gray-500 align-middle last:pe-0 last-of-type:before:hidden before:absolute before:top-1/2 before:end-2 before:-translate-y-1/2 before:w-px before:h-3.5 before:rotate-12 before:bg-gray-400">
+            <a class="hover:text-blue-600 focus:outline-hidden focus:underline" href="<?php 
+        echo esc_url( 'https://wordpress.org/support/plugin/progressify/' );
+        ?>">
+              Support Forum
+            </a>
+          </li>
+          <?php 
+        ?>
+        </ul>
+      </div>
+    </footer>
   </div>
 </div>
 <?php 

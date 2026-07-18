@@ -10,7 +10,7 @@ if ( !defined( 'ABSPATH' ) ) {
   <!-- Subscription Controls -->
   <fieldset id="subsectionSubscriptionControls" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10.268 21a2 2 0 0 0 3.464 0" />
           <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
@@ -279,7 +279,7 @@ esc_html_e( 'Show subscription controls for logged in users only.', 'progressify
   <!-- Automated Notifications -->
   <fieldset id="subsectionAutomatedNotifications" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12.7 3H4a2 2 0 0 0-2 2v16.286a.71.71 0 0 0 1.212.502l2.202-2.202A2 2 0 0 1 6.828 19H20a2 2 0 0 0 2-2v-4.7" />
           <circle cx="19" cy="6" r="3" />
@@ -934,7 +934,7 @@ if ( Utils::isPluginActive( 'fluentcommunity' ) ) {
   <!-- Server Configuration -->
   <fieldset id="subsectionServerConfiguration" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
     <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-14">
+      <div class="flex space-x-2.5 sticky top-28">
         <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <path d="m10.852 14.772-.383.923" />
           <path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" />

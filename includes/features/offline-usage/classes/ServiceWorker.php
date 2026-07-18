@@ -42,7 +42,16 @@ class ServiceWorker {
         header( 'Service-Worker-Allowed: ' . $this->getServiceWorkerScopePath() );
         $swPath = PROGRESSIFY_UPLOAD_DIR . 'scripts/serviceworker.js';
         if ( !file_exists( $swPath ) ) {
-            status_header( 404 );
+            // Self-heal: the generated file can go missing (uploads cleanup, site
+            // migration). A 404 here breaks the PWA and push for every visitor until
+            // an admin re-saves settings, so rebuild and serve it on the fly instead.
+            $content = $this->getServiceWorkerFileContent();
+            if ( !file_exists( PROGRESSIFY_UPLOAD_DIR . 'scripts/' ) ) {
+                wp_mkdir_p( PROGRESSIFY_UPLOAD_DIR . 'scripts/' );
+            }
+            Utils::putContent( $swPath, $content );
+            echo $content;
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JavaScript response body, not HTML.
             exit;
         }
         include $swPath;
@@ -65,15 +74,7 @@ class ServiceWorker {
                     'status' => 403,
                 ]);
             }
-            // Build the service worker content.
-            $serviceWorkerContent = $this->buildServiceWorkerData();
-            // Generate a cache key based on content and plugin version.
-            $cacheKey = hash( 'crc32', $serviceWorkerContent . PROGRESSIFY_VERSION );
-            $safe_slug = sanitize_key( 'progressify' );
-            // Create header variables (they will be part of the file).
-            $header = "const CACHE_VERSION = '" . esc_js( $cacheKey ) . "';\n";
-            $header .= "const CACHE_PREFIX = '" . esc_js( $safe_slug ) . "';\n";
-            $finalContent = $header . $serviceWorkerContent;
+            $finalContent = $this->getServiceWorkerFileContent();
             if ( !file_exists( PROGRESSIFY_UPLOAD_DIR . 'scripts/' ) ) {
                 wp_mkdir_p( PROGRESSIFY_UPLOAD_DIR . 'scripts/' );
             }
@@ -90,6 +91,20 @@ class ServiceWorker {
         }
     }
 
+    /**
+     * Complete file content: cache-version header + service worker body.
+     * Shared by the settings-save generation endpoint and the on-request self-heal.
+     */
+    private function getServiceWorkerFileContent() {
+        $serviceWorkerContent = $this->buildServiceWorkerData();
+        // Cache key based on content and plugin version.
+        $cacheKey = hash( 'crc32', $serviceWorkerContent . PROGRESSIFY_VERSION );
+        $safe_slug = sanitize_key( 'progressify' );
+        $header = "const CACHE_VERSION = '" . esc_js( $cacheKey ) . "';\n";
+        $header .= "const CACHE_PREFIX = '" . esc_js( $safe_slug ) . "';\n";
+        return $header . $serviceWorkerContent;
+    }
+
     public function buildServiceWorkerData() {
         $offlineFallbackPage = OfflineFeatures::getOfflineFallbackUrl( false );
         $cachingStrategy = 'NetworkFirst';
@@ -104,7 +119,12 @@ class ServiceWorker {
     }
 
     private function loadWorkbox( $workboxVersion ) {
-        return "importScripts('https://storage.googleapis.com/workbox-cdn/releases/{$workboxVersion}/workbox-sw.js');";
+        // Self-hosted Workbox instead of the Google CDN - the CDN is unreachable in
+        // some regions/networks (e.g. China), which broke the service worker entirely.
+        // debug is pinned to false because the loader auto-enables it on localhost
+        // and would then request the .dev.js builds, which we don't ship.
+        $workboxBaseUrl = plugins_url( "assets/js/vendor/workbox/{$workboxVersion}/", PROGRESSIFY_FILE );
+        return "importScripts('{$workboxBaseUrl}workbox-sw.js');\r\n      workbox.setConfig({modulePathPrefix: '{$workboxBaseUrl}', debug: false});";
     }
 
     private function getBasicEventListeners() {
@@ -130,6 +150,7 @@ class ServiceWorker {
         if ( Utils::isPluginActive( 'webpushr' ) ) {
             return "importScripts('https://cdn.webpushr.com/sw-server.min.js');";
         }
+        return '';
     }
 
     public function renderRegisterServiceWorker() {

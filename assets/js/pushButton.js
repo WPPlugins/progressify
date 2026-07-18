@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       const iconSpan = this.shadowRoot.querySelector('.push-notifications-button_icon');
       const spinner = this.shadowRoot.querySelector('.push-notifications-button_spinner');
       const pushButton = this.shadowRoot.querySelector('.push-notifications-button');
+      const tooltip = this.shadowRoot.querySelector('.push-notifications-tooltip');
 
       switch (state) {
         case 'loading':
@@ -75,6 +76,7 @@ document.addEventListener('DOMContentLoaded', async function () {
           spinner.style.display = 'none';
           pushButton.classList.remove('-disabled');
           iconSpan.innerHTML = this.icons.unsubscribe;
+          tooltip.textContent = wp.i18n.__('Disable Notifications', 'progressify');
           
           break;
         case 'unsubscribed':
@@ -82,11 +84,13 @@ document.addEventListener('DOMContentLoaded', async function () {
           spinner.style.display = 'none';
           pushButton.classList.remove('-disabled');
           iconSpan.innerHTML = this.icons.subscribe;
+          tooltip.textContent = wp.i18n.__('Enable Notifications', 'progressify');
           break;
         case 'blocked':
           iconSpan.style.display = 'flex';
           spinner.style.display = 'none';
           iconSpan.innerHTML = this.icons.subscribe;
+          tooltip.textContent = wp.i18n.__('Enable Notifications', 'progressify');
           if (Notification.permission === 'denied') {
             this.remove();
           }
@@ -119,11 +123,20 @@ document.addEventListener('DOMContentLoaded', async function () {
         'top-left': 'top: 20px; left: 20px;',
       }[this.position];
 
+      // Slide the tooltip toward the center of the screen so it never runs off-screen:
+      // to the left for right-anchored buttons, to the right for left-anchored buttons.
+      const tooltipOnLeft = this.position.endsWith('-right');
+      const tooltipStyles = tooltipOnLeft ? 'right: calc(100% + 10px); left: auto; -webkit-transform: translateY(-50%) translateX(5px); -ms-transform: translateY(-50%) translateX(6px); transform: translateY(-50%) translateX(5px);' : 'left: calc(100% + 10px); right: auto; -webkit-transform: translateY(-50%) translateX(-5px); -ms-transform: translateY(-50%) translateX(-6px); transform: translateY(-50%) translateX(-5px);';
+      const tooltipShownTransform = 'translateY(-50%) translateX(0)';
+
       this.injectStyles(`
-      .push-notifications-button {
+      .push-notifications {
         position: fixed;
         ${positionStyles}
-        z-index: 999;
+        z-index: 99999;
+      }
+
+      .push-notifications-button {
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
@@ -144,7 +157,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       }
 
       .push-notifications-button:hover {
-        opacity: 0.8;
+        opacity: 0.95;
       }
 
       .push-notifications-button.-disabled {
@@ -177,6 +190,38 @@ document.addEventListener('DOMContentLoaded', async function () {
                 animation: spinner 0.8s linear infinite;
       }
 
+      .push-notifications-tooltip {
+        position: absolute;
+        top: 50%;
+        ${tooltipStyles}
+        white-space: nowrap;
+        background: ${themeColor};
+        color: ${iconColor};
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        line-height: 1;
+        -webkit-box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        -webkit-transition: opacity 0.15s ease-out, visibility 0.15s ease-out, -webkit-transform 0.15s ease-out;
+        transition: opacity 0.15s ease-out, visibility 0.15s ease-out, -webkit-transform 0.15s ease-out;
+        -o-transition: opacity 0.15s ease-out, visibility 0.15s ease-out, transform 0.15s ease-out;
+        transition: opacity 0.15s ease-out, visibility 0.15s ease-out, transform 0.15s ease-out;
+        transition: opacity 0.15s ease-out, visibility 0.15s ease-out, transform 0.15s ease-out, -webkit-transform 0.15s ease-out;
+      }
+
+      .push-notifications-button:hover + .push-notifications-tooltip,
+      .push-notifications-button:focus-visible + .push-notifications-tooltip {
+        opacity: 1;
+        visibility: visible;
+        -webkit-transform: ${tooltipShownTransform};
+            -ms-transform: ${tooltipShownTransform};
+                transform: ${tooltipShownTransform};
+      }
+
       @-webkit-keyframes spinner {
         to {
           -webkit-transform: rotate(360deg);
@@ -196,9 +241,12 @@ document.addEventListener('DOMContentLoaded', async function () {
 
       this.shadowRoot.innerHTML = `
       <style>${combinedStyles}</style>
-      <div class="push-notifications-button" aria-label="${wp.i18n.__('Enable / Disable Push Notifications')}">
-        <span class="push-notifications-button_spinner"></span>
-        <span class="push-notifications-button_icon"></span>
+      <div class="push-notifications">
+        <div class="push-notifications-button" aria-label="${wp.i18n.__('Enable / Disable Notifications')}">
+          <span class="push-notifications-button_spinner"></span>
+          <span class="push-notifications-button_icon"></span>
+        </div>
+        <div class="push-notifications-tooltip" role="tooltip">${wp.i18n.__('Enable Notifications', 'progressify')}</div>
       </div>
     `;
     }

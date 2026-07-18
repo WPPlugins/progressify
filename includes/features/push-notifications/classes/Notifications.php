@@ -47,13 +47,16 @@ class Notifications {
             'TTL'       => (int) Utils::getSetting( 'pushTimeToLive' ),
             'batchSize' => (int) Utils::getSetting( 'pushBatchSize' ),
         ];
+        // Verify push-service TLS against the CA bundle WordPress ships, instead of
+        // disabling verification. Filter allows opting out on hosts with broken CA setups.
+        $clientOptions = apply_filters( 'progressify_webpush_client_options', [
+            'verify' => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
+        ] );
         $webPush = new WebPush(
             $auth,
             $defaultOptions,
             6,
-            [
-                'verify' => false,
-            ]
+            $clientOptions
         );
         $webPush->setDefaultOptions( $defaultOptions );
         $webPush->setAutomaticPadding( false );
@@ -82,15 +85,23 @@ class Notifications {
             // Get subscribers based on target with caching
             $subscribers = [];
             $subscribers_cache_key = '';
+            // Plugin's Subscription class fully qualified - the bare name is taken by the WebPush library import.
+            $cache_version = \DaftPlug\Progressify\Features\PushNotifications\Subscription::getSubscribersCacheVersion();
+            // A single push endpoint URL targets exactly one subscription
+            // (used by the welcome notification right after subscribing).
+            $isEndpointTarget = is_string( $to ) && strpos( $to, 'http' ) === 0;
             switch ( true ) {
                 case $to === 'everyone':
-                    $subscribers_cache_key = 'progressify_push_subscribers_everyone_limited';
+                    $subscribers_cache_key = 'progressify_push_subscribers_' . $cache_version . '_everyone_limited';
+                    break;
+                case $isEndpointTarget:
+                    $subscribers_cache_key = 'progressify_push_subscribers_' . $cache_version . '_endpoint_' . md5( $to );
                     break;
                 case is_numeric( $to ):
-                    $subscribers_cache_key = 'progressify_push_subscribers_user_' . $to;
+                    $subscribers_cache_key = 'progressify_push_subscribers_' . $cache_version . '_user_' . $to;
                     break;
                 case is_array( $to ):
-                    $subscribers_cache_key = 'progressify_push_subscribers_users_' . md5( implode( ',', $to ) );
+                    $subscribers_cache_key = 'progressify_push_subscribers_' . $cache_version . '_users_' . md5( implode( ',', $to ) );
                     break;
                 default:
                     return [
@@ -101,8 +112,15 @@ class Notifications {
             if ( false === $subscribers ) {
                 switch ( true ) {
                     case $to === 'everyone':
+                        // Free tier: the 20 earliest subscribers. Ordered by id, not date -
+                        // date holds display-formatted strings on rows from older versions,
+                        // which sort alphabetically.
                         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-                        $subscribers = $wpdb->get_results( "SELECT * FROM {$wpdb->progressify_push_notifications_subscribers_table} ORDER BY date ASC LIMIT 20", ARRAY_A );
+                        $subscribers = $wpdb->get_results( "SELECT * FROM {$wpdb->progressify_push_notifications_subscribers_table} ORDER BY id ASC LIMIT 20", ARRAY_A );
+                        break;
+                    case $isEndpointTarget:
+                        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+                        $subscribers = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->progressify_push_notifications_subscribers_table} WHERE endpoint = %s", $to ), ARRAY_A );
                         break;
                     case is_numeric( $to ):
                         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
@@ -141,6 +159,8 @@ class Notifications {
                 ] );
                 $webPush->queueNotification( $subscription, json_encode( $notificationData ) );
             }
+            $reports = [];
+            $removedExpired = false;
             foreach ( $webPush->flush() as $report ) {
                 $endpoint = $report->getRequest()->getUri()->__toString();
                 if ( $report->isSuccess() ) {
@@ -150,19 +170,25 @@ class Notifications {
                         'message'  => 'Notification sent successfully',
                     ];
                 } else {
-                    // If failed due to expired subscription, remove it
-                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-                    $wpdb->delete( $wpdb->progressify_push_notifications_subscribers_table, [
-                        'endpoint' => $endpoint,
-                    ], ['%s'] );
-                    // Clear relevant caches after delete
-                    wp_cache_delete( 'progressify_push_subscribers_total', 'progressify' );
+                    // Remove the subscription only when the push service says it's gone
+                    // (404/410). Transient failures (rate limits, 5xx, network errors)
+                    // must not permanently delete the subscriber.
+                    if ( $report->isSubscriptionExpired() ) {
+                        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+                        $wpdb->delete( $wpdb->progressify_push_notifications_subscribers_table, [
+                            'endpoint' => $endpoint,
+                        ], ['%s'] );
+                        $removedExpired = true;
+                    }
                     $reports[] = [
                         'status'   => 'failed',
                         'endpoint' => $endpoint,
                         'message'  => $report->getReason(),
                     ];
                 }
+            }
+            if ( $removedExpired ) {
+                \DaftPlug\Progressify\Features\PushNotifications\Subscription::bumpSubscribersCacheVersion();
             }
             return $reports;
         } catch ( \Exception $e ) {
@@ -187,13 +213,13 @@ class Notifications {
         }
         $pushNotificationData = [
             'image'              => ( !empty( $notificationData['notificationImage'] ) ? wp_get_attachment_url( $notificationData['notificationImage'] ) : '' ),
-            'title'              => sanitize_text_field( $notificationData['notificationTitle'] ),
-            'body'               => sanitize_textarea_field( $notificationData['notificationMessage'] ),
+            'title'              => sanitize_text_field( $notificationData['notificationTitle'] ?? '' ),
+            'body'               => sanitize_textarea_field( $notificationData['notificationMessage'] ?? '' ),
             'data'               => [
-                'url' => esc_url_raw( $notificationData['notificationUrl'] ),
+                'url' => esc_url_raw( $notificationData['notificationUrl'] ?? '' ),
             ],
-            'requireInteraction' => $notificationData['notificationPersistent'] === 'on',
-            'vibrate'            => ( $notificationData['notificationVibration'] === 'on' ? [200, 100, 200] : [] ),
+            'requireInteraction' => ($notificationData['notificationPersistent'] ?? '') === 'on',
+            'vibrate'            => ( ($notificationData['notificationVibration'] ?? '') === 'on' ? [200, 100, 200] : [] ),
             'actions'            => [],
         ];
         $sentReport = $this->sendPushNotification( 'everyone', $pushNotificationData );

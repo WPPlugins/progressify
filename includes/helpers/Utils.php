@@ -209,9 +209,9 @@ final class Utils
     return $host;
   }
 
-  public static function getUpgradeUrl()
+  public static function getUpgradeUrl($utmSource = 'plugin-admin-area')
   {
-    return admin_url('admin.php?page=progressify&upgradeToPro=true');
+    return "https://daftplug.com/progressify/?utm_source={$utmSource}&utm_medium=progressify-admin-page&utm_campaign=upgrade-to-pro";
   }
 
   public static function getContent($file)
