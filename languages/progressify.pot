@@ -2,19 +2,20 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.3.4\n"
+"Project-Id-Version: Progressify 1.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-18T05:58:47+00:00\n"
+"POT-Creation-Date: 2026-07-26T10:37:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: progressify.php
+#: includes/admin/classes/DashboardWidget.php:131
 #: includes/admin/classes/UI.php:303
 msgid "Progressify"
 msgstr ""
@@ -37,6 +38,88 @@ msgstr ""
 #. Author URI of the plugin
 #: progressify.php
 msgid "https://daftplug.com/"
+msgstr ""
+
+#: includes/admin/classes/AdminBar.php:65
+#: includes/admin/classes/DashboardWidget.php:182
+#: includes/admin/classes/UI.php:164
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/classes/AdminBar.php:73
+#: includes/admin/classes/DashboardWidget.php:256
+#: includes/admin/classes/Notices.php:116
+#: includes/admin/classes/UI.php:161
+#: includes/admin/views/overview.php:66
+#: includes/admin/views/overview.php:243
+#: includes/admin/views/overview.php:519
+msgid "Upgrade to Pro 🚀"
+msgstr ""
+
+#: includes/admin/classes/AdminBar.php:85
+#: includes/admin/classes/AdminBar.php:92
+msgid "PWA scorecard"
+msgstr ""
+
+#. translators: 1: PWA score percentage, 2: score band, e.g. "Good".
+#: includes/admin/classes/AdminBar.php:96
+#, php-format
+msgid "PWA score %1$d%% · %2$s"
+msgstr ""
+
+#. translators: %s: number of active PWA users in the last 90 days.
+#: includes/admin/classes/AdminBar.php:104
+#, php-format
+msgid "%s active PWA user"
+msgid_plural "%s active PWA users"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/classes/DashboardWidget.php:134
+msgid "Pro"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:157
+#: includes/admin/views/overview.php:151
+msgid "PWA Scorecard"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:165
+msgid "Active PWA users"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:169
+msgid "Push subscribers"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:179
+msgid "Open overview"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:205
+msgid "N/A"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:213
+msgid "Score unavailable."
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:217
+msgid "Everything is set up. Nothing left to fix."
+msgstr ""
+
+#. translators: %s: score band from the scorecard, e.g. "Good".
+#: includes/admin/classes/DashboardWidget.php:221
+#, php-format
+msgid "%s — open the overview for what to fix next."
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:252
+msgid "Make it feel like a real app"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:253
+msgid "Native Android and iOS apps, plus deeper analytics on your PWA users."
 msgstr ""
 
 #: includes/admin/classes/Notices.php:92
@@ -63,21 +146,9 @@ msgstr ""
 msgid "Upgrade to Progressify Pro to unlock advanced features, priority support and other All-in-One Pro plugins from us without extra cost."
 msgstr ""
 
-#: includes/admin/classes/Notices.php:116
-#: includes/admin/classes/UI.php:161
-#: includes/admin/views/overview.php:66
-#: includes/admin/views/overview.php:243
-#: includes/admin/views/overview.php:519
-msgid "Upgrade to Pro 🚀"
-msgstr ""
-
 #: includes/admin/classes/Notices.php:117
 #: assets/js/pushPrompt__premium_only.js:263
 msgid "Dismiss"
-msgstr ""
-
-#: includes/admin/classes/UI.php:164
-msgid "Settings"
 msgstr ""
 
 #: includes/admin/classes/UI.php:312
@@ -138,10 +209,6 @@ msgstr ""
 
 #: includes/admin/views/overview.php:139
 msgid "Installed PWAs"
-msgstr ""
-
-#: includes/admin/views/overview.php:151
-msgid "PWA Scorecard"
 msgstr ""
 
 #: includes/admin/views/overview.php:159
@@ -2125,55 +2192,55 @@ msgstr ""
 msgid "About"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:34
+#: includes/features/metrics/classes/PwaScorecard.php:48
 msgid "Get Android and iOS mobile apps"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:36
+#: includes/features/metrics/classes/PwaScorecard.php:50
 msgid "Send an email to support@daftplug.com with the email address used during your Pro purchase and the website URL where the plugin is active, and we'll generate and deliver your Android and iOS apps directly to you."
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:41
+#: includes/features/metrics/classes/PwaScorecard.php:55
 msgid "Enable secure HTTPS on your server"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:43
+#: includes/features/metrics/classes/PwaScorecard.php:57
 msgid "It appears you do not have a secure HTTPS server and PWA requires HTTPS connection to function correctly. Please set up it on your server or contact to your hosting provider to enable it for you."
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:48
+#: includes/features/metrics/classes/PwaScorecard.php:62
 msgid "Upload or select your PWA App Icon"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:55
+#: includes/features/metrics/classes/PwaScorecard.php:69
 msgid "Define your PWA App Name"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:62
+#: includes/features/metrics/classes/PwaScorecard.php:76
 msgid "Generate PWA Assets (Maskable Icon, Splash Screens, QR Installation)"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:65
+#: includes/features/metrics/classes/PwaScorecard.php:79
 msgid "It appears PWA assets are not generated. Please go to the Web App Manifest settings and choose App Icon and Background Color so that Progressify will try to re-generate your PWA assets."
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:70
+#: includes/features/metrics/classes/PwaScorecard.php:84
 msgid "Generate ServiceWorker and make it accessible"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:73
+#: includes/features/metrics/classes/PwaScorecard.php:87
 msgid "It appears the ServiceWorker is not generated and accessible. Please go to the settings and Progressify will automatically try to re-generate ServiceWorker."
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:78
+#: includes/features/metrics/classes/PwaScorecard.php:92
 msgid "Choose your PWA web app categories"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:84
+#: includes/features/metrics/classes/PwaScorecard.php:98
 msgid "Enable one of the Installation Prompts"
 msgstr ""
 
-#: includes/features/metrics/classes/PwaScorecard.php:91
+#: includes/features/metrics/classes/PwaScorecard.php:105
 msgid "Enable Push Notification Prompt or Button"
 msgstr ""
 
@@ -2374,11 +2441,11 @@ msgstr ""
 msgid "Sending failed. There was an error on server."
 msgstr ""
 
-#: includes/features/push-notifications/classes/Subscription.php:370
+#: includes/features/push-notifications/classes/Subscription.php:409
 msgid "Welcome to Notifications!"
 msgstr ""
 
-#: includes/features/push-notifications/classes/Subscription.php:371
+#: includes/features/push-notifications/classes/Subscription.php:410
 msgid "Thank you for subscribing. You’ll now receive important updates from us."
 msgstr ""
 

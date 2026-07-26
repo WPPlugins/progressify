@@ -56,6 +56,48 @@ class PwaUsersAnalytics {
         dbDelta( $sql );
     }
 
+    /**
+     * Count of PWA users seen in the last N days.
+     *
+     * Same window, query and cache bucket the REST endpoint uses, exposed for
+     * surfaces that only need the number (the dashboard widget) and shouldn't
+     * pay for the browser/installation breakdowns alongside it. Returns 0 when
+     * the table hasn't been created yet.
+     */
+    public static function countActiveUsers( $days = 90 ) {
+        global $wpdb;
+        $wpdb->progressify_pwa_users_table = $wpdb->prefix . 'progressify_pwa_users';
+        $table_exists_cache_key = 'progressify_table_exists_' . md5( $wpdb->progressify_pwa_users_table );
+        $tableExists = wp_cache_get( $table_exists_cache_key, 'progressify' );
+        if ( false === $tableExists ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            $tableExists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->progressify_pwa_users_table ) );
+            wp_cache_set(
+                $table_exists_cache_key,
+                $tableExists,
+                'progressify',
+                3600
+            );
+        }
+        if ( !$tableExists ) {
+            return 0;
+        }
+        $since = gmdate( 'Y-m-d H:i:s', strtotime( '-' . (int) $days . ' days', current_time( 'timestamp' ) ) );
+        $cache_key = 'progressify_active_users_' . md5( $since );
+        $activeUsers = wp_cache_get( $cache_key, 'progressify' );
+        if ( false === $activeUsers ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            $activeUsers = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->progressify_pwa_users_table} WHERE last_open_date >= %s", $since ) );
+            wp_cache_set(
+                $cache_key,
+                $activeUsers,
+                'progressify',
+                300
+            );
+        }
+        return (int) $activeUsers;
+    }
+
     public function upsertPwaUser( \WP_REST_Request $request ) {
         global $wpdb;
         $wpdb->progressify_pwa_users_table = $wpdb->prefix . 'progressify_pwa_users';

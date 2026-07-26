@@ -116,7 +116,7 @@ export function handleSelect() {
           hasSearch
             ? `
           <div class="bg-white p-2 -mx-1 sticky top-0 z-50">
-            <input type="text" class="block w-full ${textSizeClass} border-gray-200 rounded-lg focus:border-blue-500 focus:ring-blue-500 before:absolute before:inset-0 before:z-[1] py-2 px-3" placeholder="${wp.i18n.__('Search...', 'progressify')}" data-elm-search>
+            <input type="text" class="block w-full ${textSizeClass} border-gray-200 rounded-lg focus:border-blue-500 focus:ring-blue-500 before:absolute before:inset-0 before:z-[1] py-2 px-3" placeholder="${wp.i18n.__('Search...', 'snapshotify')}" data-elm-search>
           </div>
         `
             : ''
@@ -292,9 +292,11 @@ export function handleSelect() {
       updateDpSelect(toggle, dropdown, selectedValues, placeholder, isMultiple);
     });
 
-    // Event handling for scroll and resize
+    // Event handling for scroll and resize. capture:true so scrolls inside
+    // any scroll container (e.g. a modal body) also reposition the fixed
+    // dropdown, not just window scrolls (scroll events don't bubble).
     const debouncedPositioning = debounce(() => handleDropdownPositioning(dropdown, toggle), 100);
-    window.addEventListener('scroll', debouncedPositioning, { passive: true });
+    window.addEventListener('scroll', debouncedPositioning, { passive: true, capture: true });
     window.addEventListener('resize', debouncedPositioning, { passive: true });
 
     document.addEventListener('click', function (event) {
@@ -325,44 +327,50 @@ function debounce(func, wait) {
   };
 }
 
-// Update the positioning function to default to left alignment
+/**
+ * Position the open dropdown with position:fixed (viewport coordinates).
+ *
+ * The dropdown lives inside whatever container holds the select — inside
+ * modals that container is an overflow scroll area, and an absolutely
+ * positioned panel gets CLIPPED by it (no z-index can escape an overflow
+ * ancestor; it just adds scroll to the modal). Fixed positioning is relative
+ * to the viewport, so the panel always floats above everything.
+ */
 function positionDropdown(dropdown, toggle) {
-  const dropdownHeight = dropdown.outerHeight();
   const toggleRect = toggle[0].getBoundingClientRect();
   const viewportHeight = window.innerHeight;
   const viewportWidth = window.innerWidth;
+  const gap = 8;
 
-  // Calculate space above and below the toggle element
+  // Neutralize the static-flow classes; inline fixed coords take over.
+  dropdown.removeClass('top-full mt-3 bottom-full mb-3');
+  dropdown.css({ position: 'fixed', margin: '0' });
+
+  const dropdownHeight = dropdown.outerHeight();
+  const dropdownWidth = dropdown.outerWidth();
+
+  // Vertical: open downward unless there's not enough room and above is roomier.
   const spaceBelow = viewportHeight - toggleRect.bottom;
   const spaceAbove = toggleRect.top;
-
-  // Calculate horizontal position
-  const toggleWidth = toggle.outerWidth();
-  const dropdownWidth = dropdown.outerWidth();
-  const leftSpace = toggleRect.left;
-  const rightSpace = viewportWidth - (toggleRect.left + toggleWidth);
-
-  // Reset any previous positioning
-  dropdown.css({
-    left: '0',
-    right: 'auto',
-  });
-
-  // Vertical positioning
-  if (spaceBelow < dropdownHeight && spaceAbove > spaceBelow) {
-    dropdown.removeClass('top-full mt-3').addClass('bottom-full mb-3');
+  let top;
+  if (spaceBelow < dropdownHeight + gap && spaceAbove > spaceBelow) {
+    top = Math.max(gap, toggleRect.top - dropdownHeight - gap);
   } else {
-    dropdown.removeClass('bottom-full mb-3').addClass('top-full mt-3');
+    top = Math.min(toggleRect.bottom + gap, viewportHeight - dropdownHeight - gap);
   }
 
-  // Only adjust to right alignment if there's not enough space on the left
-  // and there's more space on the right
-  if (leftSpace + dropdownWidth > viewportWidth && rightSpace > leftSpace) {
-    dropdown.css({
-      left: 'auto',
-      right: '0',
-    });
+  // Horizontal: align to the toggle's left edge, clamped to the viewport.
+  let left = toggleRect.left;
+  if (left + dropdownWidth > viewportWidth - gap) {
+    left = Math.max(gap, viewportWidth - dropdownWidth - gap);
   }
+
+  dropdown.css({
+    top: `${Math.max(gap, top)}px`,
+    left: `${left}px`,
+    right: 'auto',
+    bottom: 'auto',
+  });
 }
 
 function handleDropdownPositioning(dropdown, toggle) {

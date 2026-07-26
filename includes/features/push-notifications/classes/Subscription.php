@@ -120,6 +120,48 @@ class Subscription {
         dbDelta( $sql );
     }
 
+    /**
+     * Total push subscribers.
+     *
+     * Exposed for surfaces that only need the count (the dashboard widget)
+     * rather than a page of rows. Unlike the REST handler this never creates
+     * the table — it just reports 0 when there isn't one yet.
+     */
+    public static function countSubscribers() {
+        global $wpdb;
+        $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
+        $table_exists_cache_key = 'progressify_push_table_exists_' . md5( $wpdb->progressify_push_notifications_subscribers_table );
+        $tableExists = wp_cache_get( $table_exists_cache_key, 'progressify' );
+        if ( false === $tableExists ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            $tableExists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->progressify_push_notifications_subscribers_table ) );
+            wp_cache_set(
+                $table_exists_cache_key,
+                $tableExists,
+                'progressify',
+                3600
+            );
+        }
+        if ( !$tableExists ) {
+            return 0;
+        }
+        // Keyed on the same cache version the listing uses, so adding or removing
+        // a subscriber invalidates this count too.
+        $cache_key = 'progressify_subscribers_total_' . self::getSubscribersCacheVersion();
+        $total = wp_cache_get( $cache_key, 'progressify' );
+        if ( false === $total ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            $total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->progressify_push_notifications_subscribers_table}" );
+            wp_cache_set(
+                $cache_key,
+                $total,
+                'progressify',
+                300
+            );
+        }
+        return (int) $total;
+    }
+
     public function fetchPushNotificationsSubscribers( \WP_REST_Request $request ) {
         global $wpdb;
         $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';

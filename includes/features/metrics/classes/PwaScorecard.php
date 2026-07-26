@@ -22,6 +22,22 @@ class PwaScorecard {
     }
 
     public function fetchPwaScoreData() {
+        return new \WP_REST_Response([
+            'status' => 'success',
+            'data'   => self::getScoreSnapshot(),
+        ], 200);
+    }
+
+    /**
+     * The scorecard payload, without the REST wrapper.
+     *
+     * Split out so PHP-rendered surfaces (the dashboard widget) can read the
+     * score without going through the REST endpoint. Pure computation over
+     * settings and environment checks — no instance state, no queries.
+     *
+     * @return array{scoreResult: string, scorePercent: float, actionItems?: array}
+     */
+    public static function getScoreSnapshot() {
         $allActionItems = [
             'getMobileApps'                   => [
                 'weight'    => 10,
@@ -133,14 +149,11 @@ class PwaScorecard {
         } else {
             $scoreResult = 'Bad';
         }
-        $response = [
-            'status' => 'success',
-            'data'   => [
-                'scoreResult'  => $scoreResult,
-                'scorePercent' => $scorePercent,
-            ],
+        $data = [
+            'scoreResult'  => $scoreResult,
+            'scorePercent' => $scorePercent,
         ];
-        return new \WP_REST_Response($response, 200);
+        return $data;
     }
 
 }
