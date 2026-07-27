@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const themeColor = installOverlayBannerJsVars.themeColor ?? '#000000';
       const textColor = getContrastTextColor(themeColor);
       const title = installOverlayBannerJsVars.installationPromptsText ?? wp.i18n.__('Install Web App', 'progressify');
-      const message = installOverlayBannerJsVars.installationPromptsMessage ?? wp.i18n.__("Get our web app. It won't take up space on your device.", 'progressify');
+      const message = installOverlayBannerJsVars.installationPromptsOverlayBannerMessage ?? wp.i18n.__("Get our web app. It won't take up space on your device.", 'progressify');
       const appIconHtml = installOverlayBannerJsVars.iconUrl ? `<img class="banner-overlay-appinfo_icon" src="${installOverlayBannerJsVars.iconUrl}" alt="${appName}" onerror="this.style.display='none'"></img>` : '';
 
       this.injectStyles(`

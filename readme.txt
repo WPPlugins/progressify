@@ -109,18 +109,21 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 
 == Changelog ==
+= 1.3.6 =
+* Fix: Header banner overlay not displaying correct message
+
 = 1.3.5 =
 * Improvement: Added dashboard and admin bar widgets
 
 = 1.3.4 =
-* Fix: Welcome notification was never delivered to new subscribers
-* Fix: Subscribers were removed after temporary delivery failures; now only genuinely expired subscriptions are cleaned up
-* Fix: Subscribers list showed wrong order and could display stale data after changes
-* Fix: Service worker returned 404 after site migrations or uploads cleanup; it now regenerates automatically
 * Improvement: Added tooltips on the floating buttons
 * Improvement: Workbox library is now bundled with the plugin instead of loading from Google CDN, so offline caching works in regions and networks where the CDN is blocked
 * Improvement: Push delivery now uses secure TLS verification when contacting push services
 * Improvement: Better handling of partially filled notification forms
+* Fix: Welcome notification was never delivered to new subscribers
+* Fix: Subscribers were removed after temporary delivery failures; now only genuinely expired subscriptions are cleaned up
+* Fix: Subscribers list showed wrong order and could display stale data after changes
+* Fix: Service worker returned 404 after site migrations or uploads cleanup; it now regenerates automatically
 
 = 1.3.3 =
 * Improvement: Push notifications are now more stable
