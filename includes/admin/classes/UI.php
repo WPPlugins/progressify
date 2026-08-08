@@ -301,7 +301,7 @@ class UI {
         </a>
         <?php 
         ?>
-        <a href="<?php 
+        <a id="upgradeToProButton" href="<?php 
         echo esc_url( Utils::getUpgradeUrl() );
         ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs md:text-sm font-medium px-3.5 py-2 rounded-lg bg-blue-600 text-gray-50 hover:bg-blue-700">
           <span class="hidden md:block">

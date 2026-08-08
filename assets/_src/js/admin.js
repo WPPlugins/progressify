@@ -19,6 +19,7 @@ import { initPushSubscribers } from './modules/pushSubscribers.js';
 import { initPushModal } from './modules/pushModal.js';
 import { initPwaUsersData } from './modules/pwaUsersData.js';
 import { initPwaScoreData } from './modules/pwaScoreData.js';
+import { initTour } from './modules/tour.js';
 
 
 const $daftplugAdmin = document.getElementById('daftplugAdmin');
@@ -51,6 +52,7 @@ const modulesMap = [
       { init: initPwaScoreData, name: 'pwaScoreData' },
       { init: initPushSubscribers, name: 'pushSubscribers' },
       { init: initPushModal, name: 'pushModal' },
+      { init: initTour, name: 'tour' },
     ],
   },
   {

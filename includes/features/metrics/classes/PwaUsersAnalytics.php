@@ -14,7 +14,8 @@ class PwaUsersAnalytics {
 
     public function loadPwaTracker() {
         Utils::enqueueUaDetector();
-        $dependencies = ['progressify-ua-detector'];
+        Utils::enqueueRestNonce();
+        $dependencies = ['progressify-ua-detector', 'progressify-rest-nonce'];
         wp_enqueue_script(
             'progressify-pwa-tracker',
             plugins_url( 'assets/js/pwaTracker.js', PROGRESSIFY_FILE ),
@@ -24,12 +25,12 @@ class PwaUsersAnalytics {
         );
         $dependencies[] = 'progressify-pwa-tracker';
         wp_localize_script( 'progressify-pwa-tracker', 'progressify_pwa_tracker_js_vars', [
-            'restUrl'   => esc_url_raw( get_rest_url() ),
-            'restNonce' => wp_create_nonce( 'wp_rest' ),
+            'restUrl' => esc_url_raw( get_rest_url() ),
         ] );
     }
 
     public function registerRoutes() {
+        Utils::registerRestNonceRoute();
         register_rest_route( 'progressify/v1', '/pwa-users/upsert', [
             'methods'             => 'PUT',
             'callback'            => [$this, 'upsertPwaUser'],
@@ -48,7 +49,7 @@ class PwaUsersAnalytics {
         global $wpdb;
         $wpdb->progressify_pwa_users_table = $wpdb->prefix . 'progressify_pwa_users';
         $charset_collate = $wpdb->get_charset_collate();
-        $sql = "CREATE TABLE IF NOT EXISTS {$wpdb->progressify_pwa_users_table} (\r\n          id bigint(20) NOT NULL AUTO_INCREMENT,\r\n          pwa_user_id varchar(191) NULL,\r\n          country_name varchar(100) NULL,\r\n          country_icon varchar(255) NULL,\r\n          device_name varchar(100) NULL,\r\n          device_icon varchar(255) NULL,\r\n          os_name varchar(100) NULL,\r\n          os_icon varchar(255) NULL,\r\n          browser_name varchar(100) NULL,\r\n          browser_icon varchar(255) NULL,\r\n          wp_user_id bigint(20) UNSIGNED NULL,\r\n          first_open_date datetime DEFAULT CURRENT_TIMESTAMP,\r\n          last_open_date datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\r\n          PRIMARY KEY (id),\r\n          UNIQUE KEY unique_pwa_user_id (pwa_user_id),\r\n          KEY idx_last_open_date (last_open_date),\r\n          KEY idx_wp_user (wp_user_id)\r\n        ) {$charset_collate};";
+        $sql = "CREATE TABLE IF NOT EXISTS {$wpdb->progressify_pwa_users_table} (\n          id bigint(20) NOT NULL AUTO_INCREMENT,\n          pwa_user_id varchar(191) NULL,\n          country_name varchar(100) NULL,\n          country_icon varchar(255) NULL,\n          device_name varchar(100) NULL,\n          device_icon varchar(255) NULL,\n          os_name varchar(100) NULL,\n          os_icon varchar(255) NULL,\n          browser_name varchar(100) NULL,\n          browser_icon varchar(255) NULL,\n          wp_user_id bigint(20) UNSIGNED NULL,\n          first_open_date datetime DEFAULT CURRENT_TIMESTAMP,\n          last_open_date datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n          PRIMARY KEY (id),\n          UNIQUE KEY unique_pwa_user_id (pwa_user_id),\n          KEY idx_last_open_date (last_open_date),\n          KEY idx_wp_user (wp_user_id)\n        ) {$charset_collate};";
         $wp_upgrade_lib = path_join( ABSPATH, 'wp-admin/includes/upgrade.php' );
         if ( file_exists( $wp_upgrade_lib ) ) {
             require_once $wp_upgrade_lib;

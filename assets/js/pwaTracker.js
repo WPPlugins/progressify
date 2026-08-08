@@ -135,19 +135,14 @@ document.addEventListener('DOMContentLoaded', async function () {
       try {
         const pwaUserId = await getOrCreatePwaUserId();
         const clientUserData = window.ProgressifyUADetector ? window.ProgressifyUADetector.getUserData() : {};
-        const response = await fetch(`${pwaTrackerJsVars.restUrl}progressify/v1/pwa-users/upsert`, {
+        const response = await window.progressifyRestNonce.request('progressify/v1/pwa-users/upsert', {
           method: 'PUT',
-          credentials: 'include',
-          headers: {
-            'X-WP-Nonce': pwaTrackerJsVars.restNonce,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
+          body: {
             pwaUserId,
             device: clientUserData.device,
             os: clientUserData.os,
             browser: clientUserData.browser,
-          }),
+          },
         });
 
         if (!response.ok) {

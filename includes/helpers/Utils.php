@@ -47,6 +47,56 @@ final class Utils
     wp_enqueue_script('progressify-ua-detector');
   }
 
+  /**
+   * Public route handing out a current wp_rest nonce.
+   *
+   * The nonce printed into a page is bound to the visitor and expires within a
+   * day, but page caches and the service worker replay that HTML to other
+   * visitors and for far longer, so anything posting with it eventually gets a
+   * 403 from WordPress. Frontend scripts fetch a fresh one from here instead.
+   *
+   * Safe to call from several features: it only registers once per request.
+   */
+  public static function registerRestNonceRoute()
+  {
+    static $registered = false;
+
+    if ($registered) {
+      return;
+    }
+
+    $registered = true;
+
+    register_rest_route('progressify/v1', '/nonce', [
+      'methods' => 'GET',
+      'callback' => [self::class, 'getFreshRestNonce'],
+      'permission_callback' => '__return_true',
+    ]);
+  }
+
+  public static function getFreshRestNonce()
+  {
+    $response = new \WP_REST_Response(['nonce' => wp_create_nonce('wp_rest')], 200);
+
+    // Must never be stored by any cache layer, otherwise we are back to handing
+    // out nonces that belong to somebody else.
+    $response->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+
+    return $response;
+  }
+
+  public static function enqueueRestNonce()
+  {
+    if (!wp_script_is('progressify-rest-nonce', 'registered')) {
+      wp_register_script('progressify-rest-nonce', plugins_url('assets/js/restNonce.js', PROGRESSIFY_FILE), [], PROGRESSIFY_VERSION, true);
+      wp_localize_script('progressify-rest-nonce', 'progressify_rest_nonce_js_vars', [
+        'restUrl' => esc_url_raw(get_rest_url()),
+      ]);
+    }
+
+    wp_enqueue_script('progressify-rest-nonce');
+  }
+
   public static function isPluginActive($pluginSlug)
   {
     $wp_plugin_lib = path_join(ABSPATH, 'wp-admin/includes/plugin.php');

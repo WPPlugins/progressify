@@ -9,7 +9,7 @@ if ( !defined( 'ABSPATH' ) ) {
 
 <div class="max-w-6xl 2xl:max-w-7xl w-full mx-auto">
   <div class="grid gap-4 sm:gap-6 xl:grid-cols-2">
-    <div class="relative h-full flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl">
+    <div class="relative h-full flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl" id="pwaActiveUsers">
       <div class="p-5 pb-3 flex justify-between items-center">
         <h2 class="flex items-center text-lg font-semibold text-gray-800">
           <?php 

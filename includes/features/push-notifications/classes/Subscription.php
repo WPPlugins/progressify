@@ -16,6 +16,7 @@ class Subscription {
     }
 
     public function registerRoutes() {
+        Utils::registerRestNonceRoute();
         register_rest_route( 'progressify/v1', '/push-subscription/add', [
             'methods'             => 'POST',
             'callback'            => [$this, 'addSubscription'],
@@ -50,7 +51,8 @@ class Subscription {
             return;
         }
         Utils::enqueueUaDetector();
-        $dependencies = ['progressify-ua-detector'];
+        Utils::enqueueRestNonce();
+        $dependencies = ['progressify-ua-detector', 'progressify-rest-nonce'];
         wp_enqueue_script(
             'progressify-push-subscription-manager',
             plugins_url( 'assets/js/pushSubscriptionManager.js', PROGRESSIFY_FILE ),
@@ -61,7 +63,6 @@ class Subscription {
         $dependencies[] = 'progressify-push-subscription-manager';
         wp_localize_script( 'progressify-push-subscription-manager', 'progressify_push_subscription_manager_js_vars', [
             'restUrl'        => esc_url_raw( get_rest_url() ),
-            'restNonce'      => wp_create_nonce( 'wp_rest' ),
             'vapidPublicKey' => PushNotifications::getVapidKeys()['publicKey'],
             'wpUserId'       => get_current_user_id(),
         ] );
@@ -112,7 +113,7 @@ class Subscription {
         global $wpdb;
         $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
         $charset_collate = $wpdb->get_charset_collate();
-        $sql = "CREATE TABLE IF NOT EXISTS {$wpdb->progressify_push_notifications_subscribers_table} (\r\n      id bigint(20) NOT NULL AUTO_INCREMENT,\r\n      endpoint varchar(500) NOT NULL,\r\n      auth_key varchar(255) NOT NULL,\r\n      p256dh_key varchar(255) NOT NULL,\r\n      content_encoding varchar(50) NULL,\r\n      country_name varchar(100) NULL,\r\n      country_icon varchar(255) NULL,\r\n      device_name varchar(100) NULL,\r\n      device_icon varchar(255) NULL,\r\n      os_name varchar(100) NULL,\r\n      os_icon varchar(255) NULL,\r\n      browser_name varchar(100) NULL,\r\n      browser_icon varchar(255) NULL,\r\n      wp_user_id bigint(20) NULL,\r\n      date varchar(20) NULL,\r\n      PRIMARY KEY (id),\r\n      UNIQUE KEY unique_endpoint (endpoint(191)),\r\n      KEY wp_user_id (wp_user_id)\r\n    ) {$charset_collate};";
+        $sql = "CREATE TABLE IF NOT EXISTS {$wpdb->progressify_push_notifications_subscribers_table} (\n      id bigint(20) NOT NULL AUTO_INCREMENT,\n      endpoint varchar(500) NOT NULL,\n      auth_key varchar(255) NOT NULL,\n      p256dh_key varchar(255) NOT NULL,\n      content_encoding varchar(50) NULL,\n      country_name varchar(100) NULL,\n      country_icon varchar(255) NULL,\n      device_name varchar(100) NULL,\n      device_icon varchar(255) NULL,\n      os_name varchar(100) NULL,\n      os_icon varchar(255) NULL,\n      browser_name varchar(100) NULL,\n      browser_icon varchar(255) NULL,\n      wp_user_id bigint(20) NULL,\n      date varchar(20) NULL,\n      PRIMARY KEY (id),\n      UNIQUE KEY unique_endpoint (endpoint(191)),\n      KEY wp_user_id (wp_user_id)\n    ) {$charset_collate};";
         $wp_upgrade_lib = path_join( ABSPATH, 'wp-admin/includes/upgrade.php' );
         if ( file_exists( $wp_upgrade_lib ) ) {
             require_once $wp_upgrade_lib;

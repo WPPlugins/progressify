@@ -1,3 +1,5 @@
+@import 'driver.js/dist/driver.css';
+
 @tailwind base;
 @layer base {
   html,
@@ -1469,4 +1471,44 @@ rect.legend-mouseover-inactive,
   background-color: transparent !important;
   border: none !important;
   box-shadow: none !important;
+}
+
+/* Intro tour. These rules are left unprefixed on purpose (see postcss.config.cjs)
+   because driver.js renders the popover on <body>, outside of #daftplugAdmin. */
+.driver-popover {
+  --driver-popover-font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  max-width: 340px;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px 10px rgb(0 0 0 / 12%);
+}
+
+.driver-popover-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.driver-popover-description {
+  color: #4b5563;
+}
+
+.driver-popover-progress-text {
+  color: #6b7280;
+}
+
+.driver-popover-footer-btn {
+  padding: 5px 10px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+.driver-popover-navigation-btns button:last-child {
+  color: #fff;
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.driver-popover-navigation-btns button:last-child:hover {
+  background-color: #1d4ed8;
 }

@@ -45,14 +45,9 @@ document.addEventListener('DOMContentLoaded', function () {
         const subscription = await registration.pushManager.getSubscription();
         if (!subscription) return;
 
-        await fetch(`${pushSubscriptionManagerJsVars.restUrl}progressify/v1/push-subscription/sync`, {
+        await window.progressifyRestNonce.request('progressify/v1/push-subscription/sync', {
           method: 'POST',
-          credentials: 'include',
-          headers: {
-            'X-WP-Nonce': pushSubscriptionManagerJsVars.restNonce,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ endpoint: subscription.endpoint }),
+          body: { endpoint: subscription.endpoint },
         });
       } catch (error) {
         console.error('Error re-syncing push subscription binding:', error);
@@ -134,14 +129,9 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         const clientUserData = window.ProgressifyUADetector ? window.ProgressifyUADetector.getUserData() : {};
-        const response = await fetch(`${pushSubscriptionManagerJsVars.restUrl}progressify/v1/push-subscription/add`, {
+        const response = await window.progressifyRestNonce.request('progressify/v1/push-subscription/add', {
           method: 'POST',
-          credentials: 'include',
-          headers: {
-            'X-WP-Nonce': pushSubscriptionManagerJsVars.restNonce,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
+          body: {
             endpoint: subscription.endpoint,
             authKey: subscription.getKey('auth') ? btoa(String.fromCharCode.apply(null, new Uint8Array(subscription.getKey('auth')))) : null,
             p256dhKey: subscription.getKey('p256dh') ? btoa(String.fromCharCode.apply(null, new Uint8Array(subscription.getKey('p256dh')))) : null,
@@ -149,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
             device: clientUserData.device,
             os: clientUserData.os,
             browser: clientUserData.browser,
-          }),
+          },
         });
 
         if (!response.ok) {
@@ -179,13 +169,9 @@ document.addEventListener('DOMContentLoaded', function () {
           return;
         }
 
-        const response = await fetch(`${pushSubscriptionManagerJsVars.restUrl}progressify/v1/push-subscription/remove`, {
+        const response = await window.progressifyRestNonce.request('progressify/v1/push-subscription/remove', {
           method: 'DELETE',
-          credentials: 'include',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ endpoint: subscription.endpoint }),
+          body: { endpoint: subscription.endpoint },
         });
 
         const responseData = await response.json();
