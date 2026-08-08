@@ -266,6 +266,14 @@ class Subscription {
         $authKey = sanitize_text_field( $request->get_param( 'authKey' ) );
         $p256dhKey = sanitize_text_field( $request->get_param( 'p256dhKey' ) );
         $contentEncoding = sanitize_text_field( $request->get_param( 'contentEncoding' ) );
+        // The endpoint is both the delivery address and the key every other query
+        // in here matches on, so a row without one can never be pushed to, updated
+        // or removed - it just accumulates. Reject instead of storing it.
+        if ( empty( $endpoint ) ) {
+            return new \WP_Error('subscription_invalid', 'Missing subscription endpoint.', [
+                'status' => 400,
+            ]);
+        }
         // Get device data from client-side detection (avoids server-side caching issues)
         $clientDevice = $request->get_param( 'device' );
         $clientOs = $request->get_param( 'os' );

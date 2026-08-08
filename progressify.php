@@ -4,7 +4,7 @@
 Plugin Name: Progressify
 Description: Empower your website with Progressive Web App (PWA) features and give it a true app-like experience with install prompts, offline access, push notifications, advanced UI components, powerful web capabilities, detailed analytics, & more.
 Plugin URI: https://daftplug.com/progressify/
-Version: 1.3.7
+Version: 1.3.8
 Author: DaftPlug
 Author URI: https://daftplug.com/
 License: GPLv3
@@ -24,6 +24,24 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
     $progressify_autoload_path = __DIR__ . '/vendor/autoload.php';
     if ( file_exists( $progressify_autoload_path ) ) {
         require_once $progressify_autoload_path;
+    }
+    /*
+     * Composer dedupes its autoloaded function files through
+     * $GLOBALS['__composer_autoload_files'], a global every plugin on the site
+     * shares, keyed by a hash of the package and file rather than of the vendor
+     * directory. So if another plugin claims symfony/deprecation-contracts' key
+     * first with a scoped vendor build - one that renames the function into its
+     * own namespace - our copy is skipped and the global trigger_deprecation()
+     * never gets defined. guzzlehttp/psr7 calls it while building any request
+     * carrying a non-string header, which is every push send, and the whole
+     * request dies with "Call to undefined function trigger_deprecation()".
+     * Loading our copy directly costs nothing: the file guards itself.
+     */
+    if ( !function_exists( 'trigger_deprecation' ) ) {
+        $progressify_deprecation_contracts_path = __DIR__ . '/vendor/symfony/deprecation-contracts/function.php';
+        if ( file_exists( $progressify_deprecation_contracts_path ) ) {
+            require_once $progressify_deprecation_contracts_path;
+        }
     }
     // Init Freemius SDK
     if ( !function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
@@ -68,7 +86,7 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
     // Signal that SDK was initiated.
     do_action( 'progressify_pro_loaded' );
     // Define Constants
-    define( 'PROGRESSIFY_VERSION', '1.3.7' );
+    define( 'PROGRESSIFY_VERSION', '1.3.8' );
     define( 'PROGRESSIFY_FILE', __FILE__ );
     define( 'PROGRESSIFY_BASENAME', plugin_basename( __FILE__ ) );
     define( 'PROGRESSIFY_DIR_URL', plugin_dir_url( __FILE__ ) );

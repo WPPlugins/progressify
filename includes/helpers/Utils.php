@@ -76,6 +76,23 @@ final class Utils
 
   public static function getFreshRestNonce()
   {
+    /*
+     * WordPress resets the current user to 0 for any REST request that arrives
+     * without a nonce (rest_cookie_check_errors()), and this route is by
+     * definition that request. Minting the nonce now would bind it to user 0
+     * while the request that spends it authenticates as the real user, and
+     * wp_verify_nonce() would reject it with a 403 rest_cookie_invalid_nonce.
+     * Logged out visitors are user 0 either way, which is why this only bites
+     * on sites whose visitors are logged in. Re-resolve the user from the
+     * cookie first - it is validated, so this grants nothing the caller did not
+     * already prove it holds.
+     */
+    $userId = wp_validate_auth_cookie('', 'logged_in');
+
+    if ($userId) {
+      wp_set_current_user($userId);
+    }
+
     $response = new \WP_REST_Response(['nonce' => wp_create_nonce('wp_rest')], 200);
 
     // Must never be stored by any cache layer, otherwise we are back to handing

@@ -44,7 +44,7 @@ class Notifications {
             ],
         ];
         $defaultOptions = [
-            'TTL'       => (int) Utils::getSetting( 'pushTimeToLive' ),
+            'TTL'       => (string) (int) Utils::getSetting( 'pushTimeToLive' ),
             'batchSize' => (int) Utils::getSetting( 'pushBatchSize' ),
         ];
         // Verify push-service TLS against the CA bundle WordPress ships, instead of
@@ -191,7 +191,14 @@ class Notifications {
                 \DaftPlug\Progressify\Features\PushNotifications\Subscription::bumpSubscribersCacheVersion();
             }
             return $reports;
-        } catch ( \Exception $e ) {
+        } catch ( \Throwable $e ) {
+            // Throwable, not Exception: a PHP Error raised anywhere in the web-push
+            // or guzzle stack (a missing function on a site with a conflicting
+            // vendor bundle, say) would otherwise escape and take the whole request
+            // down with it. Sending a notification is never worth 500ing the caller,
+            // and the caller here is often subscribe itself.
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+            error_log( 'Progressify: push notification send failed: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
             return [
                 'error'   => true,
                 'message' => $e->getMessage(),
