@@ -35,7 +35,7 @@ echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_o
           <div class="grow">
             <h3 class="flex items-center text-sm text-gray-800 font-semibold">
               <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
               <?php 
 esc_html_e( 'Navigation Tab Bar', 'progressify' );
@@ -261,7 +261,7 @@ echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_o
           <div class="grow">
             <h3 class="flex items-center text-sm text-gray-800 font-semibold">
               <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
               <?php 
 esc_html_e( 'Dark Mode', 'progressify' );
@@ -446,7 +446,7 @@ echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_o
           <div class="grow">
             <h3 class="flex items-center text-sm text-gray-800 font-semibold">
               <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
               <?php 
 esc_html_e( 'Pull Down Refresh', 'progressify' );
@@ -484,7 +484,7 @@ echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_o
           <div class="grow">
             <h3 class="flex items-center text-sm text-gray-800 font-semibold">
               <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
               <?php 
 esc_html_e( 'Shake Refresh', 'progressify' );
@@ -665,7 +665,7 @@ echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_o
           <div class="grow">
             <h3 class="flex items-center text-sm text-gray-800 font-semibold">
               <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
               <?php 
 esc_html_e( 'Toast Messages', 'progressify' );
@@ -839,7 +839,7 @@ echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_o
 ?>">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
           <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
           <?php 
 esc_html_e( 'PWA Custom CSS', 'progressify' );
@@ -864,7 +864,7 @@ echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_o
 ?>">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
           <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
           <?php 
 esc_html_e( 'PWA Custom JS', 'progressify' );

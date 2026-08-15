@@ -55,7 +55,7 @@ export function handleSelect() {
         return `
         <div data-elm-option tabindex="${index}" class="block py-2 px-4 ${textSizeClass} text-gray-800 cursor-pointer hover:bg-gray-100 rounded-lg focus:outline-none data-disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" data-needs-active-pro="true">
           <div class="flex items-center">
-            <div class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</div>
+            <div class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</div>
             ${iconMarkup}
             <div class="${titleClass} text-gray-800 pr-3 line-clamp-1" data-title>${title}</div>
           </div>

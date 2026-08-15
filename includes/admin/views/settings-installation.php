@@ -89,9 +89,9 @@ echo esc_url( plugins_url( 'assets/media/icons/installation-prompts/snackbar.png
 ?>" />
             </div>
             <div class="relative flex items-center justify-between gap-x-2 bg-white p-3 rounded-b-xl">
-              <h3 class="flex items-center gap-x-1.5 text-xs sm:text-sm text-gray-900 font-medium">
+              <h3 class="flex items-center text-xs sm:text-sm text-gray-900 font-medium">
                 <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
                 <?php 
 esc_html_e( 'Snackbar', 'progressify' );
@@ -113,9 +113,9 @@ echo esc_url( plugins_url( 'assets/media/icons/installation-prompts/menu.png', P
 ?>" />
             </div>
             <div class="relative flex items-center justify-between gap-x-2 bg-white p-3 rounded-b-xl">
-              <h3 class="flex items-center gap-x-1.5 text-xs sm:text-sm text-gray-900 font-medium">
+              <h3 class="flex items-center text-xs sm:text-sm text-gray-900 font-medium">
                 <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
                 <?php 
 esc_html_e( 'Menu', 'progressify' );
@@ -138,9 +138,9 @@ echo esc_url( plugins_url( 'assets/media/icons/installation-prompts/feed.png', P
 ?>" />
             </div>
             <div class="relative flex items-center justify-between gap-x-2 bg-white p-3 rounded-b-xl">
-              <h3 class="flex items-center gap-x-1.5 text-xs sm:text-sm text-gray-900 font-medium">
+              <h3 class="flex items-center text-xs sm:text-sm text-gray-900 font-medium">
                 <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
                 <?php 
 esc_html_e( 'Feed', 'progressify' );
@@ -162,9 +162,9 @@ echo esc_url( plugins_url( 'assets/media/icons/installation-prompts/blog.png', P
 ?>" />
             </div>
             <div class="relative flex items-center justify-between gap-x-2 bg-white p-3 rounded-b-xl">
-              <h3 class="flex items-center gap-x-1.5 text-xs sm:text-sm text-gray-900 font-medium">
+              <h3 class="flex items-center text-xs sm:text-sm text-gray-900 font-medium">
                 <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
 ?>
                 <?php 
 esc_html_e( 'Blog', 'progressify' );
@@ -190,9 +190,9 @@ if ( Utils::isPluginActive( 'woocommerce' ) ) {
     ?>" />
             </div>
             <div class="relative flex items-center justify-between gap-x-2 bg-white p-3 rounded-b-xl">
-              <h3 class="flex items-center gap-x-1.5 text-xs sm:text-sm text-gray-900 font-medium">
+              <h3 class="flex items-center text-xs sm:text-sm text-gray-900 font-medium">
                 <?php 
-    echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="inline-flex items-center gap-1.5 pt-[3px] pb-1 px-1.5 rounded-lg text-[10px] leading-none font-medium bg-blue-600 text-white">Pro</span>' : '' );
+    echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
     ?>
                 <?php 
     esc_html_e( 'Checkout', 'progressify' );

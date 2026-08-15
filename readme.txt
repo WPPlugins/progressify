@@ -3,9 +3,9 @@
 Contributors: daftplug
 Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,6 +14,8 @@ Turn your site into an app-like PWA with install prompts, offline use, push noti
 == Description ==
 
 Progressify is an all-in-one plugin that empowers your website with Progressive Web App (PWA) features, to make it faster, smoother, and feel like a real app. Let users install your site on their home screens and increase engagement, repeat visits, and sales.
+
+👉 **[Learn more about Progressify](https://daftplug.com/progressify/)** — full feature tour, screenshots, documentation and Pro pricing.
 
 ### 🚀 Turn your site into Progressive Web App
 
@@ -47,6 +49,22 @@ Progressify offers a wide range of state-of-the-art features and seamlessly inte
 - **Shake Refresh**: Shake to refresh gesture
 - **Autosave Forms**: Persist values to prevent data loss
 - **Countless more features and options...**
+
+= 🚀 Upgrade to Progressify Pro =
+
+The free version turns your site into a fully working, installable PWA. **[Progressify Pro](https://daftplug.com/progressify/)** adds the app-like layer on top and gives you the data behind it:
+
+- **App-like UI Components** – Bottom navigation tab bar, dark mode, pull-down to refresh, smooth page transitions, toast messages, shake to refresh, haptic vibrations and screen wake lock.
+- **Advanced Install Prompts** – Extra overlay styles for blogs, checkouts, feeds, menus and snackbars, plus app shortcuts and store-style screenshots in your manifest.
+- **Push Notification Automations** – Trigger notifications automatically on new posts, products and other site events instead of sending each one by hand, with app badge and custom prompt support.
+- **Detailed User Analytics** – See how many users installed your app, how often they return, and which devices, browsers and countries they come from.
+- **Advanced Web Capabilities** – Periodic background sync, content indexing, orientation lock, offline forms, offline notifications and autosaved form values.
+- **Custom CSS & JS** – Style and script your PWA layer independently of your theme.
+- **Every Advanced Setting** – All offline strategies, display options and fine-grained controls unlocked.
+- **Priority Support** – Direct help from the team instead of the public support forum.
+- **All Our Other Pro Plugins Included** – Your Progressify Pro license also unlocks every other DaftPlug All-in-One Pro plugin at no extra cost.
+
+**[See everything in Progressify Pro →](https://daftplug.com/progressify/)**
 
 ### 🎉 PWA Success Stories
 
@@ -98,6 +116,14 @@ Most of the PWA functionality is supported by all major browsers, including Goog
 
 Progressify is compatible with any device that supports modern browsers—including desktops, laptops, tablets, and smartphones. Its PWA functionality ensures a seamless experience across all devices capable of running supported browsers.
 
+**What is the difference between the free and Pro versions?**
+
+The free version gives you a complete, installable PWA: web app manifest, service worker, install prompts, offline usage, push notifications and the dashboard. [Progressify Pro](https://daftplug.com/progressify/) adds the app-like UI components (tab bar, dark mode, pull-to-refresh, page transitions and more), advanced install overlays, push notification automations, detailed user analytics, advanced web capabilities, custom CSS/JS, every advanced setting and priority support. A Pro license also includes all our other All-in-One Pro plugins at no extra cost.
+
+**Where can I see documentation and pricing?**
+
+Everything — the full feature list, screenshots, documentation and Pro pricing — is at [daftplug.com/progressify](https://daftplug.com/progressify/).
+
 
 == Screenshots ==
 
@@ -109,6 +135,9 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 
 == Changelog ==
+= 1.3.9 =
+* Improvement: Dashboard widget now shows active PWA users
+
 = 1.3.8 =
 * Improvement: Added better integration with BuddyBoss and fixed push notification subscriptions
 

@@ -3,6 +3,9 @@ import { driver } from 'driver.js';
 const $daftplugAdmin = document.getElementById('daftplugAdmin');
 const jsVars = window[`progressify_admin_js_vars`] || {};
 
+// Deliberately shared between the free and the Pro version: someone who already
+// walked through the tour on the free version should not be shown it again
+// after upgrading.
 const STORAGE_KEY = 'progressify_tour_completed_v1';
 
 class TourManager {
@@ -11,11 +14,6 @@ class TourManager {
   }
 
   init() {
-    // The intro tour is a free-version onboarding aid only.
-    if (jsVars.hasActivePro) {
-      return;
-    }
-
     if (this.hasSeenTour()) {
       return;
     }
@@ -42,6 +40,17 @@ class TourManager {
 
   isVisible(element) {
     return !!element && element.getClientRects().length > 0;
+  }
+
+  // The upgrade call to action the last free step points at is the one in the
+  // admin menu below Settings — the Freemius pricing item, restyled into a
+  // button by Admin\UI. With a folded or hidden admin menu it cannot be
+  // highlighted, so fall back to the header button.
+  getUpgradeElement() {
+    const menuItem = document.querySelector('#toplevel_page_progressify .fs-submenu-item.pricing');
+    const candidates = [menuItem ? menuItem.closest('a') || menuItem : null, $daftplugAdmin.querySelector('#upgradeToProButton')];
+
+    return candidates.find((element) => this.isVisible(element)) || null;
   }
 
   getSteps() {
@@ -82,16 +91,27 @@ class TourManager {
           align: 'start',
         },
       },
-      {
-        element: $daftplugAdmin.querySelector('#upgradeToProButton'),
-        popover: {
-          title: wp.i18n.__('Ready for more?', 'progressify'),
-          description: wp.i18n.__('Pro adds native Android and iOS app packages, detailed user analytics, notification automations and every advanced setting, plus our other Pro plugins at no extra cost.', 'progressify'),
-          side: 'bottom',
-          align: 'end',
-        },
-      },
     ];
+
+    // Free version only: the Pro version has nothing to upgrade to, so there
+    // the tour simply ends on the Settings step.
+    if (!jsVars.hasActivePro) {
+      const upgradeElement = this.getUpgradeElement();
+
+      if (upgradeElement) {
+        const isMenuItem = !!upgradeElement.closest('#toplevel_page_progressify');
+
+        steps.push({
+          element: upgradeElement,
+          popover: {
+            title: wp.i18n.__('Ready for more?', 'progressify'),
+            description: wp.i18n.__('Pro adds native Android and iOS app packages, detailed user analytics, notification automations and every advanced setting, plus our other Pro plugins at no extra cost.', 'progressify'),
+            side: isMenuItem ? 'right' : 'bottom',
+            align: isMenuItem ? 'start' : 'end',
+          },
+        });
+      }
+    }
 
     // A step whose target is missing or hidden (a collapsed admin menu, for
     // instance) would highlight nothing, so drop it instead.
@@ -122,6 +142,12 @@ class TourManager {
       stageRadius: 12,
       popoverClass: 'progressify-tour',
       disableActiveInteraction: true,
+      // A no-op instead of the default 'close': clicking the dimmed backdrop
+      // must not dismiss the tour, since that is easy to do by accident. It
+      // ends on the popover's own close button or on the last step. Note this
+      // has to stay a function — 'allowClose: false' would also drop that
+      // close button and the Escape key.
+      overlayClickBehavior: () => {},
       onDestroyed: () => this.markTourAsSeen(),
     });
 

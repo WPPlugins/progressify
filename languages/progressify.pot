@@ -2,20 +2,20 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.3.8\n"
+"Project-Id-Version: Progressify 1.3.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-08T09:02:19+00:00\n"
+"POT-Creation-Date: 2026-08-15T20:31:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: progressify.php
-#: includes/admin/classes/DashboardWidget.php:131
+#: includes/admin/classes/DashboardWidget.php:140
 #: includes/admin/classes/UI.php:303
 msgid "Progressify"
 msgstr ""
@@ -41,13 +41,13 @@ msgid "https://daftplug.com/"
 msgstr ""
 
 #: includes/admin/classes/AdminBar.php:65
-#: includes/admin/classes/DashboardWidget.php:182
+#: includes/admin/classes/DashboardWidget.php:203
 #: includes/admin/classes/UI.php:164
 msgid "Settings"
 msgstr ""
 
 #: includes/admin/classes/AdminBar.php:73
-#: includes/admin/classes/DashboardWidget.php:256
+#: includes/admin/classes/DashboardWidget.php:334
 #: includes/admin/classes/Notices.php:214
 #: includes/admin/classes/UI.php:161
 #: includes/admin/views/overview.php:66
@@ -75,50 +75,65 @@ msgid_plural "%s active PWA users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/classes/DashboardWidget.php:134
+#: includes/admin/classes/DashboardWidget.php:143
 msgid "Pro"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:157
-#: includes/admin/views/overview.php:151
-msgid "PWA Scorecard"
-msgstr ""
-
-#: includes/admin/classes/DashboardWidget.php:165
+#: includes/admin/classes/DashboardWidget.php:171
 msgid "Active PWA users"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:169
-msgid "Push subscribers"
-msgstr ""
-
-#: includes/admin/classes/DashboardWidget.php:179
-msgid "Open overview"
-msgstr ""
-
-#: includes/admin/classes/DashboardWidget.php:205
+#: includes/admin/classes/DashboardWidget.php:180
 msgid "N/A"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:213
-msgid "Score unavailable."
+#: includes/admin/classes/DashboardWidget.php:182
+msgid "PWA score"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:217
-msgid "Everything is set up. Nothing left to fix."
+#: includes/admin/classes/DashboardWidget.php:186
+msgid "Push subscribers"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:200
+msgid "Open overview"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:219
+msgid "No app installs yet"
+msgstr ""
+
+#. translators: %d: number of days in the active-users window.
+#: includes/admin/classes/DashboardWidget.php:223
+#, php-format
+msgid "In the last %d days"
+msgstr ""
+
+#. translators: 1: number of new PWA users, 2: number of days in the trend window.
+#: includes/admin/classes/DashboardWidget.php:245
+#, php-format
+msgid "%1$s new in %2$d days"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:284
+msgid "New PWA users per day"
+msgstr ""
+
+#: includes/admin/classes/DashboardWidget.php:295
+msgid "Open the overview for what to fix next."
 msgstr ""
 
 #. translators: %s: score band from the scorecard, e.g. "Good".
-#: includes/admin/classes/DashboardWidget.php:221
+#: includes/admin/classes/DashboardWidget.php:299
 #, php-format
-msgid "%s — open the overview for what to fix next."
+msgid "PWA score is %s — open the overview for what to fix next."
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:252
+#: includes/admin/classes/DashboardWidget.php:330
 msgid "Make it feel like a real app"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:253
+#: includes/admin/classes/DashboardWidget.php:331
 msgid "Native Android and iOS apps, plus deeper analytics on your PWA users."
 msgstr ""
 
@@ -314,6 +329,10 @@ msgstr ""
 msgid "Installed PWAs"
 msgstr ""
 
+#: includes/admin/views/overview.php:151
+msgid "PWA Scorecard"
+msgstr ""
+
 #: includes/admin/views/overview.php:159
 msgid "The scorecard shows the status and overall condition of your PWA setup. Your goal should be to resolve all action items and achieve an excellent score."
 msgstr ""
@@ -380,7 +399,7 @@ msgid "Prev"
 msgstr ""
 
 #: includes/admin/views/overview.php:465
-#: assets/_src/js/modules/tour.js:116
+#: assets/_src/js/modules/tour.js:136
 msgid "Next"
 msgstr ""
 
@@ -3114,54 +3133,54 @@ msgstr ""
 msgid "PWA Installs"
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:52
+#: assets/_src/js/modules/tour.js:61
 msgid "Your active PWA users"
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:53
+#: assets/_src/js/modules/tour.js:62
 msgid "The number of visitors who installed your site as an app and keep using it that way. The chart next to it shows how installs are trending, so you can tell whether your install prompts are working."
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:61
+#: assets/_src/js/modules/tour.js:70
 msgid "Your PWA scorecard"
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:62
+#: assets/_src/js/modules/tour.js:71
 msgid "A health check of your setup: app name, icon, manifest and service worker. Work your way up to an excellent score and your site will behave like a real app on every device."
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:70
+#: assets/_src/js/modules/tour.js:79
 msgid "Your push subscribers"
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:71
+#: assets/_src/js/modules/tour.js:80
 msgid "Everyone who opted in to push notifications shows up here, with their country, system and browser. Once you have subscribers, the button above the table sends a notification to all of them."
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:79
+#: assets/_src/js/modules/tour.js:88
 msgid "Where everything is configured"
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:80
+#: assets/_src/js/modules/tour.js:89
 msgid "The Settings page holds all of it: your web app manifest, install prompts, offline usage, push notifications, UI components and app capabilities."
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:88
+#: assets/_src/js/modules/tour.js:107
 msgid "Ready for more?"
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:89
+#: assets/_src/js/modules/tour.js:108
 msgid "Pro adds native Android and iOS app packages, detailed user analytics, notification automations and every advanced setting, plus our other Pro plugins at no extra cost."
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:115
+#: assets/_src/js/modules/tour.js:135
 msgid "{{current}} of {{total}}"
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:117
+#: assets/_src/js/modules/tour.js:137
 msgid "Back"
 msgstr ""
 
-#: assets/_src/js/modules/tour.js:118
+#: assets/_src/js/modules/tour.js:138
 msgid "Got it"
 msgstr ""

@@ -37,15 +37,15 @@ class AdminBar {
             'href'  => admin_url( 'admin.php?page=progressify-overview' ),
         ] );
         $adminBar->add_menu( [
-            'id'     => 'progressify-status',
-            'parent' => 'progressify',
-            'title'  => $this->statusTitle(),
-            'href'   => admin_url( 'admin.php?page=progressify-overview' ),
-        ] );
-        $adminBar->add_menu( [
             'id'     => 'progressify-users',
             'parent' => 'progressify',
             'title'  => $this->usersTitle(),
+            'href'   => admin_url( 'admin.php?page=progressify-overview' ),
+        ] );
+        $adminBar->add_menu( [
+            'id'     => 'progressify-status',
+            'parent' => 'progressify',
+            'title'  => $this->statusTitle(),
             'href'   => admin_url( 'admin.php?page=progressify-overview' ),
         ] );
         $adminBar->add_menu( [

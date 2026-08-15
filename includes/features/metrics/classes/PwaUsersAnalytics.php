@@ -58,14 +58,11 @@ class PwaUsersAnalytics {
     }
 
     /**
-     * Count of PWA users seen in the last N days.
+     * Whether the PWA users table has been created yet.
      *
-     * Same window, query and cache bucket the REST endpoint uses, exposed for
-     * surfaces that only need the number (the dashboard widget) and shouldn't
-     * pay for the browser/installation breakdowns alongside it. Returns 0 when
-     * the table hasn't been created yet.
+     * Cached for an hour, the same bucket every caller here has always used.
      */
-    public static function countActiveUsers( $days = 90 ) {
+    private static function tableExists() {
         global $wpdb;
         $wpdb->progressify_pwa_users_table = $wpdb->prefix . 'progressify_pwa_users';
         $table_exists_cache_key = 'progressify_table_exists_' . md5( $wpdb->progressify_pwa_users_table );
@@ -80,7 +77,21 @@ class PwaUsersAnalytics {
                 3600
             );
         }
-        if ( !$tableExists ) {
+        return !empty( $tableExists );
+    }
+
+    /**
+     * Count of PWA users seen in the last N days.
+     *
+     * Same window, query and cache bucket the REST endpoint uses, exposed for
+     * surfaces that only need the number (the dashboard widget) and shouldn't
+     * pay for the browser/installation breakdowns alongside it. Returns 0 when
+     * the table hasn't been created yet.
+     */
+    public static function countActiveUsers( $days = 90 ) {
+        global $wpdb;
+        $wpdb->progressify_pwa_users_table = $wpdb->prefix . 'progressify_pwa_users';
+        if ( !self::tableExists() ) {
             return 0;
         }
         $since = gmdate( 'Y-m-d H:i:s', strtotime( '-' . (int) $days . ' days', current_time( 'timestamp' ) ) );
@@ -97,6 +108,60 @@ class PwaUsersAnalytics {
             );
         }
         return (int) $activeUsers;
+    }
+
+    /**
+     * Daily first-open counts for the last N days, as returned by the database.
+     *
+     * Only days that saw an install come back, oldest first. Empty when the
+     * table hasn't been created yet.
+     */
+    public static function getInstallationRows( $days = 30 ) {
+        global $wpdb;
+        $wpdb->progressify_pwa_users_table = $wpdb->prefix . 'progressify_pwa_users';
+        if ( !self::tableExists() ) {
+            return [];
+        }
+        $since = gmdate( 'Y-m-d H:i:s', strtotime( '-' . max( 1, (int) $days ) . ' days', current_time( 'timestamp' ) ) );
+        $cache_key = 'progressify_installations' . md5( $since );
+        $installations = wp_cache_get( $cache_key, 'progressify' );
+        if ( false === $installations ) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+            $installations = ( $wpdb->get_results( $wpdb->prepare( "SELECT DATE(first_open_date) as date, COUNT(*) as count FROM {$wpdb->progressify_pwa_users_table} WHERE first_open_date >= %s GROUP BY DATE(first_open_date) ORDER BY date ASC", $since ) ) ?: [] );
+            wp_cache_set(
+                $cache_key,
+                $installations,
+                'progressify',
+                300
+            );
+            // Cache for 5 minutes
+        }
+        return $installations;
+    }
+
+    /**
+     * New PWA users per day over the last N days, zero-filled and oldest first.
+     *
+     * The raw rows skip days with no installs, which makes for a misleading
+     * chart, so the gaps are filled here. Shares the query and cache bucket with
+     * the REST payload's `installations`.
+     *
+     * @return array<string, int> Site-local Y-m-d date => number of new users.
+     */
+    public static function getDailyInstalls( $days = 30 ) {
+        $days = max( 1, (int) $days );
+        $now = current_time( 'timestamp' );
+        $series = [];
+        for ($i = $days - 1; $i >= 0; $i--) {
+            $series[gmdate( 'Y-m-d', strtotime( '-' . $i . ' days', $now ) )] = 0;
+        }
+        foreach ( self::getInstallationRows( $days ) as $row ) {
+            $date = ( isset( $row->date ) ? (string) $row->date : '' );
+            if ( isset( $series[$date] ) ) {
+                $series[$date] = (int) $row->count;
+            }
+        }
+        return $series;
     }
 
     public function upsertPwaUser( \WP_REST_Request $request ) {
@@ -215,20 +280,7 @@ class PwaUsersAnalytics {
         global $wpdb;
         $wpdb->progressify_pwa_users_table = $wpdb->prefix . 'progressify_pwa_users';
         try {
-            // Check if table exists with caching
-            $table_exists_cache_key = 'progressify_table_exists_' . md5( $wpdb->progressify_pwa_users_table );
-            $tableExists = wp_cache_get( $table_exists_cache_key, 'progressify' );
-            if ( false === $tableExists ) {
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-                $tableExists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->progressify_pwa_users_table ) );
-                wp_cache_set(
-                    $table_exists_cache_key,
-                    $tableExists,
-                    'progressify',
-                    3600
-                );
-                // Cache for 1 hour
-            }
+            $tableExists = self::tableExists();
             // Default empty response
             $response = [
                 'status' => 'success',
@@ -256,21 +308,7 @@ class PwaUsersAnalytics {
                     );
                     // Cache for 5 minutes
                 }
-                // Cache installations data
-                $thirtyDaysAgo = gmdate( 'Y-m-d H:i:s', strtotime( '-30 days', $nowTimestamp ) );
-                $installations_cache_key = 'progressify_installations' . md5( $thirtyDaysAgo );
-                $installations = wp_cache_get( $installations_cache_key, 'progressify' );
-                if ( false === $installations ) {
-                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-                    $installations = ( $wpdb->get_results( $wpdb->prepare( "SELECT DATE(first_open_date) as date, COUNT(*) as count FROM {$wpdb->progressify_pwa_users_table} WHERE first_open_date >= %s GROUP BY DATE(first_open_date) ORDER BY date ASC", $thirtyDaysAgo ) ) ?: [] );
-                    wp_cache_set(
-                        $installations_cache_key,
-                        $installations,
-                        'progressify',
-                        300
-                    );
-                    // Cache for 5 minutes
-                }
+                $installations = self::getInstallationRows( 30 );
                 $response['data'] = [
                     'activeUsers'   => $activeUsers,
                     'installations' => $installations,
