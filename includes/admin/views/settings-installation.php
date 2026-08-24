@@ -7,32 +7,22 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 ?>
-<form name="settingsForm" spellcheck="false" autocomplete="off" class="max-w-6xl 2xl:max-w-7xl w-full mx-auto flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl">
+<form name="settingsForm" spellcheck="false" autocomplete="off" class="w-full flex flex-col">
   <!-- Installation Prompts -->
-  <fieldset id="subsectionInstallationPrompts" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12.35 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v2.35" />
-          <path d="M14.8 12.4A1 1 0 0 0 14 12h-4a1 1 0 0 0-1 1v8" />
-          <path d="M15 18h6" />
-          <path d="M18 15v6" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionInstallationPrompts" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Installation Prompts', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Installation prompts help users add your web app to their home screens with a click on install buttons, appearing in key spots to boost installation chances.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <!-- Installation Overlays -->
       <div id="settingPromptsOverlays">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
@@ -51,7 +41,7 @@ esc_html_e( 'Enable installation overlays to display to users, such as a banner,
             </span>
           </button>
         </label>
-        <div class="grid grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="grid grid-cols-3 xl:grid-cols-4 gap-6">
           <!-- Banner -->
           <label class="h-max relative block text-sm bg-white text-gray-800 rounded-xl cursor-pointer border border-gray-200 has-[:checked]:ring-2 has-[:checked]:ring-blue-600">
             <input type="checkbox" name="installationPromptsOverlayBanner" class="hidden" <?php 

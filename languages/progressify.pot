@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.3.9\n"
+"Project-Id-Version: Progressify 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-15T20:31:53+00:00\n"
+"POT-Creation-Date: 2026-08-24T05:10:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: progressify.php
-#: includes/admin/classes/DashboardWidget.php:140
-#: includes/admin/classes/UI.php:303
+#: includes/admin/classes/DashboardWidget.php:141
+#: includes/admin/classes/UI.php:310
 msgid "Progressify"
 msgstr ""
 
@@ -40,71 +40,61 @@ msgstr ""
 msgid "https://daftplug.com/"
 msgstr ""
 
-#: includes/admin/classes/AdminBar.php:65
-#: includes/admin/classes/DashboardWidget.php:203
+#: includes/admin/classes/AdminBar.php:66
+#: includes/admin/classes/DashboardWidget.php:204
 #: includes/admin/classes/UI.php:164
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/classes/AdminBar.php:73
-#: includes/admin/classes/DashboardWidget.php:334
-#: includes/admin/classes/Notices.php:214
-#: includes/admin/classes/UI.php:161
-#: includes/admin/views/overview.php:66
-#: includes/admin/views/overview.php:243
-#: includes/admin/views/overview.php:519
-msgid "Upgrade to Pro 🚀"
-msgstr ""
-
-#: includes/admin/classes/AdminBar.php:85
-#: includes/admin/classes/AdminBar.php:92
+#: includes/admin/classes/AdminBar.php:86
+#: includes/admin/classes/AdminBar.php:93
 msgid "PWA scorecard"
 msgstr ""
 
 #. translators: 1: PWA score percentage, 2: score band, e.g. "Good".
-#: includes/admin/classes/AdminBar.php:96
+#: includes/admin/classes/AdminBar.php:97
 #, php-format
 msgid "PWA score %1$d%% · %2$s"
 msgstr ""
 
 #. translators: %s: number of active PWA users in the last 90 days.
-#: includes/admin/classes/AdminBar.php:104
+#: includes/admin/classes/AdminBar.php:105
 #, php-format
 msgid "%s active PWA user"
 msgid_plural "%s active PWA users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/classes/DashboardWidget.php:143
-msgid "Pro"
+#: includes/admin/classes/DashboardWidget.php:144
+msgid "Progressify Pro"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:171
+#: includes/admin/classes/DashboardWidget.php:172
 msgid "Active PWA users"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:180
+#: includes/admin/classes/DashboardWidget.php:181
 msgid "N/A"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:182
+#: includes/admin/classes/DashboardWidget.php:183
 msgid "PWA score"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:186
+#: includes/admin/classes/DashboardWidget.php:187
 msgid "Push subscribers"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:200
+#: includes/admin/classes/DashboardWidget.php:201
 msgid "Open overview"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:219
+#: includes/admin/classes/DashboardWidget.php:220
 msgid "No app installs yet"
 msgstr ""
 
 #. translators: %d: number of days in the active-users window.
-#: includes/admin/classes/DashboardWidget.php:223
+#: includes/admin/classes/DashboardWidget.php:224
 #, php-format
 msgid "In the last %d days"
 msgstr ""
@@ -115,25 +105,25 @@ msgstr ""
 msgid "%1$s new in %2$d days"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:284
+#: includes/admin/classes/DashboardWidget.php:283
 msgid "New PWA users per day"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:295
+#: includes/admin/classes/DashboardWidget.php:293
 msgid "Open the overview for what to fix next."
 msgstr ""
 
 #. translators: %s: score band from the scorecard, e.g. "Good".
-#: includes/admin/classes/DashboardWidget.php:299
+#: includes/admin/classes/DashboardWidget.php:297
 #, php-format
 msgid "PWA score is %s — open the overview for what to fix next."
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:330
+#: includes/admin/classes/DashboardWidget.php:327
 msgid "Make it feel like a real app"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:331
+#: includes/admin/classes/DashboardWidget.php:328
 msgid "Native Android and iOS apps, plus deeper analytics on your PWA users."
 msgstr ""
 
@@ -182,7 +172,7 @@ msgid "Unlock the full power of Progressify"
 msgstr ""
 
 #: includes/admin/classes/Notices.php:212
-msgid "Upgrade to Progressify Pro to unlock advanced features, priority support and other All-in-One Pro plugins from us without extra cost."
+msgid "Upgrade to Progressify Pro to unlock all advanced features and priority support."
 msgstr ""
 
 #: includes/admin/classes/Notices.php:215
@@ -249,35 +239,31 @@ msgstr ""
 msgid "Retry"
 msgstr ""
 
-#: includes/admin/classes/Notices.php:562
+#: includes/admin/classes/Notices.php:569
 msgid "Cross-promotion is only available in the free version."
 msgstr ""
 
-#: includes/admin/classes/Notices.php:568
+#: includes/admin/classes/Notices.php:575
 msgid "You do not have permission to install plugins on this site."
 msgstr ""
 
-#: includes/admin/classes/Notices.php:575
+#: includes/admin/classes/Notices.php:582
 msgid "Unknown plugin."
 msgstr ""
 
-#: includes/admin/classes/Notices.php:620
+#: includes/admin/classes/Notices.php:627
 msgid "WordPress could not access the filesystem to install the plugin. Please install it manually from Plugins → Add New."
 msgstr ""
 
-#: includes/admin/classes/Notices.php:627
+#: includes/admin/classes/Notices.php:634
 msgid "The plugin was installed but its main file could not be found."
 msgstr ""
 
-#: includes/admin/classes/UI.php:312
+#: includes/admin/classes/UI.php:319
 msgid "Get Support"
 msgstr ""
 
-#: includes/admin/classes/UI.php:319
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: includes/admin/classes/UI.php:332
+#: includes/admin/classes/UI.php:338
 msgid "All rights reserved."
 msgstr ""
 
@@ -524,1780 +510,1780 @@ msgstr ""
 msgid "Send Notification"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:21
+#: includes/admin/views/settings-app-capabilities.php:13
 msgid "Navigation Flow"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:24
+#: includes/admin/views/settings-app-capabilities.php:16
 msgid "Features that improve how users move through the app and experience transitions between pages."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:35
+#: includes/admin/views/settings-app-capabilities.php:25
 msgid "Smooth Page Transitions"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:42
+#: includes/admin/views/settings-app-capabilities.php:32
 msgid "Smooth Page Transitions feature offers a native app-like experience by loading pages with fade transitions."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:47
+#: includes/admin/views/settings-app-capabilities.php:37
 msgid "Smoothly load pages with fade transitions."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:75
+#: includes/admin/views/settings-app-capabilities.php:55
 msgid "Data Safety"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:78
+#: includes/admin/views/settings-app-capabilities.php:58
 msgid "Features that protect user input and prevent accidental data loss."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:89
+#: includes/admin/views/settings-app-capabilities.php:67
 msgid "Autosave Forms"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:96
+#: includes/admin/views/settings-app-capabilities.php:74
 msgid "The Autosave Forms feature saves users’ form entries before submission, preserving data if they refresh the page or return later."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:101
+#: includes/admin/views/settings-app-capabilities.php:79
 msgid "Autosave users’ form entries before submission."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:119
+#: includes/admin/views/settings-app-capabilities.php:97
 msgid "Persist on Submit"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:126
+#: includes/admin/views/settings-app-capabilities.php:104
 msgid "Saves and preserves filled out form values even after the form is submitted."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:135
+#: includes/admin/views/settings-app-capabilities.php:113
 msgid "Persist form values even after the form is submitted."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:145
+#: includes/admin/views/settings-app-capabilities.php:123
 msgid "Persistent Storage"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:152
+#: includes/admin/views/settings-app-capabilities.php:130
 msgid "Persistent storage allows your web app to request persistent storage, ensuring that important data is reliably stored on the user's device without being automatically cleared, even under storage pressure. It can help protect critical data from eviction, and reduce the chance of data loss."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:156
+#: includes/admin/views/settings-app-capabilities.php:134
 msgid "Mark cached website content as persistent to prevent deletion."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:170
+#: includes/admin/views/settings-app-capabilities.php:148
 msgid "Content Indexing"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:177
+#: includes/admin/views/settings-app-capabilities.php:155
 msgid "Content Indexing allows web applications to add URLs and metadata of offline-capable pages to a local index maintained by the browser. This improves the offline experience and discoverability of already-cached pages by enabling the browser to surface those pages when users are likely to want to view them. These pages could also be used to improve on-device search and augment browsing history."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:182
+#: includes/admin/views/settings-app-capabilities.php:160
 msgid "Add URLs of offline-capable pages to a local index maintained by the browser."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:206
+#: includes/admin/views/settings-app-capabilities.php:178
 msgid "System Integration"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:209
+#: includes/admin/views/settings-app-capabilities.php:181
 msgid "Features that allow your app to interact directly with operating system services and other apps."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:219
+#: includes/admin/views/settings-app-capabilities.php:189
 msgid "URL Protocol Handler"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:226
+#: includes/admin/views/settings-app-capabilities.php:196
 msgid "URL Protocol Handler lets PWAs open specific protocol links for a smooth experience. When registered, the PWA opens on clicking a link with the set scheme and receives the URL."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:231
+#: includes/admin/views/settings-app-capabilities.php:201
 msgid "Let your PWA open specific protocol links for a smooth experience."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:247
+#: includes/admin/views/settings-app-capabilities.php:217
 msgid "Protocol"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:258
+#: includes/admin/views/settings-app-capabilities.php:228
 msgid "Enter Protocol"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:262
+#: includes/admin/views/settings-app-capabilities.php:232
 msgid "URL"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:273
-#: includes/admin/views/settings-ui-components.php:515
-#: includes/admin/views/settings-ui-components.php:554
+#: includes/admin/views/settings-app-capabilities.php:243
+#: includes/admin/views/settings-ui-components.php:508
+#: includes/admin/views/settings-ui-components.php:547
 msgid "Enter URL"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:282
+#: includes/admin/views/settings-app-capabilities.php:252
 msgid "File Handler"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:289
+#: includes/admin/views/settings-app-capabilities.php:259
 msgid "File Handler lets your web app register to receive files from other sites or apps through a file URL scheme, useful for processing files or documents."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:294
+#: includes/admin/views/settings-app-capabilities.php:264
 msgid "Let your web app receive files from other sites or apps."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:312
+#: includes/admin/views/settings-app-capabilities.php:282
 msgid "File Action"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:319
+#: includes/admin/views/settings-app-capabilities.php:289
 msgid "Enter the action of your web app. File action is a URL or your file URL scheme that your web app will open to when handling the given file."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:323
-#: includes/admin/views/settings-app-capabilities.php:407
+#: includes/admin/views/settings-app-capabilities.php:293
+#: includes/admin/views/settings-app-capabilities.php:377
 msgid "Enter Action"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:328
+#: includes/admin/views/settings-app-capabilities.php:298
 msgid "File Types"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:335
+#: includes/admin/views/settings-app-capabilities.php:305
 msgid "Select the file MIME types that your web app can handle using above file action."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:340
+#: includes/admin/views/settings-app-capabilities.php:310
 msgid "Select File Types"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:344
+#: includes/admin/views/settings-app-capabilities.php:314
 msgid "Image/PNG"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:345
+#: includes/admin/views/settings-app-capabilities.php:315
 msgid "Image/JPEG"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:346
+#: includes/admin/views/settings-app-capabilities.php:316
 msgid "Image/GIF"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:347
+#: includes/admin/views/settings-app-capabilities.php:317
 msgid "Image/WebP"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:348
+#: includes/admin/views/settings-app-capabilities.php:318
 msgid "Audio/MP3"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:349
+#: includes/admin/views/settings-app-capabilities.php:319
 msgid "Audio/MP4"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:350
+#: includes/admin/views/settings-app-capabilities.php:320
 msgid "Audio/OGG"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:351
+#: includes/admin/views/settings-app-capabilities.php:321
 msgid "Audio/WAV"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:352
+#: includes/admin/views/settings-app-capabilities.php:322
 msgid "Video/MP4"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:353
+#: includes/admin/views/settings-app-capabilities.php:323
 msgid "Video/WebM"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:354
+#: includes/admin/views/settings-app-capabilities.php:324
 msgid "Text/CSV"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:355
+#: includes/admin/views/settings-app-capabilities.php:325
 msgid "Application/XML"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:356
+#: includes/admin/views/settings-app-capabilities.php:326
 msgid "Application/JSON"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:357
+#: includes/admin/views/settings-app-capabilities.php:327
 msgid "Application/PDF"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:358
+#: includes/admin/views/settings-app-capabilities.php:328
 msgid "Application/ZIP"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:368
+#: includes/admin/views/settings-app-capabilities.php:338
 msgid "Web Share Target"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:375
+#: includes/admin/views/settings-app-capabilities.php:345
 msgid "Web Share Target adds a system share picker and lets your web app register to receive shared data from other sites or apps through a share URL scheme, ideal for social networking apps."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:380
+#: includes/admin/views/settings-app-capabilities.php:350
 msgid "Let your web app receive shared data from other sites or apps."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:396
+#: includes/admin/views/settings-app-capabilities.php:366
 msgid "Share Action"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:411
+#: includes/admin/views/settings-app-capabilities.php:381
 msgid "URL Query"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:422
+#: includes/admin/views/settings-app-capabilities.php:392
 msgid "Enter URL Query"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:439
+#: includes/admin/views/settings-app-capabilities.php:402
 msgid "Device Feedback"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:442
+#: includes/admin/views/settings-app-capabilities.php:405
 msgid "Features that provide physical or sensory feedback to user interactions on supported devices."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:453
+#: includes/admin/views/settings-app-capabilities.php:414
 msgid "Vibrations"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:460
+#: includes/admin/views/settings-app-capabilities.php:421
 msgid "Vibrations create feedback on taps for mobile users, helping them sense when they tap or click on your site."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:465
+#: includes/admin/views/settings-app-capabilities.php:426
 msgid "Provide haptic feedback on taps for mobile users."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:488
+#: includes/admin/views/settings-app-capabilities.php:444
 msgid "Activity Awareness"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:491
+#: includes/admin/views/settings-app-capabilities.php:447
 msgid "Features that allow your app to manage screen behavior, detect and respond to changes in user activity or attention."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:501
+#: includes/admin/views/settings-app-capabilities.php:455
 msgid "Idle Detection"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:508
+#: includes/admin/views/settings-app-capabilities.php:462
 msgid "Idle Detection alerts your site when a user is inactive, like no input, screensaver activation, screen lock, or switching screens. When enabled, it can prompt users to update content after idle is detected."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:513
+#: includes/admin/views/settings-app-capabilities.php:467
 msgid "Detect when users are inactive and prompt to refresh content."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:529
+#: includes/admin/views/settings-app-capabilities.php:483
 msgid "Threshold"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:536
+#: includes/admin/views/settings-app-capabilities.php:490
 msgid "Choose how many minutes to wait until the user is considered idle."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:540
+#: includes/admin/views/settings-app-capabilities.php:494
 msgid "Enter Threshold"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:549
+#: includes/admin/views/settings-app-capabilities.php:503
 msgid "Screen Wake Lock"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:556
+#: includes/admin/views/settings-app-capabilities.php:510
 msgid "Screen wake lock stops the device from dimming or locking the screen while your web app runs, allowing experiences that once needed platform-specific apps."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:561
+#: includes/admin/views/settings-app-capabilities.php:515
 msgid "Stops the device from dimming or locking the screen."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:587
+#: includes/admin/views/settings-app-capabilities.php:533
 msgid "Background Processing"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:590
+#: includes/admin/views/settings-app-capabilities.php:536
 msgid "Features that allow your app to run tasks and sync data outside of active user sessions."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:601
+#: includes/admin/views/settings-app-capabilities.php:545
 msgid "Background Sync"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:608
+#: includes/admin/views/settings-app-capabilities.php:552
 msgid "Background sync lets you defer actions until the user has stable connectivity. This ensures that crucial requests made while your web app is offline can be replayed when the user comes back online."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:613
+#: includes/admin/views/settings-app-capabilities.php:557
 msgid "Defer actions and requests until the user has stable connectivity."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:630
+#: includes/admin/views/settings-app-capabilities.php:574
 msgid "Periodic Background Sync"
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:637
+#: includes/admin/views/settings-app-capabilities.php:581
 msgid "Periodic Background Sync enables web applications to periodically synchronize data in the background, bringing web apps closer to the behavior of a platform-specific app. It lets your website to always show fresh content in PWA by downloading data in the background when the app or page is not being used."
 msgstr ""
 
-#: includes/admin/views/settings-app-capabilities.php:643
+#: includes/admin/views/settings-app-capabilities.php:587
 msgid "Periodically sync data in the background to always show fresh content in PWA."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:24
+#: includes/admin/views/settings-installation.php:16
 msgid "Installation Prompts"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:27
+#: includes/admin/views/settings-installation.php:19
 msgid "Installation prompts help users add your web app to their home screens with a click on install buttons, appearing in key spots to boost installation chances."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:36
+#: includes/admin/views/settings-installation.php:26
 msgid "Installation Overlays"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:43
+#: includes/admin/views/settings-installation.php:33
 msgid "Enable installation overlays to display to users, such as a banner, menu, feed, blog, or snackbar, to encourage them to add your web app to their home screens. Try not to enable them all to avoid spamming users with the installation banners."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:55
+#: includes/admin/views/settings-installation.php:45
 msgid "Banner"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:61
-#: includes/admin/views/settings-installation.php:84
-#: includes/admin/views/settings-installation.php:108
-#: includes/admin/views/settings-installation.php:133
-#: includes/admin/views/settings-installation.php:157
-#: includes/admin/views/settings-installation.php:183
+#: includes/admin/views/settings-installation.php:51
+#: includes/admin/views/settings-installation.php:74
+#: includes/admin/views/settings-installation.php:98
+#: includes/admin/views/settings-installation.php:123
+#: includes/admin/views/settings-installation.php:147
+#: includes/admin/views/settings-installation.php:173
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:76
+#: includes/admin/views/settings-installation.php:66
 msgid "Snackbar"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:100
+#: includes/admin/views/settings-installation.php:90
 msgid "Menu"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:125
+#: includes/admin/views/settings-installation.php:115
 msgid "Feed"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:149
+#: includes/admin/views/settings-installation.php:139
 msgid "Blog"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:175
+#: includes/admin/views/settings-installation.php:165
 msgid "Checkout"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:194
+#: includes/admin/views/settings-installation.php:184
 msgid "Installation Page"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:201
+#: includes/admin/views/settings-installation.php:191
 msgid "Installation Page is a dedicated page which features your web app as an app store installation page with your app icon, name, screenshots and information. You can share this page with others to encourage them to install your web app."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:217
-#: includes/admin/views/settings-installation.php:248
-#: includes/admin/views/settings-installation.php:279
+#: includes/admin/views/settings-installation.php:207
+#: includes/admin/views/settings-installation.php:238
+#: includes/admin/views/settings-installation.php:269
 #: assets/js/installPrompt.js:443
 msgid "Copied"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:225
+#: includes/admin/views/settings-installation.php:215
 msgid "Installation Button"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:232
+#: includes/admin/views/settings-installation.php:222
 msgid "Installation button is a customizable button that can be placed anywhere on your site using a shortcode. When clicked, it triggers an installation prompt, allowing users to easily add your web app to their home screens. You can insert an installation button anywhere on your website using the shortcode below."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:256
+#: includes/admin/views/settings-installation.php:246
 msgid "Installation URL"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:263
+#: includes/admin/views/settings-installation.php:253
 msgid "Installation URL is a link to the homepage of your web app with an additional parameter to trigger the installation prompt as soon as the user lands on your website. You can share this URL with your users who wants to install your web app or use it in your marketing materials, like buttons on your website, social media posts, or emails."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:287
-#: includes/admin/views/settings-installation.php:300
+#: includes/admin/views/settings-installation.php:277
+#: includes/admin/views/settings-installation.php:290
 msgid "Installation QR Code"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:294
+#: includes/admin/views/settings-installation.php:284
 msgid "This QR code directs users to your homepage, where they can access the installation prompt and set up your PWA effortlessly."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:307
+#: includes/admin/views/settings-installation.php:297
 msgid "Download Image"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:315
+#: includes/admin/views/settings-installation.php:305
 msgid "Text"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:322
+#: includes/admin/views/settings-installation.php:312
 msgid "Set the text to display as the title on installation prompts and as the label on the installation button. "
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:326
+#: includes/admin/views/settings-installation.php:316
 msgid "Enter Text"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:330
-#: includes/admin/views/settings-push-notifications.php:80
+#: includes/admin/views/settings-installation.php:320
+#: includes/admin/views/settings-push-notifications.php:72
 msgid "Timeout"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:337
+#: includes/admin/views/settings-installation.php:327
 msgid "Choose how many days to wait to show installation overlays again if they were dismissed."
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:341
-#: includes/admin/views/settings-push-notifications.php:91
+#: includes/admin/views/settings-installation.php:331
+#: includes/admin/views/settings-push-notifications.php:83
 msgid "Enter Timeout"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:351
+#: includes/admin/views/settings-installation.php:341
 msgid "Edit Banner"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:364
-#: includes/admin/views/settings-installation.php:391
-#: includes/admin/views/settings-installation.php:417
-#: includes/admin/views/settings-installation.php:443
-#: includes/admin/views/settings-installation.php:470
+#: includes/admin/views/settings-installation.php:354
+#: includes/admin/views/settings-installation.php:381
+#: includes/admin/views/settings-installation.php:407
+#: includes/admin/views/settings-installation.php:433
+#: includes/admin/views/settings-installation.php:460
 msgid "Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:366
+#: includes/admin/views/settings-installation.php:356
 msgid "Enter Banner Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:378
+#: includes/admin/views/settings-installation.php:368
 msgid "Edit Snackbar"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:393
+#: includes/admin/views/settings-installation.php:383
 msgid "Enter Snackbar Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:404
+#: includes/admin/views/settings-installation.php:394
 msgid "Edit Menu"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:419
+#: includes/admin/views/settings-installation.php:409
 msgid "Enter Menu Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:430
+#: includes/admin/views/settings-installation.php:420
 msgid "Edit Feed"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:445
+#: includes/admin/views/settings-installation.php:435
 msgid "Enter Feed Message"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:457
+#: includes/admin/views/settings-installation.php:447
 msgid "Edit Checkout"
 msgstr ""
 
-#: includes/admin/views/settings-installation.php:472
+#: includes/admin/views/settings-installation.php:462
 msgid "Enter Checkout Message"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:22
+#: includes/admin/views/settings-offline-usage.php:13
 msgid "Offline Cache"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:25
+#: includes/admin/views/settings-offline-usage.php:16
 msgid "Configure offline caching settings, including the fallback page, caching strategy, and cache expiry time, to ensure seamless offline functionality."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:37
+#: includes/admin/views/settings-offline-usage.php:26
 msgid "Custom Offline Fallback Page"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:44
+#: includes/admin/views/settings-offline-usage.php:33
 msgid "Enable this if you want to select the special offline fallback page for your web application, instead of using default one. This page will show up your users when they navigate your website without an internet connection and the requested page won't be in cache."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:49
+#: includes/admin/views/settings-offline-usage.php:38
 msgid "Select a custom offline fallback page instead of default one."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:68
+#: includes/admin/views/settings-offline-usage.php:57
 msgid "Offline Fallback Page"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:75
+#: includes/admin/views/settings-offline-usage.php:64
 msgid "Select a custom offline fallback page."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:81
-#: includes/admin/views/settings-web-app-manifest.php:286
-#: includes/admin/views/settings-web-app-manifest.php:647
-#: includes/admin/views/settings-web-app-manifest.php:695
+#: includes/admin/views/settings-offline-usage.php:70
+#: includes/admin/views/settings-web-app-manifest.php:257
+#: includes/admin/views/settings-web-app-manifest.php:595
+#: includes/admin/views/settings-web-app-manifest.php:643
 msgid "Enter Path"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:90
+#: includes/admin/views/settings-offline-usage.php:79
 msgid "Caching Strategy"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:97
+#: includes/admin/views/settings-offline-usage.php:86
 msgid "All network requests are cached by Progressify, so that your website can serve content from the browser cache if available and display requested content as fast as possible. Here you are able to manually change the caching strategy for some request types. We recommend you to set it on Network First for always showing latest version of your website while updating the cache in the background and serving the last cached response when the network request fails."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:102
+#: includes/admin/views/settings-offline-usage.php:91
 msgid "Select Caching Strategy"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:109
+#: includes/admin/views/settings-offline-usage.php:98
 msgid "Fetches from the network first and caches the response. Uses the last cached response if the network request fails."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:110
+#: includes/admin/views/settings-offline-usage.php:99
 msgid "Network-First"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:115
+#: includes/admin/views/settings-offline-usage.php:104
 msgid "Uses a cached response if available and updates the cache in the background. Always requests an asset from the network, using bandwidth."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:116
+#: includes/admin/views/settings-offline-usage.php:105
 msgid "Stale While Revalidate"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:121
+#: includes/admin/views/settings-offline-usage.php:110
 msgid "Uses a cached response first. If unavailable, fetches from the network and caches the response."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:122
+#: includes/admin/views/settings-offline-usage.php:111
 msgid "Cache-First"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:127
+#: includes/admin/views/settings-offline-usage.php:116
 msgid "Does not cache anything. Always uses the network and passes the response to the browser."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:128
+#: includes/admin/views/settings-offline-usage.php:117
 msgid "Network-Only"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:133
+#: includes/admin/views/settings-offline-usage.php:122
 msgid "Always uses a pre-populated cached response, never requesting from the network. Updates only when cache settings change or cache expires."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:134
+#: includes/admin/views/settings-offline-usage.php:123
 msgid "Cache-Only"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:140
+#: includes/admin/views/settings-offline-usage.php:129
 msgid "Cache Expiration Time"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:147
+#: includes/admin/views/settings-offline-usage.php:136
 msgid "Define how many days should cached content be remained in the browser cache storage. We recommend you to leave it on default as browser cache is updated automatically if your caching strategy is StaleWhileRevalidate but if you are using CacheFirst strategy, then lower expiration times might be a right choice."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:151
+#: includes/admin/views/settings-offline-usage.php:140
 msgid "Enter Cache Expiration Time"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:175
+#: includes/admin/views/settings-offline-usage.php:148
 msgid "Offline Capabilities"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:178
+#: includes/admin/views/settings-offline-usage.php:151
 msgid "Improve your web app's offline use with features like offline forms and notifications to ensure a smooth experience without internet."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:190
+#: includes/admin/views/settings-offline-usage.php:161
 msgid "Offline Notification"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:197
+#: includes/admin/views/settings-offline-usage.php:168
 msgid "A live reconnecting notification for your users when they go offline or their connection interrupts on your website."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:202
+#: includes/admin/views/settings-offline-usage.php:173
 msgid "Display a live reconnecting notification if connection interrupts."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:220
+#: includes/admin/views/settings-offline-usage.php:191
 msgid "Offline Forms"
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:227
+#: includes/admin/views/settings-offline-usage.php:198
 msgid "Allow users to submit forms offline with their consent. Submissions are saved locally and processed automatically when they reconnect to the internet."
 msgstr ""
 
-#: includes/admin/views/settings-offline-usage.php:232
+#: includes/admin/views/settings-offline-usage.php:203
 msgid "Allow users to submit forms offline and process when reconnected."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:21
+#: includes/admin/views/settings-push-notifications.php:15
 msgid "Subscription Controls"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:24
+#: includes/admin/views/settings-push-notifications.php:18
 msgid "Controls how users are invited to enable push notifications and manage their subscription."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:35
+#: includes/admin/views/settings-push-notifications.php:27
 msgid "Notification Prompt"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:42
+#: includes/admin/views/settings-push-notifications.php:34
 msgid "The push notifications prompt is nice simple prompt with your website logo and a message that will ask your users to subscribe push notifications on your website."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:47
+#: includes/admin/views/settings-push-notifications.php:39
 msgid "Prompts users with a notification to enable push notifications on your website."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:65
+#: includes/admin/views/settings-push-notifications.php:57
 msgid "Prompt Message"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:72
+#: includes/admin/views/settings-push-notifications.php:64
 msgid "Enter the message you want to show your users on push prompt."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:76
+#: includes/admin/views/settings-push-notifications.php:68
 msgid "Enter Message"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:87
+#: includes/admin/views/settings-push-notifications.php:79
 msgid "Choose how many days to wait to show push notification prompt again if it was dismissed."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:99
+#: includes/admin/views/settings-push-notifications.php:91
 msgid "Notification Button"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:106
+#: includes/admin/views/settings-push-notifications.php:98
 msgid "Push notifications button is a custom subscribe button on your site that boosts opt-in rate and lets users control when to subscribe or unsubscribe."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:111
+#: includes/admin/views/settings-push-notifications.php:103
 msgid "Adds a floating notification subscription button with bell icon."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:127
-#: includes/admin/views/settings-ui-components.php:1052
+#: includes/admin/views/settings-push-notifications.php:119
+#: includes/admin/views/settings-ui-components.php:1008
 msgid "Button Position"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:134
+#: includes/admin/views/settings-push-notifications.php:126
 msgid "Select position of your push notifications button on your website."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:139
-#: includes/admin/views/settings-ui-components.php:1064
+#: includes/admin/views/settings-push-notifications.php:131
+#: includes/admin/views/settings-ui-components.php:1020
 msgid "Select Button Position"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:141
-#: includes/admin/views/settings-ui-components.php:1066
+#: includes/admin/views/settings-push-notifications.php:133
+#: includes/admin/views/settings-ui-components.php:1022
 msgid "Bottom Right"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:142
-#: includes/admin/views/settings-ui-components.php:1067
+#: includes/admin/views/settings-push-notifications.php:134
+#: includes/admin/views/settings-ui-components.php:1023
 msgid "Bottom Left"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:143
-#: includes/admin/views/settings-ui-components.php:1068
+#: includes/admin/views/settings-push-notifications.php:135
+#: includes/admin/views/settings-ui-components.php:1024
 msgid "Top Right"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:144
-#: includes/admin/views/settings-ui-components.php:1069
+#: includes/admin/views/settings-push-notifications.php:136
+#: includes/admin/views/settings-ui-components.php:1025
 msgid "Top Left"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:149
+#: includes/admin/views/settings-push-notifications.php:141
 msgid "Button Behavior"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:156
+#: includes/admin/views/settings-push-notifications.php:148
 msgid "Select behavior of your push notifications button after users subscribe for push notifications."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:161
+#: includes/admin/views/settings-push-notifications.php:153
 msgid "Select Button Behavior"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:168
+#: includes/admin/views/settings-push-notifications.php:160
 msgid "Keep shown after user subscribes for notifications, allowing them to unsubscribe by clicking on the button again."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:169
+#: includes/admin/views/settings-push-notifications.php:161
 msgid "Keep Shown After Subscription"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:174
+#: includes/admin/views/settings-push-notifications.php:166
 msgid "Hide after user subscribes for notifications. Users will still be able to unsubscribe from browser settings."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:175
+#: includes/admin/views/settings-push-notifications.php:167
 msgid "Hide After Subscription"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:182
-#: includes/admin/views/settings-ui-components.php:62
+#: includes/admin/views/settings-push-notifications.php:174
+#: includes/admin/views/settings-ui-components.php:55
 msgid "Logged In Users Only"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:189
+#: includes/admin/views/settings-push-notifications.php:181
 msgid "This option restricts the visibility of subscription controls to logged in users only. This is particularly useful for membership sites or platforms where notifications are relevant only to authenticated users."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:196
+#: includes/admin/views/settings-push-notifications.php:188
 msgid "Show subscription controls for logged in users only."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:212
+#: includes/admin/views/settings-push-notifications.php:198
 msgid "Automated Notifications"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:215
+#: includes/admin/views/settings-push-notifications.php:201
 msgid "Automation sends predefined push notifications automatically on events like new post publishing to re-engage users and boost conversion."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:225
+#: includes/admin/views/settings-push-notifications.php:209
 msgid "Welcome Notification"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:232
+#: includes/admin/views/settings-push-notifications.php:216
 msgid "Sends automatic notification to subscribers as soon as they subscribe and welcomes them with a warm message."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:237
+#: includes/admin/views/settings-push-notifications.php:221
 msgid "Sends welcome notification to subscribers as soon as they subscribe."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:252
+#: includes/admin/views/settings-push-notifications.php:236
 msgid "New Content"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:259
+#: includes/admin/views/settings-push-notifications.php:243
 msgid "Sends automatic notification to website users when new content is published. Notification will include content title, text and featured image."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:264
+#: includes/admin/views/settings-push-notifications.php:248
 msgid "Sends notification to users when new content is published."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:283
+#: includes/admin/views/settings-push-notifications.php:267
 msgid "Post Types"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:290
+#: includes/admin/views/settings-push-notifications.php:274
 msgid "Select supported post types for new content published notification."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:295
+#: includes/admin/views/settings-push-notifications.php:279
 msgid "Select Post Types"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:311
+#: includes/admin/views/settings-push-notifications.php:295
 msgid "New Comment"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:318
+#: includes/admin/views/settings-push-notifications.php:302
 msgid "Sends automatic notification to users when a new comment or reply is posted where they have commented. Note that it will only work if you have enabled native WordPress comments on posts."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:323
+#: includes/admin/views/settings-push-notifications.php:307
 msgid "Notifies users of new comments or replies on threads they've participated in."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:342
+#: includes/admin/views/settings-push-notifications.php:326
 msgid "WooCommerce Price Drop"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:349
+#: includes/admin/views/settings-push-notifications.php:333
 msgid "Sends automatic notification to website users when the product price drops. Notification will include product title and featured image."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:354
+#: includes/admin/views/settings-push-notifications.php:338
 msgid "Sends notification to users when the product price drops."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:371
+#: includes/admin/views/settings-push-notifications.php:355
 msgid "WooCommerce Sale Price"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:378
+#: includes/admin/views/settings-push-notifications.php:362
 msgid "Sends automatic notification to website users when the sale price is added to the product. Notification will include product title and featured image."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:383
+#: includes/admin/views/settings-push-notifications.php:367
 msgid "Sends notification to users when sale price is added to product."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:400
+#: includes/admin/views/settings-push-notifications.php:384
 msgid "WooCommerce Back In Stock"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:407
+#: includes/admin/views/settings-push-notifications.php:391
 msgid "Sends automatic notification to website users when the product is back in stock. Notification will include product title and featured image."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:412
+#: includes/admin/views/settings-push-notifications.php:396
 msgid "Sends notification to users when product is back in stock."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:429
+#: includes/admin/views/settings-push-notifications.php:413
 msgid "WooCommerce Order Status Update"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:436
+#: includes/admin/views/settings-push-notifications.php:420
 msgid "Sends automatic notification to website users when the order status is updated. Notification will include what status change details."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:441
+#: includes/admin/views/settings-push-notifications.php:425
 msgid "Sends notification to users when the order status is updated."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:458
+#: includes/admin/views/settings-push-notifications.php:442
 msgid "WooCommerce New Order"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:465
+#: includes/admin/views/settings-push-notifications.php:449
 msgid "Sends automatic notification to admins when new order is placed. Notification will include order details."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:470
+#: includes/admin/views/settings-push-notifications.php:454
 msgid "Sends notification to admins when new order is placed."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:487
+#: includes/admin/views/settings-push-notifications.php:471
 msgid "WooCommerce Low Stock"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:494
+#: includes/admin/views/settings-push-notifications.php:478
 msgid "Sends automatic notification to admins when a product is low in stock. Notification will include product details."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:499
+#: includes/admin/views/settings-push-notifications.php:483
 msgid "Sends notification to admins when a product is low in stock."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:518
+#: includes/admin/views/settings-push-notifications.php:502
 msgid "BuddyPress Member Mention"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:525
+#: includes/admin/views/settings-push-notifications.php:509
 msgid "Sends automatic notification to users when a member mentions someone in an update @username."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:530
+#: includes/admin/views/settings-push-notifications.php:514
 msgid "Sends notification to users when they are mentioned by a member."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:547
+#: includes/admin/views/settings-push-notifications.php:531
 msgid "BuddyPress Member Reply"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:554
+#: includes/admin/views/settings-push-notifications.php:538
 msgid "Sends automatic notification to users when a member replies to an update or comment."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:559
+#: includes/admin/views/settings-push-notifications.php:543
 msgid "Sends notification to users when a member replies."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:576
+#: includes/admin/views/settings-push-notifications.php:560
 msgid "BuddyPress New Message"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:583
+#: includes/admin/views/settings-push-notifications.php:567
 msgid "Sends automatic notification to users when a new message is received in their DMs."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:588
+#: includes/admin/views/settings-push-notifications.php:572
 msgid "Sends notification to users when a new message is received."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:605
+#: includes/admin/views/settings-push-notifications.php:589
 msgid "BuddyPress Friend Request"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:612
+#: includes/admin/views/settings-push-notifications.php:596
 msgid "Sends automatic notification to users when a new friend request is received."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:617
+#: includes/admin/views/settings-push-notifications.php:601
 msgid "Sends notification to users when a new friend request is received."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:634
+#: includes/admin/views/settings-push-notifications.php:618
 msgid "BuddyPress Friend Accepted"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:641
+#: includes/admin/views/settings-push-notifications.php:625
 msgid "Sends automatic notification to users when the friend request is accepted."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:646
+#: includes/admin/views/settings-push-notifications.php:630
 msgid "Sends notification to users when the friend request is accepted."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:665
+#: includes/admin/views/settings-push-notifications.php:649
 msgid "FluentCommunity New Post"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:672
+#: includes/admin/views/settings-push-notifications.php:656
 msgid "Sends automatic notification to space members when a new post is created."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:677
+#: includes/admin/views/settings-push-notifications.php:661
 msgid "Sends notification to space members when a new post is created."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:694
+#: includes/admin/views/settings-push-notifications.php:678
 msgid "FluentCommunity New Comment"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:701
+#: includes/admin/views/settings-push-notifications.php:685
 msgid "Sends automatic notification to space members when a new comment is added on a post."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:706
+#: includes/admin/views/settings-push-notifications.php:690
 msgid "Sends notification to space members when a new comment is posted."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:741
+#: includes/admin/views/settings-push-notifications.php:709
 msgid "Server Configuration"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:744
+#: includes/admin/views/settings-push-notifications.php:712
 msgid "Configure your self-hosted notifications service to optimize performance and manage server resources."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:752
+#: includes/admin/views/settings-push-notifications.php:718
 msgid "Time To Live (TTL)"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:759
+#: includes/admin/views/settings-push-notifications.php:725
 msgid "Time To Live (TTL, in seconds) is how long a push message is retained by the push service (eg. Mozilla) in case the user's browser is not yet accessible (eg. is not connected). You may want to use a very long time for important notifications. The default TTL is 4 weeks. However, if you send multiple nonessential notifications, set a TTL of 0: the push notification will be delivered only if the user is currently connected. In other cases, you should use a minimum of one day if your users have multiple time zones, and if they don't several hours will suffice."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:763
+#: includes/admin/views/settings-push-notifications.php:729
 msgid "Enter Time To Live"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:767
+#: includes/admin/views/settings-push-notifications.php:733
 msgid "Batch Size"
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:774
+#: includes/admin/views/settings-push-notifications.php:740
 msgid "If you send a lot of notifications at a time, you may get memory overflows. In order to fix this, Progressify sends notifications in batches. The default size is 1000. Depending on your server configuration (memory), you may want to decrease this number. Higher values require a longer script execution time."
 msgstr ""
 
-#: includes/admin/views/settings-push-notifications.php:778
+#: includes/admin/views/settings-push-notifications.php:744
 msgid "Enter Batch Size"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:18
-#: includes/admin/views/settings-web-app-manifest.php:223
+#: includes/admin/views/settings-ui-components.php:13
+#: includes/admin/views/settings-web-app-manifest.php:212
 msgid "Navigation"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:21
+#: includes/admin/views/settings-ui-components.php:16
 msgid "Navigation features improve how users move through your site, making it easier to access key pages and understand their current location."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:32
+#: includes/admin/views/settings-ui-components.php:25
 msgid "Navigation Tab Bar"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:39
+#: includes/admin/views/settings-ui-components.php:32
 msgid "Navigation tab bar gives an app-like feel by adding a bottom tabbed menu on your web app when viewed on mobile devices."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:44
+#: includes/admin/views/settings-ui-components.php:37
 msgid "Add sticky navigation tab bar with navigation items."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:69
+#: includes/admin/views/settings-ui-components.php:62
 msgid "This option restricts the visibility of the navigation tab bar to logged in users only. This is particularly useful for membership sites or platforms where navigation options are relevant only to authenticated users."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:76
+#: includes/admin/views/settings-ui-components.php:69
 msgid "Show navigation tab bar for logged in users only."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:82
+#: includes/admin/views/settings-ui-components.php:75
 msgid "Navigation Items"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:89
+#: includes/admin/views/settings-ui-components.php:82
 msgid "Add items to the navigation tab bar by selecting the icon, label and the page."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:98
-#: includes/admin/views/settings-ui-components.php:546
-#: includes/admin/views/settings-web-app-manifest.php:88
+#: includes/admin/views/settings-ui-components.php:91
+#: includes/admin/views/settings-ui-components.php:539
+#: includes/admin/views/settings-web-app-manifest.php:77
 msgid "Icon"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:512
-#: includes/admin/views/settings-ui-components.php:551
+#: includes/admin/views/settings-ui-components.php:505
+#: includes/admin/views/settings-ui-components.php:544
 msgid "Enter Label"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:538
-#: includes/admin/views/settings-ui-components.php:572
+#: includes/admin/views/settings-ui-components.php:531
+#: includes/admin/views/settings-ui-components.php:565
 msgid "Add Navigation Item"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:583
+#: includes/admin/views/settings-ui-components.php:576
 msgid "Swipe Navigation"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:590
+#: includes/admin/views/settings-ui-components.php:583
 msgid "Swipe navigation feature adds a swipe gesture for navigating between pages. Swiping left or right will navigate to the previous or next page."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:594
+#: includes/admin/views/settings-ui-components.php:587
 msgid "Swipe-based navigation to go to the previous or next page."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:607
+#: includes/admin/views/settings-ui-components.php:600
 msgid "Scroll Progress Bar"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:614
+#: includes/admin/views/settings-ui-components.php:607
 msgid "Scroll Progress Bar feature creates a progress bar on top of the page that indicates the scroll progress percentage of the page."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:619
+#: includes/admin/views/settings-ui-components.php:612
 msgid "Displays a top bar indicating the scroll progress of the page."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:641
+#: includes/admin/views/settings-ui-components.php:628
 msgid "Visual Modes"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:644
+#: includes/admin/views/settings-ui-components.php:631
 msgid "Visual mode features adjust the appearance of your site to improve readability, comfort, and usability across different conditions."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:655
+#: includes/admin/views/settings-ui-components.php:640
 msgid "Dark Mode"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:662
+#: includes/admin/views/settings-ui-components.php:647
 msgid "Dark mode adds a switch to your website, allowing users to toggle to a dark version. It can also auto-enable if the user's device is set to Dark Mode or has a low battery, helping save energy."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:667
+#: includes/admin/views/settings-ui-components.php:652
 msgid "Add a toggle to switch between light and dark themes."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:685
+#: includes/admin/views/settings-ui-components.php:670
 msgid "Switch Button Type"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:692
+#: includes/admin/views/settings-ui-components.php:677
 msgid "Select type of your dark mode switch button."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:697
+#: includes/admin/views/settings-ui-components.php:682
 msgid "Select Switch Button Type"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:700
+#: includes/admin/views/settings-ui-components.php:685
 msgid "Menu Switch"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:701
+#: includes/admin/views/settings-ui-components.php:686
 msgid "Floating Button"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:707
+#: includes/admin/views/settings-ui-components.php:692
 msgid "OS Aware Dark Mode"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:714
+#: includes/admin/views/settings-ui-components.php:699
 msgid "OS aware dark mode automatically switches your website to a dark mode if your user's device OS theme preference is set to Dark in display settings."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:723
+#: includes/admin/views/settings-ui-components.php:708
 msgid "Auto-enable Dark Mode if the user's device is set to Dark Mode."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:729
+#: includes/admin/views/settings-ui-components.php:714
 msgid "Battery Low Dark Mode"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:736
+#: includes/admin/views/settings-ui-components.php:721
 msgid "Battery low dark mode automatically switches your website to a dark mode if your user's device battery level is less than 10%, thus saving their battery from draining fast."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:745
+#: includes/admin/views/settings-ui-components.php:730
 msgid "Auto-enable Dark Mode if your user's device battery level is low."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:755
+#: includes/admin/views/settings-ui-components.php:740
 msgid "Inactive Blur"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:762
+#: includes/admin/views/settings-ui-components.php:747
 msgid "Inactive Blur feature blurs the website when it's not focused, so when the user switches to another tab in browser or will minimize your website as a background task your website will be blurred."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:767
+#: includes/admin/views/settings-ui-components.php:752
 msgid "Blurs the website preview when it's not focused."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:791
+#: includes/admin/views/settings-ui-components.php:768
 msgid "Refresh Interactions"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:794
+#: includes/admin/views/settings-ui-components.php:771
 msgid "Refresh interaction features allow users to reload content using natural gestures, creating a smoother mobile experience."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:805
+#: includes/admin/views/settings-ui-components.php:780
 msgid "Pull Down Refresh"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:812
+#: includes/admin/views/settings-ui-components.php:787
 msgid "Pull down refresh touchscreen gesture allows your users to drag the screen and then release it, as a signal to the application to refresh contents of your web app."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:817
+#: includes/admin/views/settings-ui-components.php:792
 msgid "Refreshes page when pulling down from top on touchscreen devices."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:834
+#: includes/admin/views/settings-ui-components.php:809
 msgid "Shake Refresh"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:841
+#: includes/admin/views/settings-ui-components.php:816
 msgid "Shake refresh gesture brings amazing UX experience to your users by simply shaking phone as a signal to your web application to refresh the contents of the screen."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:846
+#: includes/admin/views/settings-ui-components.php:821
 msgid "Refreshes page when the device is shaken."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:870
+#: includes/admin/views/settings-ui-components.php:839
 msgid "System Feedback"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:873
+#: includes/admin/views/settings-ui-components.php:842
 msgid "System feedback features provide visual cues that show loading states and responses to user actions without disrupting the experience."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:883
+#: includes/admin/views/settings-ui-components.php:850
 msgid "Page Loader"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:890
+#: includes/admin/views/settings-ui-components.php:857
 msgid "Page Loader feature gives you ability to show a nice page loader animation between page loadings. Page Loader appears at the start of page load and disappears after it is fully loaded."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:895
+#: includes/admin/views/settings-ui-components.php:862
 msgid "Shows a page loader animation during page loads."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:911
+#: includes/admin/views/settings-ui-components.php:878
 msgid "Page Loader Type"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:918
+#: includes/admin/views/settings-ui-components.php:885
 msgid "Select the type of page loader you want on your website."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:923
+#: includes/admin/views/settings-ui-components.php:890
 msgid "Select Page Loader Type"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:930
+#: includes/admin/views/settings-ui-components.php:897
 msgid "Your PWA icon (your website logo) bounces in the middle of the screen, providing a simple and recognizable loading animation."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:931
+#: includes/admin/views/settings-ui-components.php:898
 msgid "Default"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:936
+#: includes/admin/views/settings-ui-components.php:903
 msgid "Shows a skeleton loading screen, providing a placeholder layout that mimics the structure of the content being loaded, enhancing perceived performance."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:937
+#: includes/admin/views/settings-ui-components.php:904
 msgid "Skeleton"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:942
+#: includes/admin/views/settings-ui-components.php:909
 msgid "Displays spinning circles as the loading animation, indicating that the page is loading with a familiar, straightforward visual."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:943
+#: includes/admin/views/settings-ui-components.php:910
 msgid "Spinner"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:948
+#: includes/admin/views/settings-ui-components.php:915
 msgid "Features a flying man icon moving across a yellow background, offering a fun and playful loading experience that entertains users while they wait."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:949
+#: includes/admin/views/settings-ui-components.php:916
 msgid "Redirect"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:954
+#: includes/admin/views/settings-ui-components.php:921
 msgid "Displays the loading percentage and a progress bar, giving users a clear and precise indication of the page loading progress."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:955
+#: includes/admin/views/settings-ui-components.php:922
 msgid "Percent"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:960
+#: includes/admin/views/settings-ui-components.php:927
 msgid "Smooth transition with fade in and fade out effects, creating a seamless and visually appealing loading experience."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:961
+#: includes/admin/views/settings-ui-components.php:928
 msgid "Fade"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:971
+#: includes/admin/views/settings-ui-components.php:938
 msgid "Toast Messages"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:978
+#: includes/admin/views/settings-ui-components.php:945
 msgid "Toast messages provide simple feedback about an operation in a small popup. It only fills the amount of space required for the message and the current activity remains visible and interactive. Toasts automatically disappear after a timeout."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:983
+#: includes/admin/views/settings-ui-components.php:950
 msgid "Shows brief feedback in a small popup that automatically disappears after a timeout."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1010
+#: includes/admin/views/settings-ui-components.php:968
 msgid "User Actions"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1013
+#: includes/admin/views/settings-ui-components.php:971
 msgid "User action features add quick ways for users to interact with content, such as sharing or triggering common actions."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1023
+#: includes/admin/views/settings-ui-components.php:979
 msgid "Share Button"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1030
+#: includes/admin/views/settings-ui-components.php:986
 msgid "Share Button feature enables a floating button that uses the Web Share API, allowing users to share your content through their device's native sharing options."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1035
+#: includes/admin/views/settings-ui-components.php:991
 msgid "Shows a floating share button using the Web Share API."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1059
+#: includes/admin/views/settings-ui-components.php:1015
 msgid "Select position of your share button on your website."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1086
+#: includes/admin/views/settings-ui-components.php:1036
 msgid "PWA Custom CSS and JS"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1089
+#: includes/admin/views/settings-ui-components.php:1039
 msgid "PWA Custom CSS and JS let you apply styles and scripts only in PWA mode. These changes won't affect the site when viewed in a regular browser."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1098
+#: includes/admin/views/settings-ui-components.php:1046
 msgid "PWA Custom CSS"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1105
+#: includes/admin/views/settings-ui-components.php:1053
 msgid "Apply custom stylings (CSS) to your PWA."
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1116
+#: includes/admin/views/settings-ui-components.php:1064
 msgid "PWA Custom JS"
 msgstr ""
 
-#: includes/admin/views/settings-ui-components.php:1123
+#: includes/admin/views/settings-ui-components.php:1071
 msgid "Apply custom scriptings (JS) to your PWA."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:22
+#: includes/admin/views/settings-web-app-manifest.php:13
 msgid "App Identity"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:25
+#: includes/admin/views/settings-web-app-manifest.php:16
 msgid "Set your app's core identifiers including its name, short name, icon, description, and categories that represent it across devices and platforms."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:37
+#: includes/admin/views/settings-web-app-manifest.php:26
 msgid "Dynamic Manifest"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:44
+#: includes/admin/views/settings-web-app-manifest.php:33
 msgid "The Dynamic Manifest option makes each page individually installable by automatically pulling app details (name, description, URL, screenshots, and more) from the current page. This only applies to individual pages - homepage values come from settings below. Most users should keep this disabled unless they specifically need different app identities per page."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:49
+#: includes/admin/views/settings-web-app-manifest.php:38
 msgid "Makes each page individually installable by pulling app details from the current page."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:64
-#: includes/admin/views/settings-web-app-manifest.php:686
+#: includes/admin/views/settings-web-app-manifest.php:53
+#: includes/admin/views/settings-web-app-manifest.php:634
 msgid "App Icon"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:71
+#: includes/admin/views/settings-web-app-manifest.php:60
 msgid "Upload an icon representing your app, used for home screen and app listings. Ideally your web app icon should be the logo of your website."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:105
+#: includes/admin/views/settings-web-app-manifest.php:94
 msgid "App Screenshots"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:112
+#: includes/admin/views/settings-web-app-manifest.php:101
 msgid "Upload screenshots of your app to showcase its features and user interface in app stores. By default, we auto-generate one mobile and one desktop version screenshot of your homepage, but you can add up to 5 screenshots of different screens and sizes."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:128
+#: includes/admin/views/settings-web-app-manifest.php:117
 msgid "Drop your screenshots here or"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:131
+#: includes/admin/views/settings-web-app-manifest.php:120
 msgid "browse"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:135
+#: includes/admin/views/settings-web-app-manifest.php:124
 msgid "Select up to 5 screenshots."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:143
+#: includes/admin/views/settings-web-app-manifest.php:132
 msgid "App Name"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:150
+#: includes/admin/views/settings-web-app-manifest.php:139
 msgid "Specify the full name of your web application, typically matching your business or service name."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:154
+#: includes/admin/views/settings-web-app-manifest.php:143
 msgid "Enter App Name"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:159
+#: includes/admin/views/settings-web-app-manifest.php:148
 msgid "Short Name"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:166
+#: includes/admin/views/settings-web-app-manifest.php:155
 msgid "Provide a brief version (up to 30 characters) of your app’s name for display on home screens and dashboards."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:170
+#: includes/admin/views/settings-web-app-manifest.php:159
 msgid "Enter Short Name"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:175
+#: includes/admin/views/settings-web-app-manifest.php:164
 msgid "Description"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:182
+#: includes/admin/views/settings-web-app-manifest.php:171
 msgid "Enter a concise summary of your app's purpose and main features."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:186
+#: includes/admin/views/settings-web-app-manifest.php:175
 msgid "Enter Description"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:192
+#: includes/admin/views/settings-web-app-manifest.php:181
 msgid "Categories"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:199
+#: includes/admin/views/settings-web-app-manifest.php:188
 msgid "The categories describe the expected application categories to which the web application belongs. It's used as a hint to catalogs or store listing web applications. We recommend not to choose more than 3 categories."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:204
+#: includes/admin/views/settings-web-app-manifest.php:193
 msgid "Select Categories"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:208
+#: includes/admin/views/settings-web-app-manifest.php:197
 msgid "Books"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:209
+#: includes/admin/views/settings-web-app-manifest.php:198
 msgid "Business"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:210
+#: includes/admin/views/settings-web-app-manifest.php:199
 msgid "Education"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:211
+#: includes/admin/views/settings-web-app-manifest.php:200
 msgid "Entertainment"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:212
+#: includes/admin/views/settings-web-app-manifest.php:201
 msgid "Finance"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:213
+#: includes/admin/views/settings-web-app-manifest.php:202
 msgid "Fitness"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:214
+#: includes/admin/views/settings-web-app-manifest.php:203
 msgid "Food"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:215
+#: includes/admin/views/settings-web-app-manifest.php:204
 msgid "Games"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:216
+#: includes/admin/views/settings-web-app-manifest.php:205
 msgid "Government"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:217
+#: includes/admin/views/settings-web-app-manifest.php:206
 msgid "Health"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:218
+#: includes/admin/views/settings-web-app-manifest.php:207
 msgid "Kids"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:219
+#: includes/admin/views/settings-web-app-manifest.php:208
 msgid "Lifestyle"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:220
+#: includes/admin/views/settings-web-app-manifest.php:209
 msgid "Magazines"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:221
+#: includes/admin/views/settings-web-app-manifest.php:210
 msgid "Medical"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:222
+#: includes/admin/views/settings-web-app-manifest.php:211
 msgid "Music"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:224
+#: includes/admin/views/settings-web-app-manifest.php:213
 msgid "News"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:225
+#: includes/admin/views/settings-web-app-manifest.php:214
 msgid "Personalization"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:226
+#: includes/admin/views/settings-web-app-manifest.php:215
 msgid "Photo"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:227
+#: includes/admin/views/settings-web-app-manifest.php:216
 msgid "Politics"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:228
+#: includes/admin/views/settings-web-app-manifest.php:217
 msgid "Productivity"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:229
+#: includes/admin/views/settings-web-app-manifest.php:218
 msgid "Security"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:230
+#: includes/admin/views/settings-web-app-manifest.php:219
 msgid "Shopping"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:231
+#: includes/admin/views/settings-web-app-manifest.php:220
 msgid "Social"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:232
+#: includes/admin/views/settings-web-app-manifest.php:221
 msgid "Sports"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:233
+#: includes/admin/views/settings-web-app-manifest.php:222
 msgid "Travel"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:234
+#: includes/admin/views/settings-web-app-manifest.php:223
 msgid "Utilities"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:235
+#: includes/admin/views/settings-web-app-manifest.php:224
 msgid "Weather"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:261
+#: includes/admin/views/settings-web-app-manifest.php:234
 msgid "Display Settings"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:264
+#: includes/admin/views/settings-web-app-manifest.php:237
 msgid "Adjust how your app looks and functions on user screens by setting the startup page, display layout, and screen orientation."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:273
+#: includes/admin/views/settings-web-app-manifest.php:244
 msgid "Start Page Path"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:280
+#: includes/admin/views/settings-web-app-manifest.php:251
 msgid "Set the initial page path that loads when your app is launched from the home screen. In normal cases it should be your homepage, so just a slash - /."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:292
+#: includes/admin/views/settings-web-app-manifest.php:263
 msgid "Display Mode"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:299
+#: includes/admin/views/settings-web-app-manifest.php:270
 msgid "Choose how your app displays. We recommend choosing \"Standalone\", as it provides a native app feeling."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:304
+#: includes/admin/views/settings-web-app-manifest.php:275
 msgid "Select Display Mode"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:311
+#: includes/admin/views/settings-web-app-manifest.php:282
 msgid "Opens in a separate window for a native app experience."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:312
+#: includes/admin/views/settings-web-app-manifest.php:283
 msgid "Standalone"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:317
+#: includes/admin/views/settings-web-app-manifest.php:288
 msgid "Expands to cover the entire screen, hiding browser UI."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:318
+#: includes/admin/views/settings-web-app-manifest.php:289
 msgid "Fullscreen"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:323
+#: includes/admin/views/settings-web-app-manifest.php:294
 msgid "Displays with minimal browser UI for a cleaner interface."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:324
+#: includes/admin/views/settings-web-app-manifest.php:295
 msgid "Minimal UI"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:330
+#: includes/admin/views/settings-web-app-manifest.php:301
 msgid "Orientation"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:337
+#: includes/admin/views/settings-web-app-manifest.php:308
 msgid "Select the preferred screen orientation. We recommend choosing \"Portrait\", as it provides a more native app feeling."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:342
+#: includes/admin/views/settings-web-app-manifest.php:313
 msgid "Select Orientation"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:349
+#: includes/admin/views/settings-web-app-manifest.php:320
 msgid "The app displays in portrait mode, with the screen height greater than the width."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:350
+#: includes/admin/views/settings-web-app-manifest.php:321
 msgid "Portrait"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:355
+#: includes/admin/views/settings-web-app-manifest.php:326
 msgid "The app displays in landscape mode, with the screen width greater than the height."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:356
+#: includes/admin/views/settings-web-app-manifest.php:327
 msgid "Landscape"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:361
+#: includes/admin/views/settings-web-app-manifest.php:332
 msgid "The app displays in both portrait and landscape modes."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:362
+#: includes/admin/views/settings-web-app-manifest.php:333
 msgid "Both"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:371
+#: includes/admin/views/settings-web-app-manifest.php:342
 msgid "Orientation Lock"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:378
+#: includes/admin/views/settings-web-app-manifest.php:349
 msgid "Lock the orientation of your app to prevent users from rotating their device."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:383
+#: includes/admin/views/settings-web-app-manifest.php:354
 msgid "Lock the orientation of your website to prevent users from rotating the contents."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:410
+#: includes/admin/views/settings-web-app-manifest.php:372
 msgid "Appearance"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:413
+#: includes/admin/views/settings-web-app-manifest.php:375
 msgid "Change your app's visual elements like theme and background colors to improve the interface and match your branding."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:423
+#: includes/admin/views/settings-web-app-manifest.php:383
 msgid "iOS Status Bar Style"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:430
+#: includes/admin/views/settings-web-app-manifest.php:390
 msgid "Specify the style of the status bar for your app on iOS devices."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:435
+#: includes/admin/views/settings-web-app-manifest.php:395
 msgid "Select iOS Status Bar Style"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:438
+#: includes/admin/views/settings-web-app-manifest.php:398
 msgid "White bar with black text"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:439
+#: includes/admin/views/settings-web-app-manifest.php:399
 msgid "Black bar with white text"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:440
+#: includes/admin/views/settings-web-app-manifest.php:400
 msgid "Transparent bar with white text"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:447
-#: includes/admin/views/settings-web-app-manifest.php:458
+#: includes/admin/views/settings-web-app-manifest.php:407
+#: includes/admin/views/settings-web-app-manifest.php:418
 msgid "Theme Color"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:454
+#: includes/admin/views/settings-web-app-manifest.php:414
 msgid "Define the primary color theme for the browser's toolbar and app's header. It should be the same as the main color palette of your website."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:463
-#: includes/admin/views/settings-web-app-manifest.php:474
+#: includes/admin/views/settings-web-app-manifest.php:423
+#: includes/admin/views/settings-web-app-manifest.php:434
 msgid "Background Color"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:470
+#: includes/admin/views/settings-web-app-manifest.php:430
 msgid "Choose a background color that displays during app startup and loading. It should be the same as the background color of your website."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:492
+#: includes/admin/views/settings-web-app-manifest.php:442
 msgid "Advanced Features"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:495
+#: includes/admin/views/settings-web-app-manifest.php:445
 msgid "Add advanced features to your app such as age ratings, related apps, and customizable shortcuts to different functions."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:505
+#: includes/admin/views/settings-web-app-manifest.php:453
 msgid "IARC Rating ID"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:512
+#: includes/admin/views/settings-web-app-manifest.php:460
 msgid "International Age Rating Coalition (IARC) certification number, which helps classify your appropriate age group for your app."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:516
+#: includes/admin/views/settings-web-app-manifest.php:464
 msgid "Enter IARC Rating ID"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:524
+#: includes/admin/views/settings-web-app-manifest.php:472
 msgid "Related Applications"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:531
+#: includes/admin/views/settings-web-app-manifest.php:479
 msgid "Related application option gives you the ability to list your native applications related to your web app, for cross-promotion or additional functionality. So if you will relate your native application to your PWA, the browser will prompt the user with your native app instead of the PWA web app. If you don't have a native application for your web app, you can request them by clicking the \"Generate Mobile Apps\" button on the header or navigation menu."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:540
-#: includes/admin/views/settings-web-app-manifest.php:583
+#: includes/admin/views/settings-web-app-manifest.php:488
+#: includes/admin/views/settings-web-app-manifest.php:531
 msgid "Select Platform"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:542
+#: includes/admin/views/settings-web-app-manifest.php:490
 msgid "Android"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:545
+#: includes/admin/views/settings-web-app-manifest.php:493
 msgid "iOS"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:548
+#: includes/admin/views/settings-web-app-manifest.php:496
 msgid "Windows"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:553
-#: includes/admin/views/settings-web-app-manifest.php:586
+#: includes/admin/views/settings-web-app-manifest.php:501
+#: includes/admin/views/settings-web-app-manifest.php:534
 msgid "Enter App ID"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:576
-#: includes/admin/views/settings-web-app-manifest.php:604
+#: includes/admin/views/settings-web-app-manifest.php:524
+#: includes/admin/views/settings-web-app-manifest.php:552
 msgid "Add Related Application"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:614
+#: includes/admin/views/settings-web-app-manifest.php:562
 msgid "App Shortcuts"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:621
+#: includes/admin/views/settings-web-app-manifest.php:569
 msgid "App shortcuts help users quickly start common or recommended tasks within your web app. Easy access to those tasks from anywhere the app icon is displayed will enhance users productivity as well as increase their engagement with the web app. The app shortcuts menu is invoked by right-clicking the app icon in the taskbar (Windows) or dock (macOS) on the user's desktop, or long pressing the app's launcher icon on Android."
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:638
+#: includes/admin/views/settings-web-app-manifest.php:586
 msgid "App Shortcut Icon"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:642
-#: includes/admin/views/settings-web-app-manifest.php:690
+#: includes/admin/views/settings-web-app-manifest.php:590
+#: includes/admin/views/settings-web-app-manifest.php:638
 msgid "Enter Shortcut Name"
 msgstr ""
 
-#: includes/admin/views/settings-web-app-manifest.php:671
-#: includes/admin/views/settings-web-app-manifest.php:714
+#: includes/admin/views/settings-web-app-manifest.php:619
+#: includes/admin/views/settings-web-app-manifest.php:662
 msgid "Add App Shortcut"
 msgstr ""
 
-#: includes/admin/views/settings.php:18
+#: includes/admin/views/settings.php:19
 msgid "Web App Manifest"
 msgstr ""
 
-#: includes/admin/views/settings.php:26
+#: includes/admin/views/settings.php:27
 msgid "Installation"
 msgstr ""
 
-#: includes/admin/views/settings.php:38
+#: includes/admin/views/settings.php:39
 msgid "Offline Usage"
 msgstr ""
 
-#: includes/admin/views/settings.php:47
+#: includes/admin/views/settings.php:48
 msgid "UI Components"
 msgstr ""
 
-#: includes/admin/views/settings.php:53
+#: includes/admin/views/settings.php:54
 msgid "App Capabilities"
 msgstr ""
 
-#: includes/admin/views/settings.php:60
+#: includes/admin/views/settings.php:61
 #: assets/js/pushPrompt__premium_only.js:257
 msgid "Push Notifications"
 msgstr ""
@@ -2570,6 +2556,14 @@ msgstr ""
 
 #: includes/features/push-notifications/classes/Subscription.php:419
 msgid "Thank you for subscribing. You’ll now receive important updates from us."
+msgstr ""
+
+#: includes/helpers/Utils.php:320
+msgid "Try Pro Free"
+msgstr ""
+
+#: includes/helpers/Utils.php:320
+msgid "Upgrade to Pro"
 msgstr ""
 
 #: assets/js/darkMode__premium_only.js:381
@@ -3170,7 +3164,7 @@ msgid "Ready for more?"
 msgstr ""
 
 #: assets/_src/js/modules/tour.js:108
-msgid "Pro adds native Android and iOS app packages, detailed user analytics, notification automations and every advanced setting, plus our other Pro plugins at no extra cost."
+msgid "Pro adds native Android and iOS app packages, detailed user analytics, notification automations and every advanced setting."
 msgstr ""
 
 #: assets/_src/js/modules/tour.js:135

@@ -5,33 +5,22 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 ?>
-<form name="settingsForm" spellcheck="false" autocomplete="off" class="max-w-6xl 2xl:max-w-7xl w-full mx-auto flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl">
+<form name="settingsForm" spellcheck="false" autocomplete="off" class="w-full flex flex-col">
   <!-- Offline Cache -->
-  <fieldset id="subsectionOfflineCache" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="12" cy="5" rx="9" ry="3" />
-          <path d="M3 5V19A9 3 0 0 0 15 21.84" />
-          <path d="M21 5V8" />
-          <path d="M21 12L18 17H22L19 22" />
-          <path d="M3 12A9 3 0 0 0 14.59 14.87" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionOfflineCache" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Offline Cache', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Configure offline caching settings, including the fallback page, caching strategy, and cache expiry time, to ensure seamless offline functionality.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <!-- Custom Offline Fallback Page -->
       <div id="settingCustomOfflineFallbackPage" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
@@ -170,38 +159,20 @@ echo esc_attr( Utils::getSetting( 'offlineCacheExpirationTime' ) );
     </div>
   </fieldset>
   <!-- Offline Capabilities -->
-  <fieldset id="subsectionOfflineCapabilities" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m14.305 19.53.923-.382" />
-          <path d="m15.228 16.852-.923-.383" />
-          <path d="m16.852 15.228-.383-.923" />
-          <path d="m16.852 20.772-.383.924" />
-          <path d="m19.148 15.228.383-.923" />
-          <path d="m19.53 21.696-.382-.924" />
-          <path d="M2 7.82a15 15 0 0 1 20 0" />
-          <path d="m20.772 16.852.924-.383" />
-          <path d="m20.772 19.148.924.383" />
-          <path d="M5 11.858a10 10 0 0 1 11.5-1.785" />
-          <path d="M8.5 15.429a5 5 0 0 1 2.413-1.31" />
-          <circle cx="18" cy="18" r="3" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionOfflineCapabilities" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Offline Capabilities', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Improve your web app\'s offline use with features like offline forms and notifications to ensure a smooth experience without internet.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <!-- Offline Notification -->
       <div id="settingOfflineNotification" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );

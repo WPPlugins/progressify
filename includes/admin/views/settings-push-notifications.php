@@ -6,30 +6,22 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 ?>
-<form name="settingsForm" spellcheck="false" autocomplete="off" class="max-w-6xl 2xl:max-w-7xl w-full mx-auto flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl">
+<form name="settingsForm" spellcheck="false" autocomplete="off" class="w-full flex flex-col">
   <!-- Subscription Controls -->
-  <fieldset id="subsectionSubscriptionControls" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10.268 21a2 2 0 0 0 3.464 0" />
-          <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionSubscriptionControls" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Subscription Controls', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Controls how users are invited to enable push notifications and manage their subscription.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingPushPrompt" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -277,28 +269,20 @@ esc_html_e( 'Show subscription controls for logged in users only.', 'progressify
     </div>
   </fieldset>
   <!-- Automated Notifications -->
-  <fieldset id="subsectionAutomatedNotifications" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12.7 3H4a2 2 0 0 0-2 2v16.286a.71.71 0 0 0 1.212.502l2.202-2.202A2 2 0 0 1 6.828 19H20a2 2 0 0 0 2-2v-4.7" />
-          <circle cx="19" cy="6" r="3" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionAutomatedNotifications" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Automated Notifications', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Automation sends predefined push notifications automatically on events like new post publishing to re-engage users and boost conversion.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingPushWelcome" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
         <label for="pushAutomationWelcome" class="cursor-pointer flex gap-x-3">
           <div class="grow">
@@ -932,38 +916,20 @@ if ( Utils::isPluginActive( 'fluentcommunity' ) ) {
     </div>
   </fieldset>
   <!-- Server Configuration -->
-  <fieldset id="subsectionServerConfiguration" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m10.852 14.772-.383.923" />
-          <path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" />
-          <path d="m13.148 9.228.383-.923" />
-          <path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" />
-          <path d="m14.772 10.852.923-.383" />
-          <path d="m14.772 13.148.923.383" />
-          <path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" />
-          <path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" />
-          <path d="M6 18h.01" />
-          <path d="M6 6h.01" />
-          <path d="m9.228 10.852-.923-.383" />
-          <path d="m9.228 13.148-.923.383" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionServerConfiguration" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Server Configuration', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Configure your self-hosted notifications service to optimize performance and manage server resources.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingTimeToLive">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
           <?php 

@@ -2,8 +2,9 @@
 
 use DaftPlug\Progressify\Features\WebAppManifest\PwaAssets;
 use DaftPlug\Progressify\Helpers\Utils;
-if ( !defined( 'ABSPATH' ) ) {
-    exit;
+
+if (!defined('ABSPATH')) {
+  exit();
 }
 ?>
 
@@ -12,9 +13,7 @@ if ( !defined( 'ABSPATH' ) ) {
     <div class="relative h-full flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl" id="pwaActiveUsers">
       <div class="p-5 pb-3 flex justify-between items-center">
         <h2 class="flex items-center text-lg font-semibold text-gray-800">
-          <?php 
-esc_html_e( 'Active PWA Users', 'progressify' );
-?>
+          <?php esc_html_e('Active PWA Users', 'progressify'); ?>
           <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
             <svg class="shrink-0 size-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
@@ -22,9 +21,7 @@ esc_html_e( 'Active PWA Users', 'progressify' );
               <path d="M12 17h.01" />
             </svg>
             <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-              <?php 
-esc_attr_e( 'Number of users who installed your web app and are actively using it as PWA.', 'progressify' );
-?>
+              <?php esc_attr_e('Number of users who installed your web app and are actively using it as PWA.', 'progressify'); ?>
             </span>
           </button>
         </h2>
@@ -36,22 +33,40 @@ esc_attr_e( 'Number of users who installed your web app and are actively using i
           </h4>
           <div id="pwaInstallsChart"></div>
         </div>
-        <?php 
-?>
+        <?php if (Utils::hasActivePro()): ?>
+        <div class="mt-4 relative grid grid-cols-3 gap-3" id="browserStatsContainer">
+          <div class="p-3 border border-dashed border-gray-200 rounded-lg">
+            <div class="shrink-0 size-6 mb-4 rounded-full bg-gray-200"></div>
+            <p class="mb-1.5 text-sm text-gray-800 bg-gray-200 rounded-full h-2 w-16"></p>
+            <p class="font-semibold text-base text-gray-800">
+              0
+            </p>
+          </div>
+          <div class="p-3 border border-dashed border-gray-200 rounded-lg">
+            <div class="shrink-0 size-6 mb-4 rounded-full bg-gray-200"></div>
+            <p class="mb-1.5 text-sm text-gray-800 bg-gray-200 rounded-full h-2 w-16"></p>
+            <p class="font-semibold text-base text-gray-800">
+              0
+            </p>
+          </div>
+          <div class="p-3 border border-dashed border-gray-200 rounded-lg">
+            <div class="shrink-0 size-6 mb-4 rounded-full bg-gray-200"></div>
+            <p class="mb-1.5 text-sm text-gray-800 bg-gray-200 rounded-full h-2 w-16"></p>
+            <p class="font-semibold text-base text-gray-800">
+              0
+            </p>
+          </div>
+        </div>
+        <?php else: ?>
         <div class="mt-4 w-full flex flex-col bg-blue-50 rounded-xl p-3">
           <p class="text-wrap text-[13px] text-blue-600">
-            <?php 
-esc_html_e( 'Upgrade to Pro to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users.', 'progressify' );
-?>
+            <?php esc_html_e('Upgrade to Pro to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users.', 'progressify'); ?>
           </p>
           <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
-            <?php 
-esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
-?>
+            <?php echo esc_html(Utils::getUpgradeLabel()); ?>
           </button>
         </div>
-        <?php 
-?>
+        <?php endif; ?>
         <form name="settingsForm" spellcheck="false" autocomplete="off" class="w-full">
           <div id="settingSupportAllPlatforms" class="mt-5 relative bg-white border border-gray-200 rounded-xl py-2 px-3">
             <label for="supportAllPlatforms" class="cursor-pointer flex gap-x-3">
@@ -68,32 +83,24 @@ esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
                 </svg>
                 <div class="grow">
                   <h3 class="flex items-center text-sm text-gray-800 font-semibold">
-                    <?php 
-esc_html_e( 'Support All Platforms', 'progressify' );
-?>
+                    <?php esc_html_e('Support All Platforms', 'progressify'); ?>
                     <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
                       <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
                         <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
                       </svg>
                       <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-                        <?php 
-esc_html_e( 'The feature controls whether all platforms are supported by the PWA features. If turned off, PWA and plugin features will only apply to selected platforms.', 'progressify' );
-?>
+                        <?php esc_html_e('The feature controls whether all platforms are supported by the PWA features. If turned off, PWA and plugin features will only apply to selected platforms.', 'progressify'); ?>
                       </span>
                     </button>
                   </h3>
                   <p class="mt-0.5 text-xs text-gray-500">
-                    <?php 
-esc_html_e( 'Enable PWA and plugin features for all platforms.', 'progressify' );
-?>
+                    <?php esc_html_e('Enable PWA and plugin features for all platforms.', 'progressify'); ?>
                   </p>
                 </div>
                 <div class="flex justify-between items-center">
                   <div class="relative inline-block">
-                    <input type="checkbox" id="supportAllPlatforms" name="supportAllPlatforms" class="relative w-11 h-6 !p-px bg-gray-100 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start" <?php 
-checked( Utils::getSetting( 'supportAllPlatforms' ), 'on' );
-?>>
+                    <input type="checkbox" id="supportAllPlatforms" name="supportAllPlatforms" class="relative w-11 h-6 !p-px bg-gray-100 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start" <?php checked(Utils::getSetting('supportAllPlatforms'), 'on'); ?>>
                   </div>
                 </div>
               </div>
@@ -105,49 +112,31 @@ checked( Utils::getSetting( 'supportAllPlatforms' ), 'on' );
             }'>
               <div id="settingSupportedPlatforms">
                 <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
-                  <?php 
-esc_html_e( 'Supported Platforms', 'progressify' );
-?>
+                  <?php esc_html_e('Supported Platforms', 'progressify'); ?>
                   <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
                     <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                       <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
                       <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
                     </svg>
                     <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-                      <?php 
-esc_html_e( 'Select platform types that will support plugin features.', 'progressify' );
-?>
+                      <?php esc_html_e('Select platform types that will support plugin features.', 'progressify'); ?>
                     </span>
                   </button>
                 </label>
                 <select name="supportedPlatforms" required="true" multiple="true" data-dp-select='{
-                  "placeholder": "<?php 
-esc_html_e( 'Select Supported Platforms', 'progressify' );
-?>"
+                  "placeholder": "<?php esc_html_e('Select Supported Platforms', 'progressify'); ?>"
                 }'>
                   <option value="mobile-browsers" data-dp-select-option='{
-                    "icon": "<svg class=\"flex-shrink-0 size-4 text-gray-500 -mr-0.5\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/></svg>"}' <?php 
-selected( true, in_array( 'mobile-browsers', (array) Utils::getSetting( 'supportedPlatforms' ) ) );
-?>>
-                    <?php 
-esc_html_e( 'Mobile Browsers', 'progressify' );
-?>
+                    "icon": "<svg class=\"flex-shrink-0 size-4 text-gray-500 -mr-0.5\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/></svg>"}' <?php selected(true, in_array('mobile-browsers', (array) Utils::getSetting('supportedPlatforms'))); ?>>
+                    <?php esc_html_e('Mobile Browsers', 'progressify'); ?>
                   </option>
                   <option value="desktop-browsers" data-dp-select-option='{
-                    "icon": "<svg class=\"flex-shrink-0 size-4 text-gray-500 -mr-0.5\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"12\" x=\"3\" y=\"4\" rx=\"2\" ry=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"20\" y2=\"20\"/></svg>"}' <?php 
-selected( true, in_array( 'desktop-browsers', (array) Utils::getSetting( 'supportedPlatforms' ) ) );
-?>>
-                    <?php 
-esc_html_e( 'Desktop Browsers', 'progressify' );
-?>
+                    "icon": "<svg class=\"flex-shrink-0 size-4 text-gray-500 -mr-0.5\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"12\" x=\"3\" y=\"4\" rx=\"2\" ry=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"20\" y2=\"20\"/></svg>"}' <?php selected(true, in_array('desktop-browsers', (array) Utils::getSetting('supportedPlatforms'))); ?>>
+                    <?php esc_html_e('Desktop Browsers', 'progressify'); ?>
                   </option>
                   <option value="installed-pwas" data-dp-select-option='{
-                    "icon": "<svg class=\"flex-shrink-0 size-4 text-gray-500 -mr-0.5\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>"}' <?php 
-selected( true, in_array( 'installed-pwas', (array) Utils::getSetting( 'supportedPlatforms' ) ) );
-?>>
-                    <?php 
-esc_html_e( 'Installed PWAs', 'progressify' );
-?>
+                    "icon": "<svg class=\"flex-shrink-0 size-4 text-gray-500 -mr-0.5\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>"}' <?php selected(true, in_array('installed-pwas', (array) Utils::getSetting('supportedPlatforms'))); ?>>
+                    <?php esc_html_e('Installed PWAs', 'progressify'); ?>
                   </option>
                 </select>
               </div>
@@ -159,9 +148,7 @@ esc_html_e( 'Installed PWAs', 'progressify' );
     <div class="relative h-full flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl" id="pwaScorecard">
       <div class="p-5 pb-3 flex justify-between items-center">
         <h2 class="flex items-center text-lg font-semibold text-gray-800">
-          <?php 
-esc_html_e( 'PWA Scorecard', 'progressify' );
-?>
+          <?php esc_html_e('PWA Scorecard', 'progressify'); ?>
           <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
             <svg class="shrink-0 size-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
@@ -169,9 +156,7 @@ esc_html_e( 'PWA Scorecard', 'progressify' );
               <path d="M12 17h.01" />
             </svg>
             <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-              <?php 
-esc_attr_e( 'The scorecard shows the status and overall condition of your PWA setup. Your goal should be to resolve all action items and achieve an excellent score.', 'progressify' );
-?>
+              <?php esc_attr_e('The scorecard shows the status and overall condition of your PWA setup. Your goal should be to resolve all action items and achieve an excellent score.', 'progressify'); ?>
             </span>
           </button>
         </h2>
@@ -180,16 +165,10 @@ esc_attr_e( 'The scorecard shows the status and overall condition of your PWA se
         <div class="p-3 block border border-gray-200 rounded-xl shrink-0 group">
           <div class="flex items-start justify-between gap-x-4">
             <div class="flex items-center max-w-[70%] gap-x-2">
-              <?php 
-echo ( esc_html( Utils::getSetting( 'appIcon' ) ) ? '<img class="inline-block shrink-0 size-[55px] rounded-full border border-gray-200 shadow-sm" src="' . esc_url( PwaAssets::getPwaIconUrl( 'maskable', 180 ) ) . '?v=' . esc_attr( time() ) . '">' : '<div class="inline-block shrink-0 size-[55px] rounded-full bg-gray-200"></div>' );
-?>
+              <?php echo esc_html(Utils::getSetting('appIcon')) ? '<img class="inline-block shrink-0 size-[55px] rounded-full border border-gray-200 shadow-sm" src="' . esc_url(PwaAssets::getPwaIconUrl('maskable', 180)) . '?v=' . esc_attr(time()) . '">' : '<div class="inline-block shrink-0 size-[55px] rounded-full bg-gray-200"></div>'; ?>
               <div class="space-y-0.5">
-                <h3 class="text-base font-semibold text-gray-800 line-clamp-1 empty:bg-gray-300 empty:rounded-full empty:h-1.5 empty:w-20"><?php 
-echo esc_html( Utils::getSetting( 'appName' ) );
-?></h3>
-                <p class="text-xs font-medium text-gray-500 line-clamp-1 empty:bg-gray-200 empty:rounded-full empty:h-1 empty:w-60 empty:!mt-2.5"><?php 
-echo esc_html( Utils::getSetting( 'description' ) );
-?></p>
+                <h3 class="text-base font-semibold text-gray-800 line-clamp-1 empty:bg-gray-300 empty:rounded-full empty:h-1.5 empty:w-20"><?php echo esc_html(Utils::getSetting('appName')); ?></h3>
+                <p class="text-xs font-medium text-gray-500 line-clamp-1 empty:bg-gray-200 empty:rounded-full empty:h-1 empty:w-60 empty:!mt-2.5"><?php echo esc_html(Utils::getSetting('description')); ?></p>
               </div>
             </div>
             <div id="pwaScoreResult">
@@ -204,33 +183,25 @@ echo esc_html( Utils::getSetting( 'description' ) );
               <div class="inline-flex items-center">
                 <span class="inline-block shrink-0 size-2.5 bg-red-500 rounded-sm me-1.5"></span>
                 <span class="text-sm text-gray-800">
-                  <?php 
-esc_html_e( 'Bad', 'progressify' );
-?>
+                  <?php esc_html_e('Bad', 'progressify'); ?>
                 </span>
               </div>
               <div class="inline-flex items-center">
                 <span class="inline-block shrink-0 size-2.5 bg-orange-500 rounded-sm me-1.5"></span>
                 <span class="text-sm text-gray-800">
-                  <?php 
-esc_html_e( 'Average', 'progressify' );
-?>
+                  <?php esc_html_e('Average', 'progressify'); ?>
                 </span>
               </div>
               <div class="inline-flex items-center">
                 <span class="inline-block shrink-0 size-2.5 bg-yellow-200 rounded-sm me-1.5"></span>
                 <span class="text-sm text-gray-800">
-                  <?php 
-esc_html_e( 'Good', 'progressify' );
-?>
+                  <?php esc_html_e('Good', 'progressify'); ?>
                 </span>
               </div>
               <div class="inline-flex items-center">
                 <span class="inline-block shrink-0 size-2.5 bg-green-400 rounded-sm me-1.5"></span>
                 <span class="text-sm text-gray-800">
-                  <?php 
-esc_html_e( 'Excellent', 'progressify' );
-?>
+                  <?php esc_html_e('Excellent', 'progressify'); ?>
                 </span>
               </div>
             </div>
@@ -239,22 +210,40 @@ esc_html_e( 'Excellent', 'progressify' );
             </div>
           </div>
         </div>
-        <?php 
-?>
+        <?php if (Utils::hasActivePro()): ?>
+        <div id="pwaScoreActions">
+          <div class="relative mt-6 flex flex-col">
+            <p class="mb-2 w-20 h-2.5 bg-gray-200 rounded-full animate-pulse"></p>
+            <div class="p-1.5 flex items-center gap-x-2 text-sm font-medium text-gray-800 rounded-lg animate-pulse">
+              <div class="flex shrink-0 justify-center items-center size-7 bg-white border border-gray-200 rounded-lg">
+                <div class="rounded-full bg-gray-200 size-4"></div>
+              </div>
+              <div class="w-full h-2.5 bg-gray-200 rounded-full"></div>
+              <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </div>
+            <div class="p-1.5 flex items-center gap-x-2 text-sm font-medium text-gray-800 rounded-lg animate-pulse">
+              <div class="flex shrink-0 justify-center items-center size-7 bg-white border border-gray-200 rounded-lg">
+                <div class="rounded-full bg-gray-200 size-4"></div>
+              </div>
+              <div class="w-full h-2.5 bg-gray-200 rounded-full"></div>
+              <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <?php else: ?>
         <div class="mt-5 w-full flex flex-col bg-blue-50 rounded-xl p-3">
           <p class="text-wrap text-[13px] text-blue-600">
-            <?php 
-esc_html_e( 'Upgrade to Pro to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like.', 'progressify' );
-?>
+            <?php esc_html_e('Upgrade to Pro to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like.', 'progressify'); ?>
           </p>
           <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
-            <?php 
-esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
-?>
+            <?php echo esc_html(Utils::getUpgradeLabel()); ?>
           </button>
         </div>
-        <?php 
-?>
+        <?php endif; ?>
       </div>
     </div>
   </div>
@@ -263,14 +252,10 @@ esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
       <div class="px-5 py-4 grid gap-3 md:flex md:justify-between md:items-center border-b border-gray-200">
         <div>
           <h2 class="text-lg font-semibold text-gray-800">
-            <?php 
-esc_html_e( 'Push Notifications Subscribers', 'progressify' );
-?>
+            <?php esc_html_e('Push Notifications Subscribers', 'progressify'); ?>
           </h2>
           <p class="text-sm text-gray-600">
-            <?php 
-esc_html_e( 'List of your users who are subscribed for push notifications.', 'progressify' );
-?>
+            <?php esc_html_e('List of your users who are subscribed for push notifications.', 'progressify'); ?>
           </p>
         </div>
         <button type="button" id="send-notification-button" class="hidden w-max py-2 px-3 items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent bg-blue-600 text-white hover:bg-blue-700 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" aria-haspopup="dialog" aria-expanded="false" aria-controls="send-notification-popup" data-dp-open-overlay="#send-notification-popup">
@@ -278,9 +263,7 @@ esc_html_e( 'List of your users who are subscribed for push notifications.', 'pr
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
-          <?php 
-esc_html_e( 'Send Push Notification', 'progressify' );
-?>
+          <?php esc_html_e('Send Push Notification', 'progressify'); ?>
         </button>
       </div>
       <table class="min-w-full divide-y divide-gray-200">
@@ -289,45 +272,35 @@ esc_html_e( 'Send Push Notification', 'progressify' );
             <th scope="col" class="ps-6 py-3 text-start">
               <div class="flex items-center gap-x-2">
                 <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
-                  <?php 
-esc_html_e( 'Country', 'progressify' );
-?>
+                  <?php esc_html_e('Country', 'progressify'); ?>
                 </span>
               </div>
             </th>
             <th scope="col" class="ps-6 py-3 text-start">
               <div class="flex items-center gap-x-2">
                 <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
-                  <?php 
-esc_html_e( 'Operating System', 'progressify' );
-?>
+                  <?php esc_html_e('Operating System', 'progressify'); ?>
                 </span>
               </div>
             </th>
             <th scope="col" class="px-6 py-3 text-start">
               <div class="flex items-center gap-x-2">
                 <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
-                  <?php 
-esc_html_e( 'Browser', 'progressify' );
-?>
+                  <?php esc_html_e('Browser', 'progressify'); ?>
                 </span>
               </div>
             </th>
             <th scope="col" class="px-6 py-3 text-start">
               <div class="flex items-center gap-x-2">
                 <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
-                  <?php 
-esc_html_e( 'Date', 'progressify' );
-?>
+                  <?php esc_html_e('Date', 'progressify'); ?>
                 </span>
               </div>
             </th>
             <th scope="col" class="px-6 py-3 text-end">
               <div class="flex items-center gap-x-2">
                 <span class="text-xs font-semibold uppercase tracking-wide text-gray-800">
-                  <?php 
-esc_html_e( 'Actions', 'progressify' );
-?>
+                  <?php esc_html_e('Actions', 'progressify'); ?>
                 </span>
               </div>
             </th>
@@ -477,9 +450,7 @@ esc_html_e( 'Actions', 'progressify' );
       <div class="px-5 py-4 grid gap-3 md:flex md:justify-between md:items-center border-t border-gray-200">
         <div class="relative flex items-center gap-x-4">
           <p class="text-sm text-gray-600">
-            <?php 
-esc_html_e( 'Total:', 'progressify' );
-?>
+            <?php esc_html_e('Total:', 'progressify'); ?>
             <span class="font-semibold text-gray-800" id="totalSubscribers">0</span>
           </p>
         </div>
@@ -488,14 +459,10 @@ esc_html_e( 'Total:', 'progressify' );
             <svg class="flex-shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m15 18-6-6 6-6" />
             </svg>
-            <?php 
-esc_html_e( 'Prev', 'progressify' );
-?>
+            <?php esc_html_e('Prev', 'progressify'); ?>
           </button>
           <button type="button" class="py-1.5 px-2 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 data-[disabled=true]::opacity-50 data-[disabled=true]::pointer-events-none" id="nextButton">
-            <?php 
-esc_html_e( 'Next', 'progressify' );
-?>
+            <?php esc_html_e('Next', 'progressify'); ?>
             <svg class="flex-shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m9 18 6-6-6-6" />
             </svg>
@@ -512,9 +479,7 @@ esc_html_e( 'Next', 'progressify' );
     <div class="py-2.5 px-4 flex justify-between items-center border-b">
       <div class="flex items-center gap-x-1.5">
         <h3 id="send-notification-popup-label" class="text-base font-medium text-gray-800">
-          <?php 
-esc_html_e( 'Send Push Notification', 'progressify' );
-?>
+          <?php esc_html_e('Send Push Notification', 'progressify'); ?>
         </h3>
         <button type="button" class="group/tooltip relative cursor-help mt-0.5 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
           <svg class="shrink-0 size-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -523,9 +488,7 @@ esc_html_e( 'Send Push Notification', 'progressify' );
             <path d="M12 17h.01"></path>
           </svg>
           <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-            <?php 
-esc_html_e( 'The push notification will be sent to all of your subscribers.', 'progressify' );
-?>
+            <?php esc_html_e('The push notification will be sent to all of your subscribers.', 'progressify'); ?>
           </span>
         </button>
       </div>
@@ -537,13 +500,10 @@ esc_html_e( 'The push notification will be sent to all of your subscribers.', 'p
       </button>
     </div>
     <div class="p-4 space-y-7 overflow-x-hidden [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-gray-300">
-      <?php 
-?>
+      <?php if (!Utils::hasActivePro()): ?>
       <div class="w-full flex items-start bg-blue-50 rounded-xl p-3">
         <div class="shrink-0 relative size-14">
-          <?php 
-echo ( esc_html( Utils::getSetting( 'appIcon' ) ) ? '<img class="size-full rounded-xl shadow-sm" src="' . esc_url( PwaAssets::getPwaIconUrl( 'maskable', 180 ) ) . '">' : '<div class="size-full rounded-xl shadow-sm bg-gray-200"></div>' );
-?>
+          <?php echo esc_html(Utils::getSetting('appIcon')) ? '<img class="size-full rounded-xl shadow-sm" src="' . esc_url(PwaAssets::getPwaIconUrl('maskable', 180)) . '">' : '<div class="size-full rounded-xl shadow-sm bg-gray-200"></div>'; ?>
           <span class="flex absolute top-0 end-0 -mt-1.5 -me-1.5">
             <span class="animate-ping absolute inline-flex size-full rounded-full bg-red-400 opacity-75"></span>
             <span class="relative inline-flex items-center justify-center size-[18px] text-[11px] leading-none bg-red-500 text-white rounded-full">
@@ -553,38 +513,25 @@ echo ( esc_html( Utils::getSetting( 'appIcon' ) ) ? '<img class="size-full round
         </div>
         <div class="ms-4">
           <span class="text-wrap text-[13px] text-blue-600">
-            <?php 
-esc_html_e( 'Upgrade to Pro to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app.', 'progressify' );
-?>
+            <?php esc_html_e('Upgrade to Pro to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app.', 'progressify'); ?>
           </span>
           <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
-            <?php 
-esc_html_e( 'Upgrade to Pro 🚀', 'progressify' );
-?>
+            <?php echo esc_html(Utils::getUpgradeLabel()); ?>
           </button>
         </div>
       </div>
-      <?php 
-?>
-      <div class="<?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
-?>">
+      <?php endif; ?>
+      <div class="<?php echo !Utils::hasActivePro() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : ''; ?>">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
-          <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
-?>
-          <?php 
-esc_html_e( 'Notification Image', 'progressify' );
-?>
+          <?php echo !Utils::hasActivePro() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : ''; ?>
+          <?php esc_html_e('Notification Image', 'progressify'); ?>
           <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
             <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
               <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
               <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
             </svg>
             <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-              <?php 
-esc_html_e( 'Adds a large image to notification.', 'progressify' );
-?>
+              <?php esc_html_e('Adds a large image to notification.', 'progressify'); ?>
             </span>
           </button>
         </label>
@@ -598,20 +545,14 @@ esc_html_e( 'Adds a large image to notification.', 'progressify' );
               <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
             </svg>
             <div class="mt-1 flex flex-wrap justify-center text-sm leading-6 font-medium text-gray-800">
-              <?php 
-esc_html_e( 'Click to select an image', 'progressify' );
-?>
+              <?php esc_html_e('Click to select an image', 'progressify'); ?>
             </div>
             <p class="text-xs text-gray-400">
-              <?php 
-esc_html_e( 'Select an image to display in your notification.', 'progressify' );
-?>
+              <?php esc_html_e('Select an image to display in your notification.', 'progressify'); ?>
             </p>
           </div>
           <div class="group group-has-[[data-attachment-input]:placeholder-shown]/attachment:hidden flex relative items-center justify-center rounded-xl w-full h-40 overflow-hidden">
-            <img class="flex-shrink-0 size-full object-cover" src="" alt="<?php 
-esc_html_e( 'Notification Image', 'progressify' );
-?>" data-attachment-image />
+            <img class="flex-shrink-0 size-full object-cover" src="" alt="<?php esc_html_e('Notification Image', 'progressify'); ?>" data-attachment-image />
             <span class="opacity-0 group-hover:opacity-100 flex absolute size-full items-center justify-center bg-black/45 transition cursor-pointer" data-attachment-delete>
               <span class="size-5 inline-flex justify-center items-center gap-x-1.5 font-medium text-sm rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm hover:bg-gray-50 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none focus:outline-none focus:bg-gray-50">
                 <svg class="flex-shrink-0 size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -626,107 +567,73 @@ esc_html_e( 'Notification Image', 'progressify' );
       </div>
       <div>
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
-          <?php 
-esc_html_e( 'Notification Title', 'progressify' );
-?>
+          <?php esc_html_e('Notification Title', 'progressify'); ?>
           <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
             <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
               <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
               <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
             </svg>
             <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-              <?php 
-esc_html_e( 'Enter the title of your notification.', 'progressify' );
-?>
+              <?php esc_html_e('Enter the title of your notification.', 'progressify'); ?>
             </span>
           </button>
         </label>
-        <input name="notificationTitle" type="text" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
-esc_html_e( 'Enter Notification Title', 'progressify' );
-?>" autocomplete="off" autofocus required>
+        <input name="notificationTitle" type="text" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php esc_html_e('Enter Notification Title', 'progressify'); ?>" autocomplete="off" autofocus required>
       </div>
       <div>
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
-          <?php 
-esc_html_e( 'Notification Message', 'progressify' );
-?>
+          <?php esc_html_e('Notification Message', 'progressify'); ?>
           <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
             <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
               <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
               <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
             </svg>
             <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-              <?php 
-esc_html_e( 'Enter the message of your notification.', 'progressify' );
-?>
+              <?php esc_html_e('Enter the message of your notification.', 'progressify'); ?>
             </span>
           </button>
         </label>
-        <textarea name="notificationMessage" class="overflow-hidden resize-none py-2 px-3 block w-full min-h-24 border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none [field-sizing:content]" placeholder="<?php 
-esc_html_e( 'Enter Notification Message', 'progressify' );
-?>" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required></textarea>
+        <textarea name="notificationMessage" class="overflow-hidden resize-none py-2 px-3 block w-full min-h-24 border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none [field-sizing:content]" placeholder="<?php esc_html_e('Enter Notification Message', 'progressify'); ?>" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" required></textarea>
       </div>
       <div>
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
-          <?php 
-esc_html_e( 'Notification URL', 'progressify' );
-?>
+          <?php esc_html_e('Notification URL', 'progressify'); ?>
           <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
             <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
               <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
               <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
             </svg>
             <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-              <?php 
-esc_html_e( 'Enter the URL of your notification. Your users will be redirected to this URL after they click on your notification.', 'progressify' );
-?>
+              <?php esc_html_e('Enter the URL of your notification. Your users will be redirected to this URL after they click on your notification.', 'progressify'); ?>
             </span>
           </button>
         </label>
-        <input name="notificationUrl" type="url" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
-esc_html_e( 'Enter Notification URL', 'progressify' );
-?>" value="<?php 
-echo esc_url( Utils::getHomeUrl() );
-?>" autocomplete="off" required>
+        <input name="notificationUrl" type="url" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php esc_html_e('Enter Notification URL', 'progressify'); ?>" value="<?php echo esc_url(Utils::getHomeUrl()); ?>" autocomplete="off" required>
       </div>
-      <div class="<?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
-?>">
+      <div class="<?php echo !Utils::hasActivePro() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : ''; ?>">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
-          <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
-?>
-          <?php 
-esc_html_e( 'Action Buttons', 'progressify' );
-?>
+          <?php echo !Utils::hasActivePro() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : ''; ?>
+          <?php esc_html_e('Action Buttons', 'progressify'); ?>
           <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
             <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
               <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
               <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
             </svg>
             <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-              <?php 
-esc_html_e( 'Adds action buttons to your notification. You can add up to two action buttons per notification. However, not all browsers support action buttons, so they will only be displayed for users with compatible browsers.', 'progressify' );
-?>
+              <?php esc_html_e('Adds action buttons to your notification. You can add up to two action buttons per notification. However, not all browsers support action buttons, so they will only be displayed for users with compatible browsers.', 'progressify'); ?>
             </span>
           </button>
         </label>
         <div class="space-y-3" data-dp-copy-markup-wrapper="notificationActionButtons">
           <div class="flex gap-2" data-dp-copy-markup-target="notificationActionButton">
             <div class="flex-grow">
-              <input name="notificationActionButtons[text]" type="text" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
-esc_html_e( 'Enter Action Button Text', 'progressify' );
-?>">
+              <input name="notificationActionButtons[text]" type="text" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php esc_html_e('Enter Action Button Text', 'progressify'); ?>">
             </div>
             <div class="flex-grow">
-              <input name="notificationActionButtons[url]" type="url" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
-esc_html_e( 'Enter Action Button URL', 'progressify' );
-?>">
+              <input name="notificationActionButtons[url]" type="url" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php esc_html_e('Enter Action Button URL', 'progressify'); ?>">
             </div>
             <div class="flex-none flex items-center ml-1.5">
-              <button type="button" class="py-1 px-1 inline-flex justify-center items-center gap-x-1.5 font-medium text-sm rounded-full bg-gray-100 border border-transparent text-gray-600 hover:bg-gray-200 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none focus:outline-none focus:bg-gray-200" data-dp-copy-markup-delete="notificationActionButton" aria-label="<?php 
-esc_html_e( 'Delete Action Button', 'progressify' );
-?>">
+              <button type="button" class="py-1 px-1 inline-flex justify-center items-center gap-x-1.5 font-medium text-sm rounded-full bg-gray-100 border border-transparent text-gray-600 hover:bg-gray-200 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none focus:outline-none focus:bg-gray-200" data-dp-copy-markup-delete="notificationActionButton" aria-label="<?php esc_html_e('Delete Action Button', 'progressify'); ?>">
                 <svg class="block flex-shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 6 6 18"></path>
                   <path d="m6 6 12 12"></path>
@@ -746,40 +653,28 @@ esc_html_e( 'Delete Action Button', 'progressify' );
               <path d="M5 12h14" />
               <path d="M12 5v14" />
             </svg>
-            <?php 
-esc_html_e( 'Add Action Button', 'progressify' );
-?>
+            <?php esc_html_e('Add Action Button', 'progressify'); ?>
           </button>
         </div>
       </div>
-      <div class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
-?>">
+      <div class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php echo !Utils::hasActivePro() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : ''; ?>">
         <label for="notificationVibration" class="cursor-pointer flex gap-x-3">
           <div class="grow">
             <h3 class="flex items-center text-sm text-gray-800 font-semibold">
-              <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
-?>
-              <?php 
-esc_html_e( 'Vibration', 'progressify' );
-?>
+              <?php echo !Utils::hasActivePro() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : ''; ?>
+              <?php esc_html_e('Vibration', 'progressify'); ?>
               <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
                 <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                   <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
                   <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
                 </svg>
                 <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-                  <?php 
-esc_html_e( 'Allows notification to vibrate the user\'s device as soon as it\'s delivered. This will only work on the mobile and tablet devices as desktop devices do not have vibrations.', 'progressify' );
-?>
+                  <?php esc_html_e('Allows notification to vibrate the user\'s device as soon as it\'s delivered. This will only work on the mobile and tablet devices as desktop devices do not have vibrations.', 'progressify'); ?>
                 </span>
               </button>
             </h3>
             <p class="mt-0.5 text-xs text-gray-500">
-              <?php 
-esc_html_e( 'If enabled, your notification will vibrate the user\'s device upon delivery.', 'progressify' );
-?>
+              <?php esc_html_e('If enabled, your notification will vibrate the user\'s device upon delivery.', 'progressify'); ?>
             </p>
           </div>
           <div class="flex justify-between items-center">
@@ -789,34 +684,24 @@ esc_html_e( 'If enabled, your notification will vibrate the user\'s device upon 
           </div>
         </label>
       </div>
-      <div class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
-?>">
+      <div class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php echo !Utils::hasActivePro() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : ''; ?>">
         <label for="notificationPersistent" class="cursor-pointer flex gap-x-3">
           <div class="grow">
             <h3 class="flex items-center text-sm text-gray-800 font-semibold">
-              <?php 
-echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : '' );
-?>
-              <?php 
-esc_html_e( 'Persistent', 'progressify' );
-?>
+              <?php echo !Utils::hasActivePro() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : ''; ?>
+              <?php esc_html_e('Persistent', 'progressify'); ?>
               <button type="button" class="group/tooltip relative cursor-help ms-1 flex" tabindex="-1" data-dp-tooltip='{"trigger": "hover", "placement": "top"}'>
                 <svg class="inline-block size-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                   <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
                   <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>
                 </svg>
                 <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-                  <?php 
-esc_html_e( 'Your notification will not hide automatically after some time and it will require user interaction to be dismissed.', 'progressify' );
-?>
+                  <?php esc_html_e('Your notification will not hide automatically after some time and it will require user interaction to be dismissed.', 'progressify'); ?>
                 </span>
               </button>
             </h3>
             <p class="mt-0.5 text-xs text-gray-500">
-              <?php 
-esc_html_e( 'If enabled, the notification will remain visible until the user interacts with it.', 'progressify' );
-?>
+              <?php esc_html_e('If enabled, the notification will remain visible until the user interacts with it.', 'progressify'); ?>
             </p>
           </div>
           <div class="flex justify-between items-center">
@@ -829,19 +714,13 @@ esc_html_e( 'If enabled, the notification will remain visible until the user int
     </div>
     <div class="py-3 px-4 flex justify-end items-center gap-x-2 border-t">
       <button type="button" class="py-2 px-3 inline-flex justify-center items-center text-start bg-white border border-gray-200 text-gray-800 text-sm font-medium rounded-lg shadow-sm align-middle hover:bg-gray-50 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" id="previewPushNotification">
-        <?php 
-esc_html_e( 'Preview', 'progressify' );
-?>
+        <?php esc_html_e('Preview', 'progressify'); ?>
       </button>
       <button type="submit" class="group py-2 px-3 inline-flex justify-center items-center gap-x-2 text-start bg-blue-600 border border-blue-600 text-white text-sm font-medium rounded-lg shadow-sm align-middle hover:bg-blue-700 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none focus:outline-none focus:ring-1 focus:ring-blue-300">
         <span class="hidden group-data-[sending=true]:inline-block animate-spin size-4 border-[3px] border-current border-t-transparent text-white rounded-full transition" role="status" aria-label="loading">
-          <span class="sr-only"><?php 
-esc_html_e( 'Sending...', 'progressify' );
-?></span>
+          <span class="sr-only"><?php esc_html_e('Sending...', 'progressify'); ?></span>
         </span>
-        <?php 
-esc_html_e( 'Send Notification', 'progressify' );
-?>
+        <?php esc_html_e('Send Notification', 'progressify'); ?>
       </button>
     </div>
   </div>

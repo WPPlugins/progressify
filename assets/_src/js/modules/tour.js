@@ -45,10 +45,10 @@ class TourManager {
   // The upgrade call to action the last free step points at is the one in the
   // admin menu below Settings — the Freemius pricing item, restyled into a
   // button by Admin\UI. With a folded or hidden admin menu it cannot be
-  // highlighted, so fall back to the header button.
+  // highlighted, so the step is dropped instead.
   getUpgradeElement() {
     const menuItem = document.querySelector('#toplevel_page_progressify .fs-submenu-item.pricing');
-    const candidates = [menuItem ? menuItem.closest('a') || menuItem : null, $daftplugAdmin.querySelector('#upgradeToProButton')];
+    const candidates = [menuItem ? menuItem.closest('a') || menuItem : null];
 
     return candidates.find((element) => this.isVisible(element)) || null;
   }
@@ -105,7 +105,7 @@ class TourManager {
           element: upgradeElement,
           popover: {
             title: wp.i18n.__('Ready for more?', 'progressify'),
-            description: wp.i18n.__('Pro adds native Android and iOS app packages, detailed user analytics, notification automations and every advanced setting, plus our other Pro plugins at no extra cost.', 'progressify'),
+            description: wp.i18n.__('Pro adds native Android and iOS app packages, detailed user analytics, notification automations and every advanced setting.', 'progressify'),
             side: isMenuItem ? 'right' : 'bottom',
             align: isMenuItem ? 'start' : 'end',
           },

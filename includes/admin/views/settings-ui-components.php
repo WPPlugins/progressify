@@ -5,29 +5,22 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 ?>
-<form name="settingsForm" spellcheck="false" autocomplete="off" class="max-w-6xl 2xl:max-w-7xl w-full mx-auto flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl">
+<form name="settingsForm" spellcheck="false" autocomplete="off" class="w-full flex flex-col">
   <!-- Navigation -->
-  <fieldset id="subsectionNavigation" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="3 11 22 2 13 21 11 13 3 11" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionNavigation" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Navigation', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Navigation features improve how users move through your site, making it easier to access key pages and understand their current location.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingNavigationTabBar" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -232,28 +225,20 @@ checked( Utils::getSetting( 'scrollProgressBar' ), 'on' );
     </div>
   </fieldset>
   <!-- Visual Modes -->
-  <fieldset id="subsectionVisualModes" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="9" r="7" />
-          <circle cx="15" cy="15" r="7" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionVisualModes" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Visual Modes', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Visual mode features adjust the appearance of your site to improve readability, comfort, and usability across different conditions.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingDarkMode" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -415,30 +400,20 @@ checked( Utils::getSetting( 'inactiveBlur' ), 'on' );
     </div>
   </fieldset>
   <!-- Refresh Interactions -->
-  <fieldset id="subsectionRefreshInteractions" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-          <path d="M3 3v5h5" />
-          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-          <path d="M16 16h5v5" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionRefreshInteractions" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Refresh Interactions', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Refresh interaction features allow users to reload content using natural gestures, creating a smoother mobile experience.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingPullDownRefresh" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -518,28 +493,20 @@ esc_html_e( 'Refreshes page when the device is shaken.', 'progressify' );
     </div>
   </fieldset>
   <!-- System Feedback -->
-  <fieldset id="subsectionSystemFeedback" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M11.051 7.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.867l-1.156-1.152a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z" />
-          <circle cx="12" cy="12" r="10" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionSystemFeedback" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'System Feedback', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'System feedback features provide visual cues that show loading states and responses to user actions without disrupting the experience.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingPageLoader" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
         <label for="pageLoader" class="cursor-pointer flex gap-x-3">
           <div class="grow">
@@ -699,31 +666,20 @@ esc_html_e( 'Shows brief feedback in a small popup that automatically disappears
     </div>
   </fieldset>
   <!-- User Actions -->
-  <fieldset id="subsectionUserActions" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 4.1 12 6" />
-          <path d="m5.1 8-2.9-.8" />
-          <path d="m6 12-1.9 2" />
-          <path d="M7.2 2.2 8 5.1" />
-          <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionUserActions" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'User Actions', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'User action features add quick ways for users to interact with content, such as sharing or triggering common actions.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingShareButton" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
         <label for="shareButton" class="cursor-pointer flex gap-x-3">
           <div class="grow">
@@ -812,28 +768,20 @@ esc_html_e( 'Top Left', 'progressify' );
     </div>
   </fieldset>
   <!-- PWA Custom CSS and JS -->
-  <fieldset id="subsectionPwaCustomCssAndJs" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8 [&_.CodeMirror]:w-full [&_.CodeMirror]:border [&_.CodeMirror]:border-gray-200 [&_.CodeMirror]:rounded-lg [&_.CodeMirror-scroll]:!overflow-x-hidden">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
-          <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionPwaCustomCssAndJs" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden [&_.CodeMirror]:w-full [&_.CodeMirror]:border [&_.CodeMirror]:border-gray-200 [&_.CodeMirror]:rounded-lg [&_.CodeMirror-scroll]:!overflow-x-hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'PWA Custom CSS and JS', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'PWA Custom CSS and JS let you apply styles and scripts only in PWA mode. These changes won\'t affect the site when viewed in a regular browser.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <div id="settingPwaCustomCss" class="<?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">

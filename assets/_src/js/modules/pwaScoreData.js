@@ -16,7 +16,9 @@ class PwaScoreDataManager {
     this.loadData();
   }
 
-  
+  setupEventListeners() {
+    
+  }
 
   async loadData() {
     try {
@@ -80,7 +82,9 @@ class PwaScoreDataManager {
     `;
   }
 
-  
+  generateActionItems(actionItems) {
+    
+  }
 }
 
 export function initPwaScoreData() {

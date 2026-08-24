@@ -5,33 +5,22 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 ?>
-<form name="settingsForm" spellcheck="false" autocomplete="off" class="max-w-6xl 2xl:max-w-7xl w-full mx-auto flex flex-col bg-white border border-gray-200 shadow-sm rounded-xl">
+<form name="settingsForm" spellcheck="false" autocomplete="off" class="w-full flex flex-col">
   <!-- App Identity -->
-  <fieldset id="subsectionAppIdentity" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-          <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-          <path d="M10 9H8" />
-          <path d="M16 13H8" />
-          <path d="M16 17H8" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionAppIdentity" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'App Identity', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Set your app\'s core identifiers including its name, short name, icon, description, and categories that represent it across devices and platforms.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <!-- Dynamic Manifest -->
       <div id="settingDynamicManifest" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
@@ -284,38 +273,20 @@ esc_html_e( 'Select Categories', 'progressify' );
     </div>
   </fieldset>
   <!-- Display Settings -->
-  <fieldset id="subsectionDisplaySettings" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 17v4" />
-          <path d="m14.305 7.53.923-.382" />
-          <path d="m15.228 4.852-.923-.383" />
-          <path d="m16.852 3.228-.383-.924" />
-          <path d="m16.852 8.772-.383.923" />
-          <path d="m19.148 3.228.383-.924" />
-          <path d="m19.53 9.696-.382-.924" />
-          <path d="m20.772 4.852.924-.383" />
-          <path d="m20.772 7.148.924.383" />
-          <path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7" />
-          <path d="M8 21h8" />
-          <circle cx="18" cy="6" r="3" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionDisplaySettings" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Display Settings', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Adjust how your app looks and functions on user screens by setting the startup page, display layout, and screen orientation.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <!-- Start Page Path -->
       <div id="settingStartPagePath">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
@@ -491,31 +462,20 @@ esc_html_e( 'Lock the orientation of your website to prevent users from rotating
     </div>
   </fieldset>
   <!-- Appearance -->
-  <fieldset id="subsectionAppearance" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 17v4" />
-          <path d="M8 21h8" />
-          <path d="m9 17 6.1-6.1a2 2 0 0 1 2.81.01L22 15" />
-          <circle cx="8" cy="9" r="2" />
-          <rect x="2" y="3" width="20" height="14" rx="2" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionAppearance" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Appearance', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Change your app\'s visual elements like theme and background colors to improve the interface and match your branding.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <!-- iOS Status Bar Style -->
       <div id="settingIosStatusBarStyle" class="<?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
@@ -599,32 +559,20 @@ esc_html_e( 'Background Color', 'progressify' );
     </div>
   </fieldset>
   <!-- Advanced Features -->
-  <fieldset id="subsectionAdvancedFeatures" class="py-10 px-5 border-t border-gray-200 first:border-t-0 xl:grid xl:grid-cols-3 xl:gap-14 max-xl:space-y-8">
-    <div class="xl:col-span-1">
-      <div class="flex space-x-2.5 sticky top-28">
-        <svg class="text-gray-400 size-7 mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-          <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-          <path d="M8 12h8" />
-          <path d="M10 11v2" />
-          <path d="M8 17h8" />
-          <path d="M14 16v2" />
-        </svg>
-        <div class="grow">
-          <h5 class="text-base font-semibold text-gray-800">
-            <?php 
+  <fieldset id="subsectionAdvancedFeatures" class="relative p-10 space-y-8 before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gray-200 first:before:hidden">
+    <div>
+      <h5 class="text-base font-semibold text-gray-800">
+        <?php 
 esc_html_e( 'Advanced Features', 'progressify' );
 ?>
-          </h5>
-          <p class="mt-1 text-sm text-gray-500">
-            <?php 
+      </h5>
+      <p class="text-sm text-gray-500">
+        <?php 
 esc_html_e( 'Add advanced features to your app such as age ratings, related apps, and customizable shortcuts to different functions.', 'progressify' );
 ?>
-          </p>
-        </div>
-      </div>
+      </p>
     </div>
-    <div class="xl:col-span-2 ml-11 xl:m-0 space-y-8">
+    <div class="!mt-5 space-y-8">
       <!-- IARC Rating ID -->
       <div id="settingIarcRatingId" class="<?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );

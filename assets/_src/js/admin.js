@@ -7,7 +7,7 @@ import { initDropdown } from './components/dropdown.js';
 import { initInputValidation } from './components/inputValidation.js';
 import { initOverlay } from './components/overlay.js';
 import { initPagePathInput } from './components/pagePathInput.js';
-import { initUpgradeRedirect } from './components/upgradeRedirect.js';
+import { initFreemiusCheckout } from './components/freemiusCheckout.js';
 import { initSelect } from './components/select.js';
 import { initSettings } from './components/settings.js';
 import { initTabs } from './components/tabs.js';
@@ -37,7 +37,7 @@ const components = [
   { init: initInputValidation, name: 'inputValidation' },
   { init: initOverlay, name: 'overlay' },
   { init: initPagePathInput, name: 'pagePathInput' },
-  { init: initUpgradeRedirect, name: 'upgradeRedirect' },
+  { init: initFreemiusCheckout, name: 'freemiusCheckout' },
   { init: initSelect, name: 'select' },
   { init: initSettings, name: 'settings' },
   { init: initTabs, name: 'tabs' },
@@ -59,10 +59,14 @@ const modulesMap = [
     pages: ['progressify-settings'],
     modules: [
       { init: initCustomCssJsEditor, name: 'customCssJsEditor' },
-      
     ],
   },
 ];
+
+// Registered as a statement so the marker survives minification. As array
+// entries these sat next to a stripped import, which left the free build
+// referencing symbols that no longer existed.
+
 
 // Initialize modules in the desired order
 const initializeModules = async () => {

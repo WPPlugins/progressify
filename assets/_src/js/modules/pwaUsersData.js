@@ -84,7 +84,9 @@ class PwaUsersDataManager {
     }
   }
 
-  
+  updateBrowserStats(browsers) {
+    
+  }
 
   createChart(dates, counts, installations) {
     const emptyData = counts.every((c) => c === 0);

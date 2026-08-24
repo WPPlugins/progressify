@@ -4,7 +4,7 @@
 Plugin Name: Progressify
 Description: Empower your website with Progressive Web App (PWA) features and give it a true app-like experience with install prompts, offline access, push notifications, advanced UI components, powerful web capabilities, detailed analytics, & more.
 Plugin URI: https://daftplug.com/progressify/
-Version: 1.3.9
+Version: 1.4.0
 Author: DaftPlug
 Author URI: https://daftplug.com/
 License: GPLv3
@@ -58,13 +58,17 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
                     'type'                           => 'plugin',
                     'public_key'                     => 'pk_6c0d9aafb11da469a764079f2bce8',
                     'is_premium'                     => false,
-                    'premium_suffix'                 => '(Pro)',
+                    'premium_suffix'                 => 'Pro',
                     'has_addons'                     => false,
                     'has_paid_plans'                 => true,
                     'is_org_compliant'               => true,
                     'bundle_id'                      => '20420',
                     'bundle_public_key'              => 'pk_fe5ea0f481c10a8938d37ffed52b9',
                     'bundle_license_auto_activation' => true,
+                    'trial'                          => [
+                        'days'               => 14,
+                        'is_require_payment' => true,
+                    ],
                     'menu'                           => [
                         'slug'       => 'progressify',
                         'first-path' => 'admin.php?page=progressify',
@@ -86,7 +90,7 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
     // Signal that SDK was initiated.
     do_action( 'progressify_pro_loaded' );
     // Define Constants
-    define( 'PROGRESSIFY_VERSION', '1.3.9' );
+    define( 'PROGRESSIFY_VERSION', '1.4.0' );
     define( 'PROGRESSIFY_FILE', __FILE__ );
     define( 'PROGRESSIFY_BASENAME', plugin_basename( __FILE__ ) );
     define( 'PROGRESSIFY_DIR_URL', plugin_dir_url( __FILE__ ) );

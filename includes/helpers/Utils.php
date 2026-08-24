@@ -276,9 +276,48 @@ final class Utils
     return $host;
   }
 
-  public static function getUpgradeUrl($utmSource = 'plugin-admin-area')
+  /**
+   * Whether the running build can actually execute Pro code.
+   *
+   * Deliberately mirrors the SDK's premium-only licence check, but without the
+   * suffix in the name. Freemius' deployment processor strips the body of any
+   * `if` that calls a suffixed method, and it does not understand the `!`, so a
+   * negated branch written that way would silently vanish from the free build.
+   * The admin UI decides what to *show* and must behave identically in both
+   * builds, so it uses this; includes/features/ decides what to *run* and keeps
+   * the suffixed call so Freemius strips it.
+   */
+  public static function hasActivePro()
   {
-    return "https://daftplug.com/progressify/?utm_source={$utmSource}&utm_medium=progressify-admin-page&utm_campaign=upgrade-to-pro";
+    $fs = \DaftPlug\Progressify\progressify_pro();
+
+    return $fs->is_premium() && $fs->can_use_premium_code();
+  }
+
+  /**
+   * A trial is only ever offered by the free build, and only once.
+   *
+   * is_premium() reports which build is running, not licence state, so the Pro
+   * build can never offer a trial: an expired trial and an expired licence both
+   * fall through to the paid upgrade.
+   */
+  public static function canOfferTrial()
+  {
+    $fs = \DaftPlug\Progressify\progressify_pro();
+
+    return !$fs->is_premium() && !$fs->is_trial_utilized();
+  }
+
+  public static function getUpgradeUrl()
+  {
+    $action = self::canOfferTrial() ? 'tryProFree' : 'upgradeToPro';
+
+    return admin_url('admin.php?page=progressify&' . $action . '=true');
+  }
+
+  public static function getUpgradeLabel()
+  {
+    return self::canOfferTrial() ? __('Try Pro Free', 'progressify') : __('Upgrade to Pro', 'progressify');
   }
 
   public static function getContent($file)

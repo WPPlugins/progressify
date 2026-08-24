@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.9
+Stable tag: 1.4.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -62,7 +62,7 @@ The free version turns your site into a fully working, installable PWA. **[Progr
 - **Custom CSS & JS** – Style and script your PWA layer independently of your theme.
 - **Every Advanced Setting** – All offline strategies, display options and fine-grained controls unlocked.
 - **Priority Support** – Direct help from the team instead of the public support forum.
-- **All Our Other Pro Plugins Included** – Your Progressify Pro license also unlocks every other DaftPlug All-in-One Pro plugin at no extra cost.
+- **14-Day Free Trial** – Start a free trial of Pro right inside the plugin and unlock every Pro feature. Keep it for $29.99 for Progressify alone, or become a DaftPlug Pro member and get every one of our All-in-One Pro plugins in a single membership at [daftplug.com/pricing](https://daftplug.com/pricing/).
 
 **[See everything in Progressify Pro →](https://daftplug.com/progressify/)**
 
@@ -118,7 +118,7 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 **What is the difference between the free and Pro versions?**
 
-The free version gives you a complete, installable PWA: web app manifest, service worker, install prompts, offline usage, push notifications and the dashboard. [Progressify Pro](https://daftplug.com/progressify/) adds the app-like UI components (tab bar, dark mode, pull-to-refresh, page transitions and more), advanced install overlays, push notification automations, detailed user analytics, advanced web capabilities, custom CSS/JS, every advanced setting and priority support. A Pro license also includes all our other All-in-One Pro plugins at no extra cost.
+The free version gives you a complete, installable PWA: web app manifest, service worker, install prompts, offline usage, push notifications and the dashboard. [Progressify Pro](https://daftplug.com/progressify/) adds the app-like UI components (tab bar, dark mode, pull-to-refresh, page transitions and more), advanced install overlays, push notification automations, detailed user analytics, advanced web capabilities, custom CSS/JS, every advanced setting and priority support. You can start a 14-day free trial of Pro from inside the plugin, and it is $29.99 to continue afterwards. If you use more than one of our plugins, a [DaftPlug Pro membership](https://daftplug.com/pricing/) covers all our All-in-One Pro plugins in one subscription.
 
 **Where can I see documentation and pricing?**
 
@@ -135,6 +135,9 @@ Everything — the full feature list, screenshots, documentation and Pro pricing
 
 
 == Changelog ==
+= 1.4.0 =
+* Improvement: Redesigned settings with a vertical navigation rail and a single-column layout
+
 = 1.3.9 =
 * Improvement: Dashboard widget now shows active PWA users
 
