@@ -11,6 +11,7 @@ class PwaUsersDataManager {
     // UI elements
     this.activeUsersElement = $daftplugAdmin.querySelector('#activePwaUsers');
     this.chartContainer = $daftplugAdmin.querySelector('#pwaInstallsChart');
+    this.installsSummary = $daftplugAdmin.querySelector('#pwaInstallsSummary');
     
   }
 
@@ -75,6 +76,7 @@ class PwaUsersDataManager {
       installations.map((i) => i.count),
       installations
     );
+    this.updateInstallsSummary(installations);
     
   }
 
@@ -82,6 +84,35 @@ class PwaUsersDataManager {
     if (this.activeUsersElement) {
       this.activeUsersElement.textContent = active.toLocaleString();
     }
+  }
+
+  /**
+   * Read the sparkline back as three numbers.
+   *
+   * Nothing new is fetched: this is the same 30-day series the chart is already
+   * drawing, which is the point — the card claimed to be about active PWA users
+   * and then showed a single running total and an unlabelled squiggle.
+   */
+  updateInstallsSummary(installations) {
+    if (!this.installsSummary) return;
+
+    const total = installations.reduce((sum, day) => sum + day.count, 0);
+    const best = installations.reduce((top, day) => (day.count > top.count ? day : top), installations[0] || { count: 0 });
+    const lastWithInstalls = [...installations].reverse().find((day) => day.count > 0);
+
+    const set = (selector, value) => {
+      const el = this.installsSummary.querySelector(selector);
+      if (el) el.textContent = value;
+    };
+
+    const none = wp.i18n.__('None yet', 'progressify');
+
+    const peaked = best && best.count > 0;
+
+    set('[data-installs-total]', total.toLocaleString());
+    set('[data-installs-best]', peaked ? best.shortDate : none);
+    set('[data-installs-best-count]', peaked ? `(${best.count.toLocaleString()})` : '');
+    set('[data-installs-last]', lastWithInstalls ? lastWithInstalls.shortDate : none);
   }
 
   updateBrowserStats(browsers) {

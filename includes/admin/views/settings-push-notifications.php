@@ -21,7 +21,7 @@ esc_html_e( 'Controls how users are invited to enable push notifications and man
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingPushPrompt" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -59,7 +59,7 @@ esc_html_e( 'Prompts users with a notification to enable push notifications on y
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "pushPrompt",
           "value": "on",
           "mode": "visibility"
@@ -145,7 +145,7 @@ checked( Utils::getSetting( 'pushButton' ), 'on' );
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "pushButton",
           "value": "on",
           "mode": "visibility"
@@ -282,7 +282,7 @@ esc_html_e( 'Automation sends predefined push notifications automatically on eve
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingPushWelcome" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
         <label for="pushAutomationWelcome" class="cursor-pointer flex gap-x-3">
           <div class="grow">
@@ -929,7 +929,7 @@ esc_html_e( 'Configure your self-hosted notifications service to optimize perfor
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingTimeToLive">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
           <?php 

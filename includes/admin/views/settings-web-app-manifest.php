@@ -20,7 +20,7 @@ esc_html_e( 'Set your app\'s core identifiers including its name, short name, ic
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <!-- Dynamic Manifest -->
       <div id="settingDynamicManifest" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
@@ -286,7 +286,7 @@ esc_html_e( 'Adjust how your app looks and functions on user screens by setting 
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <!-- Start Page Path -->
       <div id="settingStartPagePath">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
@@ -475,7 +475,7 @@ esc_html_e( 'Change your app\'s visual elements like theme and background colors
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <!-- iOS Status Bar Style -->
       <div id="settingIosStatusBarStyle" class="<?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
@@ -572,7 +572,7 @@ esc_html_e( 'Add advanced features to your app such as age ratings, related apps
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <!-- IARC Rating ID -->
       <div id="settingIarcRatingId" class="<?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );

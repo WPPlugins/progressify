@@ -22,7 +22,7 @@ esc_html_e( 'Installation prompts help users add your web app to their home scre
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <!-- Installation Overlays -->
       <div id="settingPromptsOverlays">
         <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">

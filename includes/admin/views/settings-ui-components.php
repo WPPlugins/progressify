@@ -20,7 +20,7 @@ esc_html_e( 'Navigation features improve how users move through your site, makin
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingNavigationTabBar" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -58,7 +58,7 @@ esc_html_e( 'Add sticky navigation tab bar with navigation items.', 'progressify
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "navigationTabBar",
           "value": "on",
           "mode": "visibility"
@@ -238,7 +238,7 @@ esc_html_e( 'Visual mode features adjust the appearance of your site to improve 
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingDarkMode" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -276,7 +276,7 @@ esc_html_e( 'Add a toggle to switch between light and dark themes.', 'progressif
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "darkMode",
           "value": "on",
           "mode": "visibility"
@@ -413,7 +413,7 @@ esc_html_e( 'Refresh interaction features allow users to reload content using na
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingPullDownRefresh" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -506,7 +506,7 @@ esc_html_e( 'System feedback features provide visual cues that show loading stat
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingPageLoader" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
         <label for="pageLoader" class="cursor-pointer flex gap-x-3">
           <div class="grow">
@@ -540,7 +540,7 @@ checked( Utils::getSetting( 'pageLoader' ), 'on' );
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "pageLoader",
           "value": "on",
           "mode": "visibility"
@@ -679,7 +679,7 @@ esc_html_e( 'User action features add quick ways for users to interact with cont
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingShareButton" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
         <label for="shareButton" class="cursor-pointer flex gap-x-3">
           <div class="grow">
@@ -713,7 +713,7 @@ checked( Utils::getSetting( 'shareButton' ), 'on' );
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "shareButton",
           "value": "on",
           "mode": "visibility"
@@ -781,7 +781,7 @@ esc_html_e( 'PWA Custom CSS and JS let you apply styles and scripts only in PWA 
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingPwaCustomCss" class="<?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">

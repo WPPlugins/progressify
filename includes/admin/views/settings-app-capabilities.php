@@ -20,7 +20,7 @@ esc_html_e( 'Features that improve how users move through the app and experience
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingSmoothPageTransitions" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -75,7 +75,7 @@ esc_html_e( 'Features that protect user input and prevent accidental data loss.'
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingAutosaveForms" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -113,7 +113,7 @@ esc_html_e( 'Autosave users’ form entries before submission.', 'progressify' )
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "autosaveForms",
           "value": "on",
           "mode": "visibility"
@@ -233,7 +233,7 @@ esc_html_e( 'Features that allow your app to interact directly with operating sy
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingUrlProtocolHandler" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
         <label for="urlProtocolHandler" class="cursor-pointer flex gap-x-3">
           <div class="grow">
@@ -267,7 +267,7 @@ checked( Utils::getSetting( 'urlProtocolHandler' ), 'on' );
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "urlProtocolHandler",
           "value": "on",
           "mode": "visibility"
@@ -357,7 +357,7 @@ esc_html_e( 'Let your web app receive files from other sites or apps.', 'progres
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "fileHandler",
           "value": "on",
           "mode": "visibility"
@@ -448,7 +448,7 @@ checked( Utils::getSetting( 'webShareTarget' ), 'on' );
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "webShareTarget",
           "value": "on",
           "mode": "visibility"
@@ -517,7 +517,7 @@ esc_html_e( 'Features that provide physical or sensory feedback to user interact
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingVibrations" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">
@@ -572,7 +572,7 @@ esc_html_e( 'Features that allow your app to manage screen behavior, detect and 
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingIdleDetection" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3">
         <label for="idleDetection" class="cursor-pointer flex gap-x-3">
           <div class="grow">
@@ -606,7 +606,7 @@ checked( Utils::getSetting( 'idleDetection' ), 'on' );
             </div>
           </div>
         </label>
-        <div class="!mt-6 space-y-6" data-dp-dependant-markup='{
+        <div class="!mt-3 -mx-3 -mb-2 space-y-5 rounded-b-xl border-t border-gray-200 bg-gray-50 px-3 py-4" data-dp-dependant-markup='{
           "field": "idleDetection",
           "value": "on",
           "mode": "visibility"
@@ -690,7 +690,7 @@ esc_html_e( 'Features that allow your app to run tasks and sync data outside of 
 ?>
       </p>
     </div>
-    <div class="!mt-5 space-y-8">
+    <div class="!mt-5 space-y-6">
       <div id="settingBackgroundSync" class="relative bg-white border border-gray-200 rounded-xl py-2 px-3 <?php 
 echo ( !\DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : '' );
 ?>">

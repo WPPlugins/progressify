@@ -27,11 +27,14 @@ export function initFreemiusCheckout() {
     "Advanced PWA capabilities and every advanced setting",
   ];
 
+  // Trial terms must match the Freemius config: 14 days, is_require_payment
+  // true. A card IS collected up front, so this cannot claim otherwise — it is
+  // a billing term, not marketing copy.
   const copy = trialAvailable
     ? {
         eyebrow: 'Free Trial',
         heading: 'Try Progressify <span class="proGlow">Pro</span> Free',
-        points: [...features, 'No payment needed for 14 days', "You'll receive a reminder before your trial ends"],
+        points: [...features, 'Card required — nothing charged for 14 days', "You'll receive a reminder before your trial ends"],
         cta: 'Start 14-Day Free Trial',
       }
     : {

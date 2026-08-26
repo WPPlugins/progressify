@@ -9,6 +9,13 @@ if (!defined('ABSPATH')) {
 }'>
   <nav class="w-full lg:w-56 xl:w-64 shrink-0 bg-gray-50 max-lg:rounded-t-xl lg:rounded-s-xl" role="tablist">
     <div class="flex lg:flex-col justify-center lg:justify-start gap-1 p-5 lg:sticky lg:top-24 overflow-x-auto lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <button type="button" class="data-[active]:bg-gray-200 data-[active]:text-gray-900 data-[active]:font-medium py-2 px-2.5 lg:px-3 inline-flex shrink-0 lg:w-full whitespace-nowrap items-center justify-center lg:justify-start gap-x-2 text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg cursor-pointer disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden" data-dp-tab-toggle="general">
+        <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        <span class="hidden lg:block"><?php esc_html_e('General', 'progressify'); ?></span>
+      </button>
       <button type="button" class="data-[active]:bg-gray-200 data-[active]:text-gray-900 data-[active]:font-medium py-2 px-2.5 lg:px-3 inline-flex shrink-0 lg:w-full whitespace-nowrap items-center justify-center lg:justify-start gap-x-2 text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 rounded-lg cursor-pointer disabled:opacity-50 disabled:pointer-events-none focus:outline-hidden" data-dp-tab-toggle="web-app-manifest">
         <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 12h-5" />
@@ -63,6 +70,9 @@ if (!defined('ABSPATH')) {
     </div>
   </nav>
   <div class="min-w-0 grow">
+    <section class="space-y-5 w-full hidden data-[active=true]:block animate-[pageFade_.15s]" data-dp-tab-content="general">
+      <?php include_once path_join(PROGRESSIFY_DIR_PATH, 'includes/admin/views/settings-general.php'); ?>
+    </section>
     <section class="space-y-5 w-full hidden data-[active=true]:block animate-[pageFade_.15s]" data-dp-tab-content="web-app-manifest">
       <?php include_once path_join(PROGRESSIFY_DIR_PATH, 'includes/admin/views/settings-web-app-manifest.php'); ?>
     </section>

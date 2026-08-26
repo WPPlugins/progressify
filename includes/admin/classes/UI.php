@@ -248,6 +248,11 @@ class UI
       $dependencies = [];
       $dependencies[] = 'wp-i18n';
       $dependencies[] = 'jquery';
+      // components/settings.js reads wpApiSettings.root and .nonce to reach the
+      // REST route. Only wp-api-request localizes that object, so without it the
+      // auto-save works by luck — whenever something else in wp-admin happens to
+      // enqueue it — and silently breaks when nothing does.
+      $dependencies[] = 'wp-api-request';
 
       // Load Freemius
       wp_enqueue_script('progressify-freemius', 'https://checkout.freemius.com/js/v1/', $dependencies, PROGRESSIFY_VERSION, true);

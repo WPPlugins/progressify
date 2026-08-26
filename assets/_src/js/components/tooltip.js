@@ -1,5 +1,12 @@
 const $daftplugAdmin = jQuery('#daftplugAdmin');
 
+/**
+ * How far the bubble sits from the trigger, and how close it may get to the
+ * edge of the viewport before it is pushed back.
+ */
+const OFFSET = 8;
+const MARGIN = 8;
+
 export function initTooltip() {
   // Initial setup for existing elements
   setupTooltips();
@@ -25,6 +32,8 @@ export function initTooltip() {
   if ($daftplugAdmin && $daftplugAdmin[0] instanceof Node) {
     observer.observe($daftplugAdmin[0], { childList: true, subtree: true });
   }
+
+  bindReposition();
 }
 
 function setupTooltips(container = $daftplugAdmin) {
@@ -39,33 +48,27 @@ function setupTooltips(container = $daftplugAdmin) {
     }
 
     const content = self.find('.dp-tooltip-content');
-    const tooltipConfig = JSON.parse(self.attr('data-dp-tooltip'));
-    const trigger = tooltipConfig.trigger || 'hover';
-    const placement = tooltipConfig.placement || 'top';
+    let tooltipConfig = {};
 
-    let positionClasses = '';
-
-    switch (placement) {
-      case 'top':
-        positionClasses = 'bottom-6 left-1/2 -translate-x-1/2';
-        break;
-      case 'bottom':
-        positionClasses = 'top-6 left-1/2 -translate-x-1/2';
-        break;
-      case 'left':
-        positionClasses = 'right-6 top-1/2 -translate-y-1/2';
-        break;
-      case 'right':
-        positionClasses = 'left-6 top-1/2 -translate-y-1/2';
-        break;
-      default:
-        positionClasses = 'bottom-6 left-1/2 -translate-x-1/2';
+    try {
+      tooltipConfig = JSON.parse(self.attr('data-dp-tooltip')) || {};
+    } catch (error) {
+      tooltipConfig = {};
     }
 
-    content.addClass(positionClasses);
+    const trigger = tooltipConfig.trigger || 'hover';
+
+    self.data('tooltip-placement', tooltipConfig.placement || 'top');
+
+    // Fixed, not absolute. An absolutely positioned bubble is laid out inside
+    // whatever scroll container it happens to sit in, so a wide tooltip in a
+    // narrow modal made the modal itself scroll sideways. Fixed positioning
+    // takes it out of that box entirely and lets it be clamped to the viewport.
+    content.css({ position: 'fixed', top: 0, left: 0, margin: 0 });
 
     const showTooltip = () => {
       self.attr('data-shown', true);
+      position(self, content);
     };
 
     const hideTooltip = () => {
@@ -73,8 +76,8 @@ function setupTooltips(container = $daftplugAdmin) {
     };
 
     if (trigger === 'hover') {
-      self.on('mouseenter', showTooltip);
-      self.on('mouseleave', hideTooltip);
+      self.on('mouseenter focusin', showTooltip);
+      self.on('mouseleave focusout', hideTooltip);
     } else if (trigger === 'click') {
       self.on('click', (event) => {
         event.stopPropagation();
@@ -96,6 +99,89 @@ function setupTooltips(container = $daftplugAdmin) {
     // Mark as initialized
     self.data('tooltip-initialized', true);
   });
+}
+
+/**
+ * Place the bubble against the trigger, then pull it back inside the viewport.
+ *
+ * The bubble is measured rather than assumed: it is `visibility: hidden` until
+ * shown, which still reserves layout, so its real size is readable here.
+ */
+function position($trigger, $content) {
+  const triggerEl = $trigger[0];
+  const contentEl = $content[0];
+
+  if (!triggerEl || !contentEl) {
+    return;
+  }
+
+  const placement = $trigger.data('tooltip-placement') || 'top';
+  const anchor = triggerEl.getBoundingClientRect();
+
+  // Let the max-w-* classes decide the width, and only override them when even
+  // that does not fit the viewport — capping unconditionally would quietly
+  // throw away the sm:max-w-lg the markup asks for.
+  contentEl.style.maxWidth = '';
+
+  let box = contentEl.getBoundingClientRect();
+  const available = Math.max(120, window.innerWidth - 2 * MARGIN);
+
+  if (box.width > available) {
+    contentEl.style.maxWidth = `${available}px`;
+    box = contentEl.getBoundingClientRect();
+  }
+
+  let top;
+  let left;
+
+  switch (placement) {
+    case 'bottom':
+      top = anchor.bottom + OFFSET;
+      left = anchor.left + anchor.width / 2 - box.width / 2;
+      break;
+    case 'left':
+      top = anchor.top + anchor.height / 2 - box.height / 2;
+      left = anchor.left - box.width - OFFSET;
+      break;
+    case 'right':
+      top = anchor.top + anchor.height / 2 - box.height / 2;
+      left = anchor.right + OFFSET;
+      break;
+    default:
+      top = anchor.top - box.height - OFFSET;
+      left = anchor.left + anchor.width / 2 - box.width / 2;
+  }
+
+  // Flip a top-placed tooltip below the trigger when there is no room above,
+  // rather than letting it sit half off the top of the screen.
+  if ('top' === placement && top < MARGIN) {
+    top = anchor.bottom + OFFSET;
+  } else if ('bottom' === placement && top + box.height > window.innerHeight - MARGIN) {
+    top = anchor.top - box.height - OFFSET;
+  }
+
+  left = Math.min(Math.max(left, MARGIN), window.innerWidth - box.width - MARGIN);
+  top = Math.min(Math.max(top, MARGIN), window.innerHeight - box.height - MARGIN);
+
+  contentEl.style.top = `${Math.round(top)}px`;
+  contentEl.style.left = `${Math.round(left)}px`;
+}
+
+/**
+ * A fixed bubble does not travel with its trigger, so anything that moves the
+ * trigger has to move the bubble too. Capture phase because scroll does not
+ * bubble — without it, scrolling inside a modal would leave the tooltip behind.
+ */
+function bindReposition() {
+  const reposition = () => {
+    $daftplugAdmin.find('[data-dp-tooltip][data-shown="true"]').each(function () {
+      const self = jQuery(this);
+      position(self, self.find('.dp-tooltip-content'));
+    });
+  };
+
+  window.addEventListener('scroll', reposition, { passive: true, capture: true });
+  window.addEventListener('resize', reposition, { passive: true });
 }
 
 function hideAllTooltips() {
