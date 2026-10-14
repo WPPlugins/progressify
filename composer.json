@@ -3,11 +3,24 @@
     "matomo/device-detector": "^6.0",
     "chillerlan/php-qrcode": "^5.0",
     "minishlink/web-push": "^7.0",
-    "freemius/wordpress-sdk": "^2.12"
+    "freemius/wordpress-sdk": "2.13.5"
   },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "lib/freemius-wordpress-sdk",
+      "options": {
+        "symlink": false,
+        "versions": {
+          "freemius/wordpress-sdk": "2.13.5"
+        }
+      }
+    }
+  ],
   "config": {
     "platform": {
       "php": "7.4.0"
-    }
+    },
+    "autoloader-suffix": "progressify"
   }
 }
