@@ -60,7 +60,7 @@ if (!defined('ABSPATH')) {
         <?php else: ?>
         <div class="mt-4 w-full flex flex-col bg-blue-50 rounded-xl p-3">
           <p class="text-wrap text-[13px] text-blue-600">
-            <?php esc_html_e('Upgrade to Pro to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users.', 'progressify'); ?>
+            <?php esc_html_e('Enable Pro to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users.', 'progressify'); ?>
           </p>
           <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
             <?php echo esc_html(Utils::getUpgradeLabel()); ?>
@@ -187,7 +187,7 @@ if (!defined('ABSPATH')) {
         <?php else: ?>
         <div class="mt-5 w-full flex flex-col bg-blue-50 rounded-xl p-3">
           <p class="text-wrap text-[13px] text-blue-600">
-            <?php esc_html_e('Upgrade to Pro to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like.', 'progressify'); ?>
+            <?php esc_html_e('Enable Pro to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like.', 'progressify'); ?>
           </p>
           <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
             <?php echo esc_html(Utils::getUpgradeLabel()); ?>
@@ -463,7 +463,7 @@ if (!defined('ABSPATH')) {
         </div>
         <div class="ms-4">
           <span class="text-wrap text-[13px] text-blue-600">
-            <?php esc_html_e('Upgrade to Pro to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app.', 'progressify'); ?>
+            <?php esc_html_e('Enable Pro to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app.', 'progressify'); ?>
           </span>
           <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
             <?php echo esc_html(Utils::getUpgradeLabel()); ?>
@@ -629,7 +629,7 @@ if (!defined('ABSPATH')) {
           </div>
           <div class="flex justify-between items-center">
             <div class="relative inline-block">
-              <input type="checkbox" id="notificationVibration" name="notificationVibration" class="relative w-11 h-6 !p-px bg-gray-100 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start">
+              <input type="checkbox" id="notificationVibration" name="notificationVibration" class="relative w-11 h-6 !p-px bg-gray-200 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start">
             </div>
           </div>
         </label>
@@ -656,7 +656,7 @@ if (!defined('ABSPATH')) {
           </div>
           <div class="flex justify-between items-center">
             <div class="relative inline-block">
-              <input type="checkbox" id="notificationPersistent" name="notificationPersistent" class="relative w-11 h-6 !p-px bg-gray-100 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start">
+              <input type="checkbox" id="notificationPersistent" name="notificationPersistent" class="relative w-11 h-6 !p-px bg-gray-200 !border-transparent !border text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-blue-600 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none checked:bg-none checked:text-blue-600 checked:border-blue-600 focus:checked:border-blue-600 before:inline-block before:!size-5 before:bg-white checked:before:bg-white checked:before:m-0 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200 text-start">
             </div>
           </div>
         </label>

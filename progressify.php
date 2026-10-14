@@ -4,7 +4,7 @@
 Plugin Name: Progressify
 Description: Empower your website with Progressive Web App (PWA) features and give it a true app-like experience with install prompts, offline access, push notifications, advanced UI components, powerful web capabilities, detailed analytics, & more.
 Plugin URI: https://daftplug.com/progressify/
-Version: 1.4.1
+Version: 1.4.2
 Author: DaftPlug
 Author URI: https://daftplug.com/
 License: GPLv3
@@ -65,10 +65,6 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
                     'bundle_id'                      => '20420',
                     'bundle_public_key'              => 'pk_fe5ea0f481c10a8938d37ffed52b9',
                     'bundle_license_auto_activation' => true,
-                    'trial'                          => [
-                        'days'               => 14,
-                        'is_require_payment' => true,
-                    ],
                     'menu'                           => [
                         'slug'       => 'progressify',
                         'first-path' => 'admin.php?page=progressify',
@@ -87,10 +83,31 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
     }
     // Init Freemius.
     \DaftPlug\Progressify\progressify_pro();
+    // No trials anywhere: Pro is enabled from daftplug.com. Removing the
+    // 'trial' config only clears the SDK's own trial-days value — it still
+    // offers a trial whenever the API has told it the plan has one, which is
+    // what kept the "Start Trial" menu item and its counter alive. This is the
+    // supported way to refuse, and it also stops the promotion re-arming.
+    \DaftPlug\Progressify\progressify_pro()->add_filter( 'show_trial', '__return_false' );
+    // The promotion is a sticky notice, so an install that already saw one
+    // keeps it until it is retracted. Clear it once rather than waiting for a
+    // user to dismiss something we no longer offer.
+    add_action( 'admin_init', function () {
+        if ( get_option( 'progressify_trial_retracted' ) ) {
+            return;
+        }
+        // FS_Admin_Notices::instance() is a singleton keyed on the slug, so this
+        // is the same manager the SDK built during init; Freemius keeps its own
+        // reference private and exposes no getter.
+        if ( class_exists( 'FS_Admin_Notices' ) ) {
+            \FS_Admin_Notices::instance( 'progressify' )->remove_sticky( 'trial_promotion' );
+        }
+        update_option( 'progressify_trial_retracted', 1, false );
+    } );
     // Signal that SDK was initiated.
     do_action( 'progressify_pro_loaded' );
     // Define Constants
-    define( 'PROGRESSIFY_VERSION', '1.4.1' );
+    define( 'PROGRESSIFY_VERSION', '1.4.2' );
     define( 'PROGRESSIFY_FILE', __FILE__ );
     define( 'PROGRESSIFY_BASENAME', plugin_basename( __FILE__ ) );
     define( 'PROGRESSIFY_DIR_URL', plugin_dir_url( __FILE__ ) );

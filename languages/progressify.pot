@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Progressify 1.4.1\n"
+"Project-Id-Version: Progressify 1.4.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/progressify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-26T08:38:03+00:00\n"
+"POT-Creation-Date: 2026-08-28T19:48:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: progressify.php
 #: includes/admin/classes/DashboardWidget.php:141
-#: includes/admin/classes/UI.php:315
+#: includes/admin/classes/UI.php:321
 msgid "Progressify"
 msgstr ""
 
@@ -119,11 +119,11 @@ msgstr ""
 msgid "PWA score is %s — open the overview for what to fix next."
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:327
+#: includes/admin/classes/DashboardWidget.php:326
 msgid "Make it feel like a real app"
 msgstr ""
 
-#: includes/admin/classes/DashboardWidget.php:328
+#: includes/admin/classes/DashboardWidget.php:327
 msgid "Native Android and iOS apps, plus deeper analytics on your PWA users."
 msgstr ""
 
@@ -172,7 +172,7 @@ msgid "Unlock the full power of Progressify"
 msgstr ""
 
 #: includes/admin/classes/Notices.php:212
-msgid "Upgrade to Progressify Pro to unlock all advanced features and priority support."
+msgid "Enable Progressify Pro to unlock all advanced features and priority support."
 msgstr ""
 
 #: includes/admin/classes/Notices.php:215
@@ -259,11 +259,11 @@ msgstr ""
 msgid "The plugin was installed but its main file could not be found."
 msgstr ""
 
-#: includes/admin/classes/UI.php:324
+#: includes/admin/classes/UI.php:330
 msgid "Get Support"
 msgstr ""
 
-#: includes/admin/classes/UI.php:343
+#: includes/admin/classes/UI.php:349
 msgid "All rights reserved."
 msgstr ""
 
@@ -276,7 +276,7 @@ msgid "Number of users who installed your web app and are actively using it as P
 msgstr ""
 
 #: includes/admin/views/overview.php:63
-msgid "Upgrade to Pro to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users."
+msgid "Enable Pro to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users."
 msgstr ""
 
 #: includes/admin/views/overview.php:77
@@ -316,7 +316,7 @@ msgid "Excellent"
 msgstr ""
 
 #: includes/admin/views/overview.php:190
-msgid "Upgrade to Pro to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like."
+msgid "Enable Pro to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like."
 msgstr ""
 
 #: includes/admin/views/overview.php:205
@@ -370,7 +370,7 @@ msgid "The push notification will be sent to all of your subscribers."
 msgstr ""
 
 #: includes/admin/views/overview.php:466
-msgid "Upgrade to Pro to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app."
+msgid "Enable Pro to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app."
 msgstr ""
 
 #: includes/admin/views/overview.php:477
@@ -2582,12 +2582,8 @@ msgstr ""
 msgid "Thank you for subscribing. You’ll now receive important updates from us."
 msgstr ""
 
-#: includes/helpers/Utils.php:320
-msgid "Try Pro Free"
-msgstr ""
-
-#: includes/helpers/Utils.php:320
-msgid "Upgrade to Pro"
+#: includes/helpers/Utils.php:326
+msgid "Enable Pro"
 msgstr ""
 
 #: assets/js/darkMode__premium_only.js:381

@@ -209,7 +209,7 @@ class Notices
     <img class="progressify-notice-logo" src="<?php echo $logoUrl; ?>" alt="Progressify" />
     <div class="progressify-notice-body">
       <h3 class="progressify-notice-title"><?php esc_html_e('Unlock the full power of Progressify', 'progressify'); ?></h3>
-      <p><?php esc_html_e('Upgrade to Progressify Pro to unlock all advanced features and priority support.', 'progressify'); ?></p>
+      <p><?php esc_html_e('Enable Progressify Pro to unlock all advanced features and priority support.', 'progressify'); ?></p>
       <p class="progressify-notice-actions">
         <a href="<?php echo esc_url(Utils::getUpgradeUrl()); ?>" class="button button-primary"><?php echo esc_html(Utils::getUpgradeLabel()); ?></a>
         <button type="button" class="button button-secondary progressify-notice-dismiss"><?php esc_html_e('Dismiss', 'progressify'); ?></button>

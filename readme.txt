@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -62,7 +62,7 @@ The free version turns your site into a fully working, installable PWA. **[Progr
 - **Custom CSS & JS** – Style and script your PWA layer independently of your theme.
 - **Every Advanced Setting** – All offline strategies, display options and fine-grained controls unlocked.
 - **Priority Support** – Direct help from the team instead of the public support forum.
-- **14-Day Free Trial** – Start a free trial of Pro right inside the plugin and unlock every Pro feature. A card is required and nothing is charged for 14 days. Keep it for $29.99 for Progressify alone, or become a DaftPlug Pro member and get every one of our All-in-One Pro plugins in a single membership at [daftplug.com/pricing](https://daftplug.com/pricing/).
+- **Simple Pricing** – Unlock Progressify Pro with a DaftPlug Pro membership (one licence covers every All-in-One Pro plugin). Plans are at [daftplug.com/pricing](https://daftplug.com/pricing/).
 
 **[See everything in Progressify Pro →](https://daftplug.com/progressify/)**
 
@@ -118,12 +118,11 @@ Progressify is compatible with any device that supports modern browsers—includ
 
 **What is the difference between the free and Pro versions?**
 
-The free version gives you a complete, installable PWA: web app manifest, service worker, install prompts, offline usage, push notifications and the dashboard. [Progressify Pro](https://daftplug.com/progressify/) adds the app-like UI components (tab bar, dark mode, pull-to-refresh, page transitions and more), advanced install overlays, push notification automations, detailed user analytics, advanced web capabilities, custom CSS/JS, every advanced setting and priority support. You can start a 14-day free trial of Pro from inside the plugin — a card is required and nothing is charged for 14 days — and it is $29.99 to continue afterwards. If you use more than one of our plugins, a [DaftPlug Pro membership](https://daftplug.com/pricing/) covers all our All-in-One Pro plugins in one subscription.
+The free version gives you a complete, installable PWA: web app manifest, service worker, install prompts, offline usage, push notifications and the dashboard. [Progressify Pro](https://daftplug.com/progressify/) adds the app-like UI components (tab bar, dark mode, pull-to-refresh, page transitions and more), advanced install overlays, push notification automations, detailed user analytics, advanced web capabilities, custom CSS/JS, every advanced setting and priority support. Pro unlocks with a [DaftPlug Pro membership](https://daftplug.com/pricing/) that covers every All-in-One Pro plugin under one licence. Plans and site counts are on that pricing page.
 
 **Where can I see documentation and pricing?**
 
 Everything — the full feature list, screenshots, documentation and Pro pricing — is at [daftplug.com/progressify](https://daftplug.com/progressify/).
-
 
 == Screenshots ==
 
@@ -133,8 +132,16 @@ Everything — the full feature list, screenshots, documentation and Pro pricing
 4. **Add To Home Screen** - Let users install your site on their home screens in seconds, giving it a true app-like experience.
 5. **App-like UI Components** - Seamlessly integrate features such as loaders, pull-to-refresh, dark mode, navigation tabs, and more.
 
-
 == Changelog ==
+= 1.4.2 =
+* Improvement: Pro is now enabled from daftplug.com; the in-plugin popup sends you straight to pricing instead of running checkout inside wp-admin
+* Improvement: Every call to action and every prompt now reads "Enable Pro" rather than "Upgrade to Pro"
+* Improvement: Redesigned the Pro popup: seven benefits instead of two terms lines, an Enable Pro switch that flips as it opens the store, and it now closes on Escape and returns focus where you left it
+* Fix: Removed the 14-day free trial from the plugin description, which no longer offers one
+* Improvement: Free installs show a count badge on the admin menu so the Pro build is visible without opening anything
+* Improvement: Removed the free trial offer, including the leftover "Start Trial" item in the plugin menu
+* Improvement: The Freemius checkout script is no longer loaded on admin pages
+
 = 1.4.1 =
 * Improvement: Platform support moved from the dashboard to a new General section in Settings
 * Improvement: Dashboard now summarises the last 30 days of installs alongside the active user count
@@ -255,23 +262,3 @@ This plugin connects to external services to provide specific functionality. Bel
 Notes:
 - OneSignal and Webpushr integrations are conditional and only load if those plugins are active on your site.
 - Web push delivery uses the standard browser push endpoints associated with each subscription (e.g., services operated by browser vendors). The specific endpoint domain varies per browser and is not controlled by this plugin.
-
-== Source Code and Build Instructions ==
-
-This plugin uses modern tooling (Tailwind CSS and esbuild) to produce minified assets for distribution. The human‑readable source code is included in the plugin:
-
-- Admin JS and CSS source: `assets/_src/`
-
-Build prerequisites: Node.js and npm.
-
-Basic development build:
-
-1. Install dev dependencies.
-2. Build assets in development mode.
-
-Third‑party libraries used in compiled assets include:
-
-- esbuild – https://esbuild.github.io/
-- Tailwind CSS – https://tailwindcss.com/
-
-The full, human‑readable sources for all minified files are present within the plugin as listed above. If you have any trouble locating sources, please open an issue in the WordPress.org support forum for this plugin.

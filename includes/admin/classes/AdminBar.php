@@ -73,8 +73,8 @@ class AdminBar
         'parent' => 'progressify',
         'title' => Utils::getUpgradeLabel(),
         // Via the SDK so the link follows the install's licence state. Admin\UI
-        // filters Freemius' `pricing_url` onto the marketing page, so this
-        // lands in the same place without a second hardcoded copy of the URL.
+        // filters Freemius' `pricing_url` onto Utils::getUpgradeUrl(), so this
+        // opens the Pro popup without a second hardcoded copy of the URL.
         'href' => \DaftPlug\Progressify\progressify_pro()->get_upgrade_url(),
       ]);
     }

@@ -173,7 +173,16 @@ class UI
       $menu_label .= ' Pro';
     }
 
-    add_menu_page($menu_label, $menu_label, 'manage_options', 'progressify', [$this, 'renderOverviewPage'], plugins_url('assets/media/icons/menu.png', PROGRESSIFY_FILE), 55);
+    // Free builds carry core's own count bubble, the one Plugins and Comments
+    // use. It is the only thing in the sidebar that reliably pulls the eye,
+    // and it flags that Pro exists without spending a word on it. Menu title
+    // only: the page title becomes the browser tab, where markup would show.
+    $menu_title = $menu_label;
+    if (!Utils::hasActivePro()) {
+      $menu_title .= ' <span class="awaiting-mod"><span class="pending-count">1</span></span>';
+    }
+
+    add_menu_page($menu_label, $menu_title, 'manage_options', 'progressify', [$this, 'renderOverviewPage'], plugins_url('assets/media/icons/menu.png', PROGRESSIFY_FILE), 55);
 
     add_submenu_page('progressify', 'Overview', 'Overview', 'manage_options', 'progressify-overview', [$this, 'renderOverviewPage'], 1);
     add_submenu_page('progressify', 'Settings', 'Settings', 'manage_options', 'progressify-settings', [$this, 'renderSettingsPage'], 2);
@@ -215,7 +224,7 @@ class UI
       $js = "
         document.addEventListener('DOMContentLoaded', function () {
           const fsUpgradeItems = document.querySelectorAll(
-            'span.fs-submenu-item.pricing.upgrade-mode'
+            'span.fs-submenu-item.pricing'
           );
 
           fsUpgradeItems.forEach(function(fsUpgradeItem) {
@@ -254,10 +263,6 @@ class UI
       // enqueue it — and silently breaks when nothing does.
       $dependencies[] = 'wp-api-request';
 
-      // Load Freemius
-      wp_enqueue_script('progressify-freemius', 'https://checkout.freemius.com/js/v1/', $dependencies, PROGRESSIFY_VERSION, true);
-      $dependencies[] = 'progressify-freemius';
-
       // load admin styles and scripts
       wp_enqueue_style('progressify-admin', plugins_url('assets/css/admin.min.css', PROGRESSIFY_FILE), [], PROGRESSIFY_VERSION);
       wp_enqueue_script('progressify-admin', plugins_url('assets/js/admin.min.js', PROGRESSIFY_FILE), $dependencies, PROGRESSIFY_VERSION, true);
@@ -283,7 +288,8 @@ class UI
           'iconUrl' => PwaAssets::getPwaIconUrl('maskable', 180),
           'adminUrl' => trailingslashit(admin_url('/', 'https')),
           'hasActivePro' => Utils::hasActivePro(),
-          'trialAvailable' => Utils::canOfferTrial(),
+          'pricingUrl' => Utils::getPricingUrl(),
+          'proInfoUrl' => Utils::getProInfoUrl(),
           'upgradeLabel' => Utils::getUpgradeLabel(),
           'settings' => get_option('progressify_settings', []),
         ]),

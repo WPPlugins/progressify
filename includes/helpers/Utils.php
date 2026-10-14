@@ -295,29 +295,35 @@ final class Utils
   }
 
   /**
-   * A trial is only ever offered by the free build, and only once.
+   * Where the in-admin "Enable Pro" CTAs point.
    *
-   * is_premium() reports which build is running, not licence state, so the Pro
-   * build can never offer a trial: an expired trial and an expired licence both
-   * fall through to the paid upgrade.
+   * Still the plugin's own page rather than the store: the click opens the Pro
+   * popup in place, and only the button inside it leaves for daftplug.com.
    */
-  public static function canOfferTrial()
-  {
-    $fs = \DaftPlug\Progressify\progressify_pro();
-
-    return !$fs->is_premium() && !$fs->is_trial_utilized();
-  }
-
   public static function getUpgradeUrl()
   {
-    $action = self::canOfferTrial() ? 'tryProFree' : 'upgradeToPro';
-
-    return admin_url('admin.php?page=progressify&' . $action . '=true');
+    return admin_url('admin.php?page=progressify&upgradeToPro=true');
   }
 
+  /** The store page the popup's button opens. */
+  public static function getPricingUrl($utmSource = 'plugin-admin-area')
+  {
+    return "https://daftplug.com/pricing/?utm_source={$utmSource}&utm_medium=progressify-admin-page&utm_campaign=upgrade-to-pro";
+  }
+
+  /** This plugin's own marketing page, for readers who want detail before price. */
+  public static function getProInfoUrl($utmSource = 'plugin-admin-area')
+  {
+    return "https://daftplug.com/progressify/?utm_source={$utmSource}&utm_medium=progressify-admin-page&utm_campaign=learn-more";
+  }
+
+  /**
+   * "Enable", not "Upgrade": Pro reads as a switch the site owner turns on
+   * rather than purely a transaction, and every CTA now says the same thing.
+   */
   public static function getUpgradeLabel()
   {
-    return self::canOfferTrial() ? __('Try Pro Free', 'progressify') : __('Upgrade to Pro', 'progressify');
+    return __('Enable Pro', 'progressify');
   }
 
   public static function getContent($file)

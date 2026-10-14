@@ -315,9 +315,8 @@ class DashboardWidget
    *
    * URL comes from the SDK rather than being hardcoded, so it follows the
    * install's licence state and stays routed through the `pricing_url` filter
-   * that Admin\UI already points at the marketing page. No trial variant: that
-   * filter returns one fixed URL, so get_trial_url() would resolve to the same
-   * page and the label would promise something the page can't deliver.
+   * that Admin\UI already points at. For a free install that resolves to the
+   * plugin's own page with `?upgradeToPro=true`, which opens the Pro popup.
    */
   private function renderUpgrade()
   {
