@@ -45,7 +45,7 @@ class Manifest {
         }
         // Defaults from saved settings
         $manifestName = trim( sanitize_text_field( Utils::getSetting( 'appName' ) ) );
-        $manifestShortName = trim( sanitize_text_field( substr( (string) Utils::getSetting( 'shortName' ), 0, 30 ) ) );
+        $manifestShortName = trim( sanitize_text_field( Utils::limitChars( (string) Utils::getSetting( 'shortName' ), 30 ) ) );
         $manifestDescription = trim( sanitize_text_field( Utils::getSetting( 'description' ) ) );
         $manifestStartUrlPath = trim( sanitize_text_field( (string) Utils::getSetting( 'startPagePath' ) ) );
         // Build an absolute start URL from the home-relative path so it always stays

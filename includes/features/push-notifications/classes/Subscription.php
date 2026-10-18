@@ -109,6 +109,175 @@ class Subscription {
         wp_cache_incr( 'progressify_push_subscribers_cache_version', 1, 'progressify' );
     }
 
+    /**
+     * Push-service hosts a stored endpoint is allowed to use.
+     *
+     * `exact` matches the host itself. `suffix` matches that host and any
+     * subdomain, which is how WNS addresses its endpoints.
+     *
+     * @return array{exact: string[], suffix: string[]}
+     */
+    public static function getAllowedPushEndpointHosts() {
+        $hosts = [
+            'exact'  => [
+                'fcm.googleapis.com',
+                'updates.push.services.mozilla.com',
+                'web.push.apple.com',
+                'updates.push.services.brave.com'
+            ],
+            'suffix' => ['notify.windows.com'],
+        ];
+        $filtered = apply_filters( 'progressify_push_endpoint_hosts', $hosts );
+        if ( !is_array( $filtered ) || !isset( $filtered['exact'], $filtered['suffix'] ) || !is_array( $filtered['exact'] ) || !is_array( $filtered['suffix'] ) ) {
+            return $hosts;
+        }
+        $normalize = function ( $list ) {
+            $out = [];
+            foreach ( $list as $host ) {
+                if ( !is_string( $host ) ) {
+                    continue;
+                }
+                $host = strtolower( trim( $host ) );
+                $host = ltrim( $host, '.' );
+                if ( $host === '' || strpos( $host, '/' ) !== false || strpos( $host, '%' ) !== false || strpos( $host, ' ' ) !== false ) {
+                    continue;
+                }
+                $out[] = $host;
+            }
+            return array_values( array_unique( $out ) );
+        };
+        return [
+            'exact'  => $normalize( $filtered['exact'] ),
+            'suffix' => $normalize( $filtered['suffix'] ),
+        ];
+    }
+
+    /**
+     * Whether a push endpoint is an https URL on an allowlisted push service.
+     */
+    public static function isAllowedPushEndpoint( $endpoint ) {
+        $endpoint = trim( (string) $endpoint );
+        if ( $endpoint === '' || strlen( $endpoint ) > 500 ) {
+            return false;
+        }
+        $parts = wp_parse_url( $endpoint );
+        if ( !is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
+            return false;
+        }
+        if ( strtolower( $parts['scheme'] ) !== 'https' ) {
+            return false;
+        }
+        if ( !empty( $parts['user'] ) || !empty( $parts['pass'] ) ) {
+            return false;
+        }
+        if ( isset( $parts['port'] ) && (int) $parts['port'] !== 443 ) {
+            return false;
+        }
+        $host = strtolower( $parts['host'] );
+        if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
+            return false;
+        }
+        $hosts = self::getAllowedPushEndpointHosts();
+        $allowed = in_array( $host, $hosts['exact'], true );
+        if ( !$allowed ) {
+            foreach ( $hosts['suffix'] as $suffix ) {
+                if ( $host === $suffix ) {
+                    $allowed = true;
+                    break;
+                }
+                $needle = '.' . $suffix;
+                $needleLength = strlen( $needle );
+                if ( strlen( $host ) > $needleLength && substr( $host, -$needleLength ) === $needle ) {
+                    $allowed = true;
+                    break;
+                }
+            }
+        }
+        return (bool) apply_filters( 'progressify_is_allowed_push_endpoint', $allowed, $endpoint );
+    }
+
+    /**
+     * SQL fragment that keeps only allowlisted https endpoints.
+     *
+     * @return array{0: string, 1: string[]}
+     */
+    public static function getEndpointAllowlistWhere() {
+        $hosts = self::getAllowedPushEndpointHosts();
+        $clauses = [];
+        $args = [];
+        foreach ( $hosts['exact'] as $host ) {
+            $clauses[] = 'endpoint LIKE %s';
+            $args[] = 'https://' . $host . '/%';
+        }
+        foreach ( $hosts['suffix'] as $suffix ) {
+            $clauses[] = 'endpoint LIKE %s';
+            $args[] = 'https://' . $suffix . '/%';
+            $clauses[] = 'endpoint LIKE %s';
+            $args[] = 'https://%.' . $suffix . '/%';
+        }
+        if ( empty( $clauses ) ) {
+            return ['1=0', []];
+        }
+        return ['(' . implode( ' OR ', $clauses ) . ')', $args];
+    }
+
+    /**
+     * auth is 16 bytes and p256dh is the 65-byte uncompressed P-256 point.
+     * Browsers send both as base64 or base64url.
+     */
+    public static function hasValidSubscriptionKeys( $authKey, $p256dhKey ) {
+        $auth = self::decodeWebPushKey( $authKey );
+        $p256dh = self::decodeWebPushKey( $p256dhKey );
+        // 0x04 is the uncompressed-point marker. The push library rejects anything else.
+        return $auth !== false && strlen( $auth ) === 16 && $p256dh !== false && strlen( $p256dh ) === 65 && isset( $p256dh[0] ) && $p256dh[0] === "\x04";
+    }
+
+    private static function decodeWebPushKey( $key ) {
+        $key = trim( (string) $key );
+        if ( $key === '' || strlen( $key ) > 200 ) {
+            return false;
+        }
+        if ( !preg_match( '/^[A-Za-z0-9+\\/=_-]+$/', $key ) ) {
+            return false;
+        }
+        $padded = strtr( $key, '-_', '+/' );
+        $remainder = strlen( $padded ) % 4;
+        if ( $remainder ) {
+            $padded .= str_repeat( '=', 4 - $remainder );
+        }
+        $raw = base64_decode( $padded, true );
+        if ( $raw === false ) {
+            return false;
+        }
+        return $raw;
+    }
+
+    /**
+     * Per-IP cap on public subscribe and update calls.
+     */
+    public static function isPushSubscribeRateLimited() {
+        $ip = ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+        $ip = apply_filters( 'progressify_push_subscribe_ip', $ip );
+        if ( !is_string( $ip ) || $ip === '' ) {
+            $ip = 'unknown';
+        }
+        $limit = (int) apply_filters( 'progressify_push_subscribe_rate_limit', 8 );
+        $window = (int) apply_filters( 'progressify_push_subscribe_rate_window', 10 * MINUTE_IN_SECONDS );
+        if ( $limit < 1 ) {
+            $limit = 8;
+        }
+        if ( $window < 1 ) {
+            $window = 10 * MINUTE_IN_SECONDS;
+        }
+        $key = 'progressify_push_rl_' . md5( $ip );
+        $count = (int) get_transient( $key );
+        if ( $count >= $limit ) {
+            return true;
+        }
+        set_transient( $key, $count + 1, $window );
+        return false;
+    }
+
     public static function createSubscribersTable() {
         global $wpdb;
         $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
@@ -262,15 +431,26 @@ class Subscription {
     public function addSubscription( \WP_REST_Request $request ) {
         global $wpdb;
         $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
+        if ( self::isPushSubscribeRateLimited() ) {
+            return new \WP_Error('subscription_rate_limited', __( 'Too many subscription attempts. Please try again later.', 'progressify' ), [
+                'status' => 429,
+            ]);
+        }
         $endpoint = sanitize_text_field( $request->get_param( 'endpoint' ) );
         $authKey = sanitize_text_field( $request->get_param( 'authKey' ) );
         $p256dhKey = sanitize_text_field( $request->get_param( 'p256dhKey' ) );
         $contentEncoding = sanitize_text_field( $request->get_param( 'contentEncoding' ) );
+        $contentEncoding = ( in_array( $contentEncoding, ['aes128gcm', 'aesgcm'], true ) ? $contentEncoding : 'aes128gcm' );
         // The endpoint is both the delivery address and the key every other query
         // in here matches on, so a row without one can never be pushed to, updated
         // or removed - it just accumulates. Reject instead of storing it.
-        if ( empty( $endpoint ) ) {
-            return new \WP_Error('subscription_invalid', 'Missing subscription endpoint.', [
+        if ( empty( $endpoint ) || !self::isAllowedPushEndpoint( $endpoint ) ) {
+            return new \WP_Error('subscription_invalid', __( 'That push endpoint is not supported.', 'progressify' ), [
+                'status' => 400,
+            ]);
+        }
+        if ( !self::hasValidSubscriptionKeys( $authKey, $p256dhKey ) ) {
+            return new \WP_Error('subscription_invalid', __( 'The subscription keys are not valid.', 'progressify' ), [
                 'status' => 400,
             ]);
         }
@@ -441,10 +621,25 @@ class Subscription {
     public function updateSubscription( \WP_REST_Request $request ) {
         global $wpdb;
         $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
+        if ( self::isPushSubscribeRateLimited() ) {
+            return new \WP_Error('subscription_rate_limited', __( 'Too many subscription attempts. Please try again later.', 'progressify' ), [
+                'status' => 429,
+            ]);
+        }
         $oldEndpoint = sanitize_text_field( $request->get_param( 'oldEndpoint' ) );
         $newEndpoint = sanitize_text_field( $request->get_param( 'newEndpoint' ) );
         $newAuthKey = sanitize_text_field( $request->get_param( 'newAuthKey' ) );
         $newP256dhKey = sanitize_text_field( $request->get_param( 'newP256dhKey' ) );
+        if ( empty( $oldEndpoint ) || !self::isAllowedPushEndpoint( $newEndpoint ) ) {
+            return new \WP_Error('subscription_invalid', __( 'That push endpoint is not supported.', 'progressify' ), [
+                'status' => 400,
+            ]);
+        }
+        if ( !self::hasValidSubscriptionKeys( $newAuthKey, $newP256dhKey ) ) {
+            return new \WP_Error('subscription_invalid', __( 'The subscription keys are not valid.', 'progressify' ), [
+                'status' => 400,
+            ]);
+        }
         $updateData = [
             'endpoint'   => $newEndpoint,
             'auth_key'   => $newAuthKey,

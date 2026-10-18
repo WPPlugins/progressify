@@ -84,7 +84,7 @@ esc_html_e( 'Enter the message you want to show your users on push prompt.', 'pr
             <textarea name="pushPromptMessage" class="resize-none py-2 px-3 block w-full min-h-24 border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none [field-sizing:content]" placeholder="<?php 
 esc_html_e( 'Enter Message', 'progressify' );
 ?>" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="4" required><?php 
-echo ( \DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? esc_attr( Utils::getSetting( 'pushPromptMessage' ) ) : '' );
+echo ( \DaftPlug\Progressify\progressify_pro()->can_use_premium_code__premium_only() ? esc_textarea( Utils::resolvePromptText( 'pushPromptMessage' ) ) : '' );
 ?></textarea>
           </div>
           <div id="settingPushPromptTimeout">

@@ -377,7 +377,7 @@ esc_html_e( 'Set the text to display as the title on installation prompts and as
         <input name="installationPromptsText" type="text" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php 
 esc_html_e( 'Enter Text', 'progressify' );
 ?>" value="<?php 
-echo esc_attr( Utils::getSetting( 'installationPromptsText' ) );
+echo esc_attr( Utils::resolvePromptText( 'installationPromptsText' ) );
 ?>" autocomplete="off" required>
       </div>
       <div id="settingPromptsTimeout">
@@ -433,7 +433,7 @@ esc_html_e( 'Message', 'progressify' );
           <textarea name="installationPromptsOverlayBannerMessage" class="overflow-hidden resize-none py-2 px-3 block w-full min-h-24 border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none [field-sizing:content]" placeholder="<?php 
 esc_html_e( 'Enter Banner Message', 'progressify' );
 ?>" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><?php 
-echo esc_textarea( Utils::getSetting( 'installationPromptsOverlayBannerMessage' ) );
+echo esc_textarea( Utils::resolvePromptText( 'installationPromptsOverlayBannerMessage' ) );
 ?></textarea>
         </div>
       </div>

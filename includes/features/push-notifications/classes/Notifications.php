@@ -52,6 +52,13 @@ class Notifications {
         $clientOptions = apply_filters( 'progressify_webpush_client_options', [
             'verify' => ABSPATH . WPINC . '/certificates/ca-bundle.crt',
         ] );
+        if ( !is_array( $clientOptions ) ) {
+            $clientOptions = [];
+        }
+        // A push service that redirects must not be followed off the allowlisted host.
+        if ( !array_key_exists( 'allow_redirects', $clientOptions ) ) {
+            $clientOptions['allow_redirects'] = false;
+        }
         $webPush = new WebPush(
             $auth,
             $defaultOptions,
@@ -112,11 +119,20 @@ class Notifications {
             if ( false === $subscribers ) {
                 switch ( true ) {
                     case $to === 'everyone':
-                        // Free tier: the 20 earliest subscribers. Ordered by id, not date -
-                        // date holds display-formatted strings on rows from older versions,
-                        // which sort alphabetically.
-                        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-                        $subscribers = $wpdb->get_results( "SELECT * FROM {$wpdb->progressify_push_notifications_subscribers_table} ORDER BY id ASC LIMIT 20", ARRAY_A );
+                        // Free tier: the 20 most recent subscribers whose endpoint is still
+                        // on an allowlisted push service. Newest first, so leftover junk
+                        // rows from before that check cannot occupy the free send list.
+                        // Ordered by id, not date: date holds display-formatted strings on
+                        // rows from older versions, which sort alphabetically.
+                        list( $allowWhere, $allowArgs ) = \DaftPlug\Progressify\Features\PushNotifications\Subscription::getEndpointAllowlistWhere();
+                        $freeSql = "SELECT * FROM {$wpdb->progressify_push_notifications_subscribers_table} WHERE {$allowWhere} ORDER BY id DESC LIMIT 20";
+                        if ( empty( $allowArgs ) ) {
+                            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared
+                            $subscribers = $wpdb->get_results( $freeSql, ARRAY_A );
+                        } else {
+                            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+                            $subscribers = $wpdb->get_results( call_user_func_array( [$wpdb, 'prepare'], array_merge( [$freeSql], $allowArgs ) ), ARRAY_A );
+                        }
                         break;
                     case $isEndpointTarget:
                         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
@@ -149,7 +165,61 @@ class Notifications {
                     'error' => 'No subscribers found for the specified target',
                 ];
             }
-            // Queue notifications
+            $result = self::sendToSubscriberRows( $subscribers, $notificationData );
+            if ( !empty( $result['error'] ) && empty( $result['reports'] ) ) {
+                return $result;
+            }
+            return $result['reports'] ?? [];
+        } catch ( \Throwable $e ) {
+            // Throwable, not Exception: a PHP Error raised anywhere in the web-push
+            // or guzzle stack (a missing function on a site with a conflicting
+            // vendor bundle, say) would otherwise escape and take the whole request
+            // down with it. Sending a notification is never worth 500ing the caller,
+            // and the caller here is often subscribe itself.
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+            error_log( 'Progressify: push notification send failed: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
+            return [
+                'error'   => true,
+                'message' => $e->getMessage(),
+            ];
+        }
+    }
+
+    /**
+     * Deliver one payload to an already-loaded set of subscriber rows.
+     *
+     * Rows whose endpoint or keys would be rejected on subscribe are skipped,
+     * so a later send cannot call a URL that was stored before that check.
+     *
+     * @return array{sent: int, failed: int, reports: array, error?: bool, message?: string}
+     */
+    public static function sendToSubscriberRows( $subscribers, $notificationData = [] ) {
+        global $wpdb;
+        $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
+        $subscribers = array_values( array_filter( (array) $subscribers, function ( $subscriber ) {
+            return is_array( $subscriber ) && \DaftPlug\Progressify\Features\PushNotifications\Subscription::isAllowedPushEndpoint( $subscriber['endpoint'] ?? '' ) && \DaftPlug\Progressify\Features\PushNotifications\Subscription::hasValidSubscriptionKeys( $subscriber['auth_key'] ?? '', $subscriber['p256dh_key'] ?? '' );
+        } ) );
+        if ( empty( $subscribers ) ) {
+            return [
+                'sent'    => 0,
+                'failed'  => 0,
+                'reports' => [],
+                'error'   => true,
+                'message' => 'No subscribers found for the specified target',
+            ];
+        }
+        $payload = wp_json_encode( $notificationData );
+        if ( !is_string( $payload ) ) {
+            return [
+                'sent'    => 0,
+                'failed'  => 0,
+                'reports' => [],
+                'error'   => true,
+                'message' => 'Notification payload could not be encoded',
+            ];
+        }
+        try {
+            $webPush = self::setupWebPush();
             foreach ( $subscribers as $subscriber ) {
                 $subscription = Subscription::create( [
                     'endpoint'        => $subscriber['endpoint'],
@@ -157,13 +227,16 @@ class Notifications {
                     'authToken'       => $subscriber['auth_key'],
                     'contentEncoding' => $subscriber['content_encoding'] ?? 'aesgcm',
                 ] );
-                $webPush->queueNotification( $subscription, json_encode( $notificationData ) );
+                $webPush->queueNotification( $subscription, $payload );
             }
             $reports = [];
+            $sent = 0;
+            $failed = 0;
             $removedExpired = false;
             foreach ( $webPush->flush() as $report ) {
                 $endpoint = $report->getRequest()->getUri()->__toString();
                 if ( $report->isSuccess() ) {
+                    $sent++;
                     $reports[] = [
                         'status'   => 'success',
                         'endpoint' => $endpoint,
@@ -180,6 +253,7 @@ class Notifications {
                         ], ['%s'] );
                         $removedExpired = true;
                     }
+                    $failed++;
                     $reports[] = [
                         'status'   => 'failed',
                         'endpoint' => $endpoint,
@@ -190,16 +264,18 @@ class Notifications {
             if ( $removedExpired ) {
                 \DaftPlug\Progressify\Features\PushNotifications\Subscription::bumpSubscribersCacheVersion();
             }
-            return $reports;
+            return [
+                'sent'    => $sent,
+                'failed'  => $failed,
+                'reports' => $reports,
+            ];
         } catch ( \Throwable $e ) {
-            // Throwable, not Exception: a PHP Error raised anywhere in the web-push
-            // or guzzle stack (a missing function on a site with a conflicting
-            // vendor bundle, say) would otherwise escape and take the whole request
-            // down with it. Sending a notification is never worth 500ing the caller,
-            // and the caller here is often subscribe itself.
             // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
             error_log( 'Progressify: push notification send failed: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
             return [
+                'sent'    => 0,
+                'failed'  => 0,
+                'reports' => [],
                 'error'   => true,
                 'message' => $e->getMessage(),
             ];
@@ -230,26 +306,96 @@ class Notifications {
             'actions'            => [],
         ];
         $sentReport = $this->sendPushNotification( 'everyone', $pushNotificationData );
-        // Process the report
-        $sent = 0;
-        $failed = 0;
-        if ( is_array( $sentReport ) ) {
-            foreach ( $sentReport as $report ) {
-                if ( $report['status'] === 'success' ) {
-                    $sent++;
-                } else {
-                    $failed++;
-                }
-            }
+        if ( is_array( $sentReport ) && isset( $sentReport[0] ) && is_array( $sentReport[0] ) ) {
             return new \WP_REST_Response([
                 'status'  => '1',
                 'message' => esc_html__( 'The notification was sent.', 'progressify' ),
             ], 200);
         }
-        // Handle error case
-        return new \WP_Error('sending_failed', $sentReport['message'] ?? esc_html__( 'Sending failed. There was an error on server.', 'progressify' ), [
+        return new \WP_Error('sending_failed', ( is_array( $sentReport ) ? $sentReport['message'] ?? esc_html__( 'Sending failed. There was an error on server.', 'progressify' ) : esc_html__( 'Sending failed. There was an error on server.', 'progressify' ) ), [
             'status' => 500,
         ]);
+    }
+
+    /**
+     * Audience for a manual send. Everyone, unless a logged-in, role, device,
+     * operating system, or country filter was chosen.
+     */
+    private function manualPushTarget( $notificationData ) {
+        $audience = sanitize_key( $notificationData['notificationAudience'] ?? 'everyone' );
+        if ( !in_array( $audience, [
+            'everyone',
+            'logged_in',
+            'logged_out',
+            'role'
+        ], true ) ) {
+            $audience = 'everyone';
+        }
+        $device = sanitize_text_field( $notificationData['notificationDevice'] ?? '' );
+        $os = sanitize_text_field( $notificationData['notificationOs'] ?? '' );
+        $country = sanitize_text_field( $notificationData['notificationCountry'] ?? '' );
+        if ( !in_array( $device, ['Smartphone', 'Tablet', 'Desktop'], true ) ) {
+            $device = '';
+        }
+        if ( !in_array( $os, [
+            'Android',
+            'iOS',
+            'Windows',
+            'Mac',
+            'Linux',
+            'Ubuntu',
+            'FreeBSD',
+            'Chrome OS'
+        ], true ) ) {
+            $os = '';
+        }
+        $country = \DaftPlug\Progressify\Helpers\Utils::limitChars( $country, 100 );
+        $role = sanitize_key( $notificationData['notificationRole'] ?? '' );
+        if ( $audience === 'role' && ($role === '' || !get_role( $role )) ) {
+            return new \WP_Error('invalid_audience', __( 'Choose a valid role.', 'progressify' ), [
+                'status' => 400,
+            ]);
+        }
+        if ( $audience === 'everyone' && $device === '' && $os === '' && $country === '' ) {
+            return [
+                'type' => 'everyone',
+            ];
+        }
+        return [
+            'type'    => 'segment',
+            'segment' => [
+                'audience' => $audience,
+                'role'     => $role,
+                'device'   => $device,
+                'os'       => $os,
+                'country'  => $country,
+            ],
+        ];
+    }
+
+    /**
+     * Unix time for a manual send. "now" is the current time; "later" is parsed
+     * in the site timezone.
+     */
+    private function manualPushRunAt( $notificationData ) {
+        $when = sanitize_key( $notificationData['notificationSchedule'] ?? 'now' );
+        if ( $when !== 'later' ) {
+            return time();
+        }
+        $raw = sanitize_text_field( $notificationData['notificationScheduleAt'] ?? '' );
+        $scheduled = ( $raw !== '' ? date_create_immutable( $raw, wp_timezone() ) : false );
+        if ( !$scheduled ) {
+            return new \WP_Error('invalid_schedule', __( 'Choose a date and time.', 'progressify' ), [
+                'status' => 400,
+            ]);
+        }
+        $runAt = $scheduled->getTimestamp();
+        if ( $runAt < time() - MINUTE_IN_SECONDS ) {
+            return new \WP_Error('invalid_schedule', __( 'Choose a time in the future.', 'progressify' ), [
+                'status' => 400,
+            ]);
+        }
+        return $runAt;
     }
 
 }

@@ -692,6 +692,150 @@ final class Utils
     return str_replace(['\\', '"', "\n", "\r", "\t"], ['\\\\', '\\"', '', '', ''], $svg);
   }
 
+  /**
+   * Cut a string on a character boundary. Byte substr() splits non-Latin
+   * characters and then json_encode() refuses the payload.
+   */
+  public static function limitChars($text, $length)
+  {
+    $text = (string) $text;
+    $length = (int) $length;
+    if ($length < 1 || $text === '') {
+      return '';
+    }
+
+    if (function_exists('mb_strlen') && function_exists('mb_substr')) {
+      if (mb_strlen($text, 'UTF-8') <= $length) {
+        return $text;
+      }
+
+      return mb_substr($text, 0, $length, 'UTF-8');
+    }
+
+    return wp_html_excerpt($text, $length, '');
+  }
+
+  /**
+   * Same as limitChars(), appending $more only when the text was actually cut.
+   */
+  public static function excerptChars($text, $length, $more = '...')
+  {
+    $text = (string) $text;
+    $cut = self::limitChars($text, $length);
+    if ($cut === $text) {
+      return $text;
+    }
+
+    return $cut . $more;
+  }
+
+  /**
+   * English source copy for front-end prompts. Stored settings that are empty
+   * or still equal to these are treated as "use the translation", so a .po
+   * file can change them after activation.
+   */
+  public static function getPromptTextSources()
+  {
+    return [
+      'installationPromptsText' => 'Install Web App',
+      'installationPromptsOverlayBannerMessage' => 'Get our web app. It won\'t take up space on your device.',
+      'installationPromptsOverlaySnackbarMessage' => 'Installing uses no storage and offers a quick way back to our web app.',
+      'installationPromptsOverlayMenuMessage' => 'Find what you need faster by installing our web app!',
+      'installationPromptsOverlayFeedMessage' => 'Keep reading, even when you\'re on the train!',
+      'installationPromptsOverlayCheckoutMessage' => 'Keep track of your orders. Our web app is fast, small and works offline.',
+      'pushPromptMessage' => 'Would you like to enable notifications to stay updated with important alerts and updates?',
+    ];
+  }
+
+  /**
+   * Translated defaults. The literal __() calls are what Loco and .po files pick up.
+   */
+  public static function getPromptTextDefaults()
+  {
+    return [
+      'installationPromptsText' => __('Install Web App', 'progressify'),
+      'installationPromptsOverlayBannerMessage' => __('Get our web app. It won\'t take up space on your device.', 'progressify'),
+      'installationPromptsOverlaySnackbarMessage' => __('Installing uses no storage and offers a quick way back to our web app.', 'progressify'),
+      'installationPromptsOverlayMenuMessage' => __('Find what you need faster by installing our web app!', 'progressify'),
+      'installationPromptsOverlayFeedMessage' => __('Keep reading, even when you\'re on the train!', 'progressify'),
+      'installationPromptsOverlayCheckoutMessage' => __('Keep track of your orders. Our web app is fast, small and works offline.', 'progressify'),
+      'pushPromptMessage' => __('Would you like to enable notifications to stay updated with important alerts and updates?', 'progressify'),
+    ];
+  }
+
+  /**
+   * Value to show and to send to the front end.
+   * An empty setting, the "default" sentinel, or the original English copy
+   * resolves through __(). Anything the site owner wrote is registered with
+   * WPML and Polylang so they can translate that custom copy too.
+   */
+  public static function resolvePromptText($key)
+  {
+    $sources = self::getPromptTextSources();
+    $defaults = self::getPromptTextDefaults();
+    if (!isset($sources[$key])) {
+      $value = self::getSetting($key);
+      return is_string($value) ? $value : '';
+    }
+
+    $stored = self::getSetting($key);
+    if (!is_string($stored) || $stored === '' || $stored === 'default' || $stored === $sources[$key]) {
+      return $defaults[$key];
+    }
+
+    return self::translateCustomPromptString($key, $stored);
+  }
+
+  /**
+   * Register a site-written prompt with WPML or Polylang and return the
+   * translation for the current language when one exists.
+   */
+  public static function translateCustomPromptString($key, $value)
+  {
+    $name = 'prompt_' . $key;
+    $value = (string) $value;
+
+    if (has_filter('wpml_translate_single_string') || has_action('wpml_register_single_string')) {
+      do_action('wpml_register_single_string', 'progressify', $name, $value);
+      $translated = apply_filters('wpml_translate_single_string', $value, 'progressify', $name);
+      if (is_string($translated) && $translated !== '') {
+        return $translated;
+      }
+    }
+
+    if (function_exists('pll_register_string')) {
+      pll_register_string($name, $value, 'Progressify', true);
+    }
+    if (function_exists('pll__')) {
+      $translated = pll__($value);
+      if (is_string($translated) && $translated !== '') {
+        return $translated;
+      }
+    }
+
+    return $value;
+  }
+
+  /**
+   * Collapse a saved prompt back to the empty sentinel when it is still the
+   * default in the current language, so the next request can translate it.
+   */
+  public static function normalizePromptTextSetting($key, $value)
+  {
+    $sources = self::getPromptTextSources();
+    $defaults = self::getPromptTextDefaults();
+    if (!isset($sources[$key])) {
+      return $value;
+    }
+
+    $value = is_string($value) ? trim($value) : '';
+    if ($value === '' || $value === 'default' || $value === $sources[$key] || $value === $defaults[$key]) {
+      return '';
+    }
+
+    return sanitize_textarea_field($value);
+  }
+
   public static function getSetting($key)
   {
     $keys = preg_split('/\]\[|\[|\]/', $key, -1, PREG_SPLIT_NO_EMPTY);

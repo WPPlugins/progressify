@@ -158,10 +158,10 @@ class UI
   public function addPluginActionLinks($links)
   {
     if (!Utils::hasActivePro()) {
-      $links['upgrade'] = '<a href="' . Utils::getUpgradeUrl() . '" style="color:#2563eb;font-weight:700;display:inline-flex;align-items:center;gap:4px;">' . Utils::getUpgradeLabel() . '</a>';
+      $links['upgrade'] = '<a href="' . Utils::getUpgradeUrl() . '" style="color:#7c3aed;font-weight:700;display:inline-flex;align-items:center;gap:4px;">' . Utils::getUpgradeLabel() . '</a>';
     }
 
-    $links['settings'] = '<a href="' . esc_url(admin_url('admin.php?page=progressify')) . '">' . __('Settings', 'progressify') . '</a>';
+    $links['settings'] = '<a href="' . esc_url(admin_url('admin.php?page=progressify-settings')) . '">' . __('Settings', 'progressify') . '</a>';
 
     return $links;
   }
@@ -235,7 +235,15 @@ class UI
             fsUpgradeItem.style.fontWeight = '500';
             fsUpgradeItem.style.fontSize = '12px';
             fsUpgradeItem.style.lineHeight = '1';
-            fsUpgradeItem.style.background = '#155dfc';
+            fsUpgradeItem.style.background = 'linear-gradient(to right, #7c3aed, #4f46e5)';
+            if (parentLink) {
+              parentLink.addEventListener('mouseenter', function () {
+                fsUpgradeItem.style.background = 'linear-gradient(to right, #6d28d9, #4338ca)';
+              });
+              parentLink.addEventListener('mouseleave', function () {
+                fsUpgradeItem.style.background = 'linear-gradient(to right, #7c3aed, #4f46e5)';
+              });
+            }
             fsUpgradeItem.style.padding = '9px';
             fsUpgradeItem.style.display = 'flex';
             fsUpgradeItem.style.alignItems = 'center';
@@ -324,18 +332,30 @@ class UI
               <?php endif; ?>
             </span>
           </a>
-          <?php if (Utils::hasActivePro()): ?>
-          <a href="<?php echo esc_url(admin_url('admin.php?page=progressify-contact')); ?>" class="inline-flex items-center gap-1.5 text-xs md:text-sm font-medium px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-gray-800 hover:bg-gray-50 shadow-sm">
-            <span class="hidden md:block">
-              <?php esc_html_e('Get Support', 'progressify'); ?>
-            </span>
-            🛟
-          </a>
-          <?php else: ?>
-          <button type="button" data-needs-active-pro="true" class="inline-flex items-center gap-1.5 text-xs md:text-sm font-medium px-3.5 py-2 rounded-lg bg-blue-600 text-gray-50 hover:bg-blue-700 cursor-pointer">
-            <?php echo esc_html(Utils::getUpgradeLabel()); ?>
-          </button>
-          <?php endif; ?>
+          <div class="flex items-center gap-2">
+            <a href="<?php echo esc_url(admin_url('admin.php?page=progressify-settings')); ?>" class="inline-flex items-center gap-1.5 text-sm font-medium px-2.5 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900<?php echo $pageId === 'settings' ? ' bg-gray-100 text-gray-900' : ''; ?>" aria-label="<?php esc_attr_e('Settings', 'progressify'); ?>"<?php echo $pageId === 'settings' ? ' aria-current="page"' : ''; ?>>
+              <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span class="hidden md:block"><?php esc_html_e('Settings', 'progressify'); ?></span>
+            </a>
+            <?php if (Utils::hasActivePro()): ?>
+            <a href="<?php echo esc_url(admin_url('admin.php?page=progressify-contact')); ?>" class="inline-flex items-center gap-1.5 text-xs md:text-sm font-medium px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-gray-800 hover:bg-gray-50 shadow-sm">
+              <span class="hidden md:block">
+                <?php esc_html_e('Get Support', 'progressify'); ?>
+              </span>
+              🛟
+            </a>
+            <?php else: ?>
+            <button type="button" data-needs-active-pro="true" class="group/pro inline-flex items-center gap-2 text-xs md:text-sm font-medium px-3.5 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm transition-shadow duration-200 hover:from-violet-700 hover:to-indigo-700 hover:shadow-md hover:shadow-violet-500/30 cursor-pointer">
+              <span aria-hidden="true" class="relative inline-block h-4 w-7 shrink-0 rounded-full bg-white/25 transition-colors duration-200 group-hover/pro:bg-white/40">
+                <span class="absolute left-0.5 top-0.5 size-3 rounded-full bg-white shadow-sm transition-shadow duration-200 group-hover/pro:ring-2 group-hover/pro:ring-white/40"></span>
+              </span>
+              <?php echo esc_html(Utils::getUpgradeLabel()); ?>
+            </button>
+            <?php endif; ?>
+          </div>
         </div>
       </div>
     </header>

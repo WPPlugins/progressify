@@ -31,7 +31,7 @@ class AdminBar
       return;
     }
 
-    echo '<style id="progressify-admin-bar-styles">#wp-admin-bar-progressify-upgrade > .ab-item { color: #fff !important; font-weight: 500 !important; font-size: 12px !important; line-height: 1 !important; background: #155DFC !important; padding: 10px !important; height: auto !important; margin: 7px 10px 5px 10px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 6px !important; border: 1px solid transparent !important; text-decoration: none !important; }</style>';
+    echo '<style id="progressify-admin-bar-styles">#wp-admin-bar-progressify-upgrade > .ab-item { color: #fff !important; font-weight: 500 !important; font-size: 12px !important; line-height: 1 !important; background: linear-gradient(to right, #7c3aed, #4f46e5) !important; padding: 10px !important; height: auto !important; margin: 7px 10px 5px 10px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 6px !important; border: 1px solid transparent !important; text-decoration: none !important; } #wp-admin-bar-progressify-upgrade > .ab-item:hover, #wp-admin-bar-progressify-upgrade > .ab-item:focus { background: linear-gradient(to right, #6d28d9, #4338ca) !important; color: #fff !important; }</style>';
   }
 
   public function addMenuItems($adminBar)

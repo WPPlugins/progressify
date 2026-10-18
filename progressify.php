@@ -4,7 +4,7 @@
 Plugin Name: Progressify
 Description: Empower your website with Progressive Web App (PWA) features and give it a true app-like experience with install prompts, offline access, push notifications, advanced UI components, powerful web capabilities, detailed analytics, & more.
 Plugin URI: https://daftplug.com/progressify/
-Version: 1.4.4
+Version: 1.5.0
 Author: DaftPlug
 Author URI: https://daftplug.com/
 License: GPLv3
@@ -107,7 +107,7 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
     // Signal that SDK was initiated.
     do_action( 'progressify_pro_loaded' );
     // Define Constants
-    define( 'PROGRESSIFY_VERSION', '1.4.4' );
+    define( 'PROGRESSIFY_VERSION', '1.5.0' );
     define( 'PROGRESSIFY_FILE', __FILE__ );
     define( 'PROGRESSIFY_BASENAME', plugin_basename( __FILE__ ) );
     define( 'PROGRESSIFY_DIR_URL', plugin_dir_url( __FILE__ ) );
@@ -128,7 +128,19 @@ if ( function_exists( '\\DaftPlug\\Progressify\\progressify_pro' ) ) {
     // Deactivation
     register_deactivation_hook( PROGRESSIFY_FILE, function () {
         flush_rewrite_rules();
+        wp_clear_scheduled_hook( 'progressify_process_push_queue' );
+        wp_clear_scheduled_hook( 'progressify_push_queue_watch' );
     } );
+    // The batch sender is Pro-only. If a site drops back to the free build, the
+    // custom cron interval goes with it, so clear any events left behind before
+    // WP-Cron runs.
+    add_action( 'plugins_loaded', function () {
+        if ( class_exists( \DaftPlug\Progressify\Features\PushNotifications\Queue::class, false ) ) {
+            return;
+        }
+        wp_clear_scheduled_hook( 'progressify_process_push_queue' );
+        wp_clear_scheduled_hook( 'progressify_push_queue_watch' );
+    }, 0 );
     // Initialize Admin and Features
     add_action( 'init', function () {
         new Admin();

@@ -33,7 +33,7 @@ class InstallPrompts {
             'description'             => Utils::getSetting( 'description' ),
             'startPagePath'           => Utils::getSetting( 'startPagePath' ),
             'themeColor'              => Utils::getSetting( 'themeColor' ),
-            'installationPromptsText' => Utils::getSetting( 'installationPromptsText' ),
+            'installationPromptsText' => Utils::resolvePromptText( 'installationPromptsText' ),
         ] );
         // Load Install URL
         wp_enqueue_script(
@@ -56,7 +56,7 @@ class InstallPrompts {
         wp_set_script_translations( 'progressify-install-button', 'progressify' );
         wp_localize_script( 'progressify-install-button', 'progressify_install_button_js_vars', [
             'themeColor'              => Utils::getSetting( 'themeColor' ),
-            'installationPromptsText' => Utils::getSetting( 'installationPromptsText' ),
+            'installationPromptsText' => Utils::resolvePromptText( 'installationPromptsText' ),
         ] );
         // Load Header Banner Overlay
         if ( Utils::getSetting( 'installationPromptsOverlayBanner' ) == 'on' ) {
@@ -73,8 +73,8 @@ class InstallPrompts {
                 'iconUrl'                                 => PwaAssets::getPwaIconUrl( 'maskable', 180 ),
                 'appName'                                 => Utils::getSetting( 'appName' ),
                 'themeColor'                              => Utils::getSetting( 'themeColor' ),
-                'installationPromptsOverlayBannerMessage' => Utils::getSetting( 'installationPromptsOverlayBannerMessage' ),
-                'installationPromptsText'                 => Utils::getSetting( 'installationPromptsText' ),
+                'installationPromptsOverlayBannerMessage' => Utils::resolvePromptText( 'installationPromptsOverlayBannerMessage' ),
+                'installationPromptsText'                 => Utils::resolvePromptText( 'installationPromptsText' ),
                 'installationPromptsTimeout'              => Utils::getSetting( 'installationPromptsTimeout' ),
             ] );
         }

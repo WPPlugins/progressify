@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.4
+Stable tag: 1.5.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,15 @@ Everything — the full feature list, screenshots, documentation and Pro pricing
 5. **App-like UI Components** - Seamlessly integrate features such as loaders, pull-to-refresh, dark mode, navigation tabs, and more.
 
 == Changelog ==
+= 1.5.0 =
+* Improvement: Push subscriptions are checked before they are saved, so only known push services are stored and your newest real subscribers stay on the free send list
+* Improvement: Incomplete subscription keys are turned away, and repeated subscription attempts from the same visitor are slowed down
+* Improvement: Push messages and app short names are shortened on character boundaries, so text in Portuguese, Cyrillic, Georgian, Chinese and other languages stays intact
+* Improvement: Install and push prompt wording can be translated. Leave a field blank to use the translated default, or enter your own text and WPML and Polylang can translate it
+* Improvement: Automatic notifications for new content, WooCommerce, BuddyBoss and Fluent Community are sent in the background in batches, with a sent and failed summary when they finish
+* New: Schedule a manual push for later, and choose who receives it by login status, role, device, operating system or country
+* Improvement: The admin header includes a Settings link, and Enable Pro uses a violet gradient
+
 = 1.4.4 =
 * Updated Freemius SDK to the latest version
 

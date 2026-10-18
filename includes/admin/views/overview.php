@@ -62,7 +62,10 @@ if (!defined('ABSPATH')) {
           <p class="text-wrap text-[13px] text-blue-600">
             <?php esc_html_e('Enable Pro to get detailed analytics on browser usage, device distribution, user engagement patterns and other advanced insights on your PWA users.', 'progressify'); ?>
           </p>
-          <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
+          <button type="button" class="group/pro mt-2.5 py-2 px-3 inline-flex items-center gap-2 text-xs font-medium text-white rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 shadow-sm transition-shadow duration-200 hover:from-violet-700 hover:to-indigo-700 hover:shadow-md hover:shadow-violet-500/30 w-fit cursor-pointer" data-needs-active-pro="true">
+            <span aria-hidden="true" class="relative inline-block h-4 w-7 shrink-0 rounded-full bg-white/25 transition-colors duration-200 group-hover/pro:bg-white/40">
+              <span class="absolute left-0.5 top-0.5 size-3 rounded-full bg-white shadow-sm transition-shadow duration-200 group-hover/pro:ring-2 group-hover/pro:ring-white/40"></span>
+            </span>
             <?php echo esc_html(Utils::getUpgradeLabel()); ?>
           </button>
         </div>
@@ -189,7 +192,10 @@ if (!defined('ABSPATH')) {
           <p class="text-wrap text-[13px] text-blue-600">
             <?php esc_html_e('Enable Pro to get Android and iOS apps and unlock precise action items that directly improve your PWA score and help your web app feel truly app-like.', 'progressify'); ?>
           </p>
-          <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
+          <button type="button" class="group/pro mt-2.5 py-2 px-3 inline-flex items-center gap-2 text-xs font-medium text-white rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 shadow-sm transition-shadow duration-200 hover:from-violet-700 hover:to-indigo-700 hover:shadow-md hover:shadow-violet-500/30 w-fit cursor-pointer" data-needs-active-pro="true">
+            <span aria-hidden="true" class="relative inline-block h-4 w-7 shrink-0 rounded-full bg-white/25 transition-colors duration-200 group-hover/pro:bg-white/40">
+              <span class="absolute left-0.5 top-0.5 size-3 rounded-full bg-white shadow-sm transition-shadow duration-200 group-hover/pro:ring-2 group-hover/pro:ring-white/40"></span>
+            </span>
             <?php echo esc_html(Utils::getUpgradeLabel()); ?>
           </button>
         </div>
@@ -419,6 +425,26 @@ if (!defined('ABSPATH')) {
           </button>
         </div>
       </div>
+      <?php
+      $progressifyPushJobs = [];
+      if (Utils::hasActivePro() && class_exists(\DaftPlug\Progressify\Features\PushNotifications\Queue::class)) {
+        $progressifyPushJobs = \DaftPlug\Progressify\Features\PushNotifications\Queue::recentJobs();
+      }
+      if (!empty($progressifyPushJobs)): ?>
+      <div class="px-5 py-4 border-t border-gray-200 space-y-2" id="pushSendSummary">
+        <h3 class="text-sm font-semibold text-gray-800">
+          <?php esc_html_e('Recent notifications', 'progressify'); ?>
+        </h3>
+        <ul class="space-y-1.5">
+          <?php foreach ($progressifyPushJobs as $progressifyPushJob): ?>
+          <li class="flex items-center justify-between gap-3 text-sm">
+            <span class="min-w-0 truncate text-gray-800"><?php echo esc_html($progressifyPushJob['label']); ?></span>
+            <span class="shrink-0 text-gray-500"><?php echo esc_html($progressifyPushJob['summary']); ?></span>
+          </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <?php endif; ?>
     </div>
   </div>
 </div>
@@ -465,7 +491,10 @@ if (!defined('ABSPATH')) {
           <span class="text-wrap text-[13px] text-blue-600">
             <?php esc_html_e('Enable Pro to unlock notification badging that shows unopened notifications on users’ home screens, just like a native mobile app.', 'progressify'); ?>
           </span>
-          <button type="button" class="mt-2.5 py-2 px-3 inline-flex items-center gap-x-1.5 text-xs font-medium text-white rounded-lg bg-blue-600 w-fit cursor-pointer" data-needs-active-pro="true">
+          <button type="button" class="group/pro mt-2.5 py-2 px-3 inline-flex items-center gap-2 text-xs font-medium text-white rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 shadow-sm transition-shadow duration-200 hover:from-violet-700 hover:to-indigo-700 hover:shadow-md hover:shadow-violet-500/30 w-fit cursor-pointer" data-needs-active-pro="true">
+            <span aria-hidden="true" class="relative inline-block h-4 w-7 shrink-0 rounded-full bg-white/25 transition-colors duration-200 group-hover/pro:bg-white/40">
+              <span class="absolute left-0.5 top-0.5 size-3 rounded-full bg-white shadow-sm transition-shadow duration-200 group-hover/pro:ring-2 group-hover/pro:ring-white/40"></span>
+            </span>
             <?php echo esc_html(Utils::getUpgradeLabel()); ?>
           </button>
         </div>
@@ -661,6 +690,82 @@ if (!defined('ABSPATH')) {
           </div>
         </label>
       </div>
+      <div class="space-y-5 <?php echo !Utils::hasActivePro() ? '*:pointer-events-none [&_[data-dp-tooltip]]:pointer-events-auto cursor-pointer" data-needs-active-pro="true' : ''; ?>">
+      <div>
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php echo !Utils::hasActivePro() ? '<span class="mr-1.5 inline-flex items-center gap-1.5 pt-[3px] pb-[2px] pl-[5px] pr-[4px] rounded-lg text-[11px] leading-none font-semibold border border-gray-200 proGlow">Pro</span>' : ''; ?>
+          <?php esc_html_e('Audience', 'progressify'); ?>
+        </label>
+        <select name="notificationAudience" data-dp-select='{"placeholder": "<?php echo esc_attr__('Everyone', 'progressify'); ?>"}'>
+          <option value="everyone" selected><?php esc_html_e('Everyone', 'progressify'); ?></option>
+          <option value="logged_in"><?php esc_html_e('Logged-in users', 'progressify'); ?></option>
+          <option value="logged_out"><?php esc_html_e('Logged-out visitors', 'progressify'); ?></option>
+          <option value="role"><?php esc_html_e('A role', 'progressify'); ?></option>
+        </select>
+      </div>
+      <div data-dp-dependant-markup='{"field": "notificationAudience", "value": "role", "mode": "visibility"}'>
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php esc_html_e('Role', 'progressify'); ?>
+        </label>
+        <select name="notificationRole" data-dp-select='{"placeholder": "<?php echo esc_attr__('Select a role', 'progressify'); ?>"}' required>
+          <option value=""></option>
+          <?php foreach (wp_roles()->get_names() as $progressifyRoleKey => $progressifyRoleName): ?>
+          <option value="<?php echo esc_attr($progressifyRoleKey); ?>"><?php echo esc_html(translate_user_role($progressifyRoleName)); ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+            <?php esc_html_e('Device', 'progressify'); ?>
+          </label>
+          <select name="notificationDevice" data-dp-select='{"placeholder": "<?php echo esc_attr__('Any device', 'progressify'); ?>"}'>
+            <option value="" selected><?php esc_html_e('Any device', 'progressify'); ?></option>
+            <option value="Smartphone"><?php esc_html_e('Smartphone', 'progressify'); ?></option>
+            <option value="Tablet"><?php esc_html_e('Tablet', 'progressify'); ?></option>
+            <option value="Desktop"><?php esc_html_e('Desktop', 'progressify'); ?></option>
+          </select>
+        </div>
+        <div>
+          <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+            <?php esc_html_e('Operating system', 'progressify'); ?>
+          </label>
+          <select name="notificationOs" data-dp-select='{"placeholder": "<?php echo esc_attr__('Any operating system', 'progressify'); ?>"}'>
+            <option value="" selected><?php esc_html_e('Any operating system', 'progressify'); ?></option>
+            <option value="Android">Android</option>
+            <option value="iOS">iOS</option>
+            <option value="Windows">Windows</option>
+            <option value="Mac">Mac</option>
+            <option value="Linux">Linux</option>
+            <option value="Chrome OS">Chrome OS</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php esc_html_e('Country', 'progressify'); ?>
+        </label>
+        <input name="notificationCountry" type="text" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" placeholder="<?php esc_attr_e('Any country', 'progressify'); ?>" autocomplete="off">
+      </div>
+      <div>
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php esc_html_e('When to send', 'progressify'); ?>
+        </label>
+        <select name="notificationSchedule" data-dp-select='{"placeholder": "<?php echo esc_attr__('Send now', 'progressify'); ?>"}'>
+          <option value="now" selected><?php esc_html_e('Send now', 'progressify'); ?></option>
+          <option value="later"><?php esc_html_e('Schedule for later', 'progressify'); ?></option>
+        </select>
+      </div>
+      <div data-dp-dependant-markup='{"field": "notificationSchedule", "value": "later", "mode": "visibility"}'>
+        <label class="inline-flex items-center mb-1.5 text-sm font-medium text-gray-800">
+          <?php esc_html_e('Date and time', 'progressify'); ?>
+        </label>
+        <input name="notificationScheduleAt" type="datetime-local" class="py-2 px-3 block w-full border-gray-200 rounded-lg text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-blue-500 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" required>
+        <p class="mt-1.5 text-xs text-gray-500">
+          <?php esc_html_e('Uses the site timezone. Delivery runs in the background, and the sent and failed counts show under subscribers.', 'progressify'); ?>
+        </p>
+      </div>
+      </div>
     </div>
     <div class="py-3 px-4 flex justify-end items-center gap-x-2 border-t">
       <button type="button" class="py-2 px-3 inline-flex justify-center items-center text-start bg-white border border-gray-200 text-gray-800 text-sm font-medium rounded-lg shadow-sm align-middle hover:bg-gray-50 data-[disabled=true]:opacity-50 data-[disabled=true]:pointer-events-none" id="previewPushNotification">
@@ -670,7 +775,7 @@ if (!defined('ABSPATH')) {
         <span class="hidden group-data-[sending=true]:inline-block animate-spin size-4 border-[3px] border-current border-t-transparent text-white rounded-full transition" role="status" aria-label="loading">
           <span class="sr-only"><?php esc_html_e('Sending...', 'progressify'); ?></span>
         </span>
-        <?php esc_html_e('Send Notification', 'progressify'); ?>
+        <span data-push-submit-label><?php esc_html_e('Send Notification', 'progressify'); ?></span>
       </button>
     </div>
   </div>

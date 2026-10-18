@@ -29,7 +29,7 @@ $progressifyAppDescription = trim(Utils::getSetting('description'));
 $progressifyAppIcon = PwaAssets::getPwaIconUrl('rounded', 180);
 $progressifyAppScreenshots = Utils::getSetting('appScreenshots');
 $progressifyAppDomain = wp_parse_url(Utils::getHomeUrl('/', false), PHP_URL_HOST);
-$progressifyInstallationPromptsText = Utils::getSetting('installationPromptsText');
+$progressifyInstallationPromptsText = Utils::resolvePromptText('installationPromptsText');
 $progressifyInstallUrl = Utils::getHomeUrl('/?performInstallation=true', false);
 $progressifyThemeColor = Utils::getSetting('themeColor');
 $progressifyBackgroundColor = Utils::getSetting('backgroundColor');

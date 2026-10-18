@@ -25,10 +25,10 @@ class Settings {
             'orientation'                             => 'portrait',
             'themeColor'                              => '#000000',
             'backgroundColor'                         => '#ffffff',
-            'installationPromptsText'                 => 'Install Web App',
+            'installationPromptsText'                 => '',
             'installationPromptsTimeout'              => 2,
             'installationPromptsOverlayBanner'        => 'on',
-            'installationPromptsOverlayBannerMessage' => 'Get our web app. It won\'t take up space on your device.',
+            'installationPromptsOverlayBannerMessage' => '',
             'offlineCacheStrategy'                    => 'NetworkFirst',
             'offlineCacheExpirationTime'              => 10,
             'swipeNavigation'                         => 'off',
@@ -76,7 +76,23 @@ class Settings {
             10,
             2
         );
+        $this->registerCustomPromptStrings();
         \DaftPlug\Progressify\progressify_pro()->add_action( 'after_uninstall', [$this, 'onUninstall'] );
+    }
+
+    /**
+     * Site-written prompt copy is not in the .po catalogue. Register it so
+     * WPML and Polylang can offer it in their string translation screens.
+     */
+    public function registerCustomPromptStrings() {
+        $sources = \DaftPlug\Progressify\Helpers\Utils::getPromptTextSources();
+        foreach ( $sources as $key => $source ) {
+            $stored = \DaftPlug\Progressify\Helpers\Utils::getSetting( $key );
+            if ( !is_string( $stored ) || $stored === '' || $stored === 'default' || $stored === $source ) {
+                continue;
+            }
+            \DaftPlug\Progressify\Helpers\Utils::translateCustomPromptString( $key, $stored );
+        }
     }
 
     public function registerRoutes() {
@@ -117,6 +133,11 @@ class Settings {
         }
         $currentSettings = get_option( 'progressify_settings', [] );
         $settings = wp_parse_args( $newSettings, $currentSettings );
+        foreach ( array_keys( \DaftPlug\Progressify\Helpers\Utils::getPromptTextSources() ) as $promptKey ) {
+            if ( array_key_exists( $promptKey, $settings ) ) {
+                $settings[$promptKey] = \DaftPlug\Progressify\Helpers\Utils::normalizePromptTextSetting( $promptKey, $settings[$promptKey] );
+            }
+        }
         do_action( 'progressify_settings_update:before', $settings );
         // update_option() returns false both on failure AND when the value is unchanged.
         // Always fire the after action and return success since settings are in the desired state.

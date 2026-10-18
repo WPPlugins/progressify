@@ -432,9 +432,23 @@ class DashboardWidget
 #progressify-dashboard-widget .progressify-dw-upgrade {
   margin-top: 12px;
   padding: 10px 12px;
-  border: 1px solid #c3d4fb;
+  border: 1px solid #ddd6fe;
   border-radius: 8px;
-  background: #f2f6ff;
+  background: #f5f3ff;
+}
+
+#progressify-dashboard-widget .progressify-dw-upgrade .button-primary {
+  background: linear-gradient(to right, #7c3aed, #4f46e5);
+  border-color: #6d28d9;
+  color: #fff;
+  text-shadow: none;
+}
+
+#progressify-dashboard-widget .progressify-dw-upgrade .button-primary:hover,
+#progressify-dashboard-widget .progressify-dw-upgrade .button-primary:focus {
+  background: linear-gradient(to right, #6d28d9, #4338ca);
+  border-color: #5b21b6;
+  color: #fff;
 }
 
 #progressify-dashboard-widget .progressify-dw-upgrade p {
