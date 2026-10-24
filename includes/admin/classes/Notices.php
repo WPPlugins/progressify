@@ -24,7 +24,7 @@ class Notices
   const STACK_DELAY = 3 * DAY_IN_SECONDS;
   const STACK_DISMISS_PERIOD = 7 * DAY_IN_SECONDS;
 
-  const REVIEW_URL = 'https://wordpress.org/support/plugin/progressify/reviews/?filter=5#new-post';
+  const REVIEW_URL = 'https://wordpress.org/support/plugin/progressify/reviews/#new-post';
 
   public function __construct()
   {
@@ -37,6 +37,8 @@ class Notices
   /**
    * The DaftPlug plugin stack promoted by the cross-sell notice.
    * Keyed by the WordPress.org slug, which is also the install source.
+   * `folders`, when set, replaces slug-pro and slug-premium and is checked before the free slug folder.
+   * `main_file`, when set, is the plugin bootstrap file those directories must use.
    */
   private function getStackPlugins()
   {
@@ -55,6 +57,14 @@ class Notices
         'name' => __('Snapshotify', 'progressify'),
         'tagline' => __('Backups, one-click restores, cloud storage and site migrations.', 'progressify'),
         'constant' => 'SNAPSHOTIFY_VERSION',
+      ],
+      'crownify' => [
+        'name' => __('Crownify', 'progressify'),
+        'tagline' => __('SEO and GEO: meta tags, schema, sitemaps, redirects and AI citations.', 'progressify'),
+        'constant' => 'RANKIFY_VERSION',
+        // Free WordPress.org build is crownify/rankify.php. Pro and legacy copies share these folders.
+        'main_file' => 'rankify.php',
+        'folders' => ['rankify-pro', 'rankify'],
       ],
     ];
   }
@@ -125,7 +135,7 @@ class Notices
     $plugins = $this->getStackPlugins();
 
     foreach ($plugins as $slug => $plugin) {
-      $status = $this->getPluginStatus($slug, $plugin['constant']);
+      $status = $this->getPluginStatus($slug, $plugin['constant'], $plugin);
       $plugins[$slug]['state'] = $status['state'];
       $plugins[$slug]['file'] = $status['file'];
     }
@@ -134,10 +144,38 @@ class Notices
   }
 
   /**
-   * Detect whether a stack plugin is active, installed but inactive, or missing.
-   * Matches both the free folder and the Freemius premium folder (slug-pro / slug-premium).
+   * Directories that count as this stack plugin.
+   * Other entries use the free folder plus the Freemius pro folders (slug-pro and slug-premium).
+   * An explicit `folders` list replaces those pro folders and is checked before the free slug folder.
    */
-  private function getPluginStatus($slug, $constant)
+  private function getPluginFolders($slug, $plugin)
+  {
+    if (isset($plugin['folders']) && is_array($plugin['folders'])) {
+      $folders = [];
+      foreach ($plugin['folders'] as $folder) {
+        $folder = strtolower((string) $folder);
+        if ($folder === '' || in_array($folder, $folders, true)) {
+          continue;
+        }
+        $folders[] = $folder;
+      }
+
+      $slugFolder = strtolower($slug);
+      if (!in_array($slugFolder, $folders, true)) {
+        $folders[] = $slugFolder;
+      }
+
+      return $folders;
+    }
+
+    return [$slug, "{$slug}-pro", "{$slug}-premium"];
+  }
+
+  /**
+   * Detect whether a stack plugin is active, installed but inactive, or missing.
+   * A defined version constant means the plugin is already active.
+   */
+  private function getPluginStatus($slug, $constant, $plugin = [])
   {
     if (defined($constant)) {
       return ['state' => 'active', 'file' => ''];
@@ -147,17 +185,25 @@ class Notices
       require_once ABSPATH . 'wp-admin/includes/plugin.php';
     }
 
-    $folders = [$slug, "{$slug}-pro", "{$slug}-premium"];
+    $folders = $this->getPluginFolders($slug, $plugin);
+    $mainFile = isset($plugin['main_file']) ? strtolower((string) $plugin['main_file']) : '';
+    $installed = get_plugins();
 
-    foreach (get_plugins() as $file => $data) {
-      if (!in_array(strtolower(dirname($file)), $folders, true)) {
-        continue;
+    foreach ($folders as $folder) {
+      foreach ($installed as $file => $data) {
+        if (strtolower(dirname($file)) !== $folder) {
+          continue;
+        }
+
+        if ($mainFile !== '' && strtolower(basename($file)) !== $mainFile) {
+          continue;
+        }
+
+        return [
+          'state' => is_plugin_active($file) ? 'active' : 'inactive',
+          'file' => $file,
+        ];
       }
-
-      return [
-        'state' => is_plugin_active($file) ? 'active' : 'inactive',
-        'file' => $file,
-      ];
     }
 
     return ['state' => 'missing', 'file' => ''];
@@ -181,11 +227,11 @@ class Notices
   private function renderReviewNotice()
   {
     $nonce = wp_create_nonce('progressify_dismiss_notice');
-    $logoUrl = esc_url(plugins_url('assets/media/icons/logo.png', PROGRESSIFY_FILE));
+    $logoUrl = plugins_url('assets/media/icons/logo.png', PROGRESSIFY_FILE);
     ?>
 <div class="notice notice-info is-dismissible progressify-notice" data-progressify-notice="review" data-nonce="<?php echo esc_attr($nonce); ?>">
   <div class="progressify-notice-inner">
-    <img class="progressify-notice-logo" src="<?php echo $logoUrl; ?>" alt="Progressify" />
+    <img class="progressify-notice-logo" src="<?php echo esc_url($logoUrl); ?>" alt="Progressify" />
     <div class="progressify-notice-body">
       <h3 class="progressify-notice-title"><?php esc_html_e('Enjoying Progressify?', 'progressify'); ?></h3>
       <p><?php esc_html_e('If Progressify has been helpful, please take a moment to leave a 5-star review on WordPress.org. It takes less than a minute and helps a lot!', 'progressify'); ?></p>
@@ -202,11 +248,11 @@ class Notices
   private function renderUpgradeNotice()
   {
     $nonce = wp_create_nonce('progressify_dismiss_notice');
-    $logoUrl = esc_url(plugins_url('assets/media/icons/logo.png', PROGRESSIFY_FILE));
+    $logoUrl = plugins_url('assets/media/icons/logo.png', PROGRESSIFY_FILE);
     ?>
 <div class="notice notice-info is-dismissible progressify-notice" data-progressify-notice="upgrade" data-nonce="<?php echo esc_attr($nonce); ?>">
   <div class="progressify-notice-inner">
-    <img class="progressify-notice-logo" src="<?php echo $logoUrl; ?>" alt="Progressify" />
+    <img class="progressify-notice-logo" src="<?php echo esc_url($logoUrl); ?>" alt="Progressify" />
     <div class="progressify-notice-body">
       <h3 class="progressify-notice-title"><?php esc_html_e('Unlock the full power of Progressify', 'progressify'); ?></h3>
       <p><?php esc_html_e('Enable Progressify Pro to unlock all advanced features and priority support.', 'progressify'); ?></p>
@@ -224,7 +270,7 @@ class Notices
   {
     $nonce = wp_create_nonce('progressify_dismiss_notice');
     $installNonce = wp_create_nonce('progressify_install_stack');
-    $logoUrl = esc_url(plugins_url('assets/media/icons/logo.png', PROGRESSIFY_FILE));
+    $logoUrl = plugins_url('assets/media/icons/logo.png', PROGRESSIFY_FILE);
 
     $labels = [
       'missing' => __('Not installed', 'progressify'),
@@ -234,7 +280,7 @@ class Notices
     ?>
 <div class="notice notice-info is-dismissible progressify-notice" data-progressify-notice="stack" data-nonce="<?php echo esc_attr($nonce); ?>" data-install-nonce="<?php echo esc_attr($installNonce); ?>">
   <div class="progressify-notice-inner">
-    <img class="progressify-notice-logo" src="<?php echo $logoUrl; ?>" alt="Progressify" />
+    <img class="progressify-notice-logo" src="<?php echo esc_url($logoUrl); ?>" alt="Progressify" />
     <div class="progressify-notice-body">
       <h3 class="progressify-notice-title"><?php esc_html_e('Complete your DaftPlug stack', 'progressify'); ?></h3>
       <p><?php esc_html_e('Progressify works even better next to our other free plugins. Install and activate the missing ones in a single click.', 'progressify'); ?></p>
@@ -264,6 +310,7 @@ class Notices
   {
     $strings = [
       'working' => __('Installing…', 'progressify'),
+      /* translators: 1: plugin name, 2: current item number, 3: total number of items. */
       'progress' => __('Installing %1$s (%2$d of %3$d)…', 'progressify'),
       'done' => __('Active', 'progressify'),
       'failed' => __('Failed', 'progressify'),
@@ -602,7 +649,7 @@ class Notices
     require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
     require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 
-    $status = $this->getPluginStatus($slug, $plugins[$slug]['constant']);
+    $status = $this->getPluginStatus($slug, $plugins[$slug]['constant'], $plugins[$slug]);
 
     if ($status['state'] === 'active') {
       wp_send_json_success(['state' => 'active']);

@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,9 @@ Everything — the full feature list, screenshots, documentation and Pro pricing
 5. **App-like UI Components** - Seamlessly integrate features such as loaders, pull-to-refresh, dark mode, navigation tabs, and more.
 
 == Changelog ==
+= 1.5.1 =
+* Added Crownify (SEO and GEO) to the Complete your DaftPlug stack suggestions.
+
 = 1.5.0 =
 * Improvement: Push subscriptions are checked before they are saved, so only known push services are stored and your newest real subscribers stay on the free send list
 * Improvement: Incomplete subscription keys are turned away, and repeated subscription attempts from the same visitor are slowed down
