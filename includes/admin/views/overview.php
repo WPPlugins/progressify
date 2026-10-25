@@ -464,7 +464,7 @@ if (!defined('ABSPATH')) {
             <path d="M12 17h.01"></path>
           </svg>
           <span class="dp-tooltip-content group-data-[shown=true]/tooltip:opacity-100 group-data-[shown=true]/tooltip:visible opacity-0 transition-opacity inline-block absolute w-max invisible max-w-xs sm:max-w-lg z-[99999999999999] text-center py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm" role="tooltip">
-            <?php esc_html_e('The push notification will be sent to all of your subscribers.', 'progressify'); ?>
+            <?php esc_html_e('Free manual sends go to the 20 most recent subscribers. Pro unlocks full audience targeting.', 'progressify'); ?>
           </span>
         </button>
       </div>

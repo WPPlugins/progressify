@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,10 @@ Everything — the full feature list, screenshots, documentation and Pro pricing
 5. **App-like UI Components** - Seamlessly integrate features such as loaders, pull-to-refresh, dark mode, navigation tabs, and more.
 
 == Changelog ==
+= 1.5.2 =
+* Added iOS splash screens for iPhone Duo (outer and inner display)
+* Fixed the iPhone Air portrait splash screen not loading
+
 = 1.5.1 =
 * Added Crownify (SEO and GEO) to the Complete your DaftPlug stack suggestions.
 
@@ -142,7 +146,7 @@ Everything — the full feature list, screenshots, documentation and Pro pricing
 * Improvement: Push messages and app short names are shortened on character boundaries, so text in Portuguese, Cyrillic, Georgian, Chinese and other languages stays intact
 * Improvement: Install and push prompt wording can be translated. Leave a field blank to use the translated default, or enter your own text and WPML and Polylang can translate it
 * Improvement: Automatic notifications for new content, WooCommerce, BuddyBoss and Fluent Community are sent in the background in batches, with a sent and failed summary when they finish
-* New: Schedule a manual push for later, and choose who receives it by login status, role, device, operating system or country
+* New: Pro can schedule a manual push for later, and choose who receives it by login status, role, device, operating system or country
 * Improvement: The admin header includes a Settings link, and Enable Pro uses a violet gradient
 
 = 1.4.4 =
