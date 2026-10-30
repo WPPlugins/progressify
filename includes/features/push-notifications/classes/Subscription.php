@@ -5,6 +5,7 @@ namespace DaftPlug\Progressify\Features\PushNotifications;
 use DaftPlug\Progressify\Features\WebAppManifest\PwaAssets;
 use DaftPlug\Progressify\Features\PushNotifications;
 use DaftPlug\Progressify\Features\PushNotifications\Notifications;
+use DaftPlug\Progressify\Helpers\ClientDetails;
 use DaftPlug\Progressify\Helpers\Utils;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -384,7 +385,7 @@ class Subscription {
                     // Cache for 5 minutes
                 }
                 // Cache subscribers data with pagination
-                $subscribers_cache_key = 'progressify_push_subscribers_' . $cache_version . '_' . md5( $page . $per_page . $offset );
+                $subscribers_cache_key = 'progressify_push_subscribers_safe_' . $cache_version . '_' . md5( $page . $per_page . $offset );
                 $subscribers = wp_cache_get( $subscribers_cache_key, 'progressify' );
                 if ( false === $subscribers ) {
                     // Newest first. Ordered by id, not date: date holds display-formatted
@@ -399,12 +400,20 @@ class Subscription {
                                 $subscriber['date'] = wp_date( 'M j, Y', strtotime( $subscriber['date'] ) );
                             }
                         }
-                        // Convert relative icon paths to full URLs (handles both old full URLs and new relative paths)
-                        $subscriber['country_icon'] = Utils::getIconUrl( $subscriber['country_icon'] ?? '' );
-                        $subscriber['device_icon'] = Utils::getIconUrl( $subscriber['device_icon'] ?? '' );
-                        $subscriber['os_icon'] = Utils::getIconUrl( $subscriber['os_icon'] ?? '' );
-                        $subscriber['browser_icon'] = Utils::getIconUrl( $subscriber['browser_icon'] ?? '' );
+                        $subscriber['country_name'] = ClientDetails::presentCountryName( $subscriber['country_name'] ?? '' );
+                        $subscriber['device_name'] = ClientDetails::presentName( $subscriber['device_name'] ?? '' );
+                        $subscriber['os_name'] = ClientDetails::presentName( $subscriber['os_name'] ?? '' );
+                        $subscriber['browser_name'] = ClientDetails::presentName( $subscriber['browser_name'] ?? '' );
+                        $subscriber['country_icon'] = ClientDetails::presentIconUrl( $subscriber['country_icon'] ?? '' );
+                        $subscriber['device_icon'] = ClientDetails::presentIconUrl( $subscriber['device_icon'] ?? '' );
+                        $subscriber['os_icon'] = ClientDetails::presentIconUrl( $subscriber['os_icon'] ?? '' );
+                        $subscriber['browser_icon'] = ClientDetails::presentIconUrl( $subscriber['browser_icon'] ?? '' );
+                        $subscriber['endpoint'] = esc_url_raw( (string) ($subscriber['endpoint'] ?? '') );
+                        if ( isset( $subscriber['date'] ) ) {
+                            $subscriber['date'] = sanitize_text_field( (string) $subscriber['date'] );
+                        }
                     }
+                    unset($subscriber);
                     wp_cache_set(
                         $subscribers_cache_key,
                         $subscribers,
@@ -454,12 +463,14 @@ class Subscription {
                 'status' => 400,
             ]);
         }
-        // Get device data from client-side detection (avoids server-side caching issues)
-        $clientDevice = $request->get_param( 'device' );
-        $clientOs = $request->get_param( 'os' );
-        $clientBrowser = $request->get_param( 'browser' );
-        // Get country data server-side (IP-based, not affected by caching)
+        // Device fields come from the visitor. Country stays server-side.
         $userData = Utils::getUserData();
+        $profiles = ClientDetails::profilesFromUserData(
+            $request->get_param( 'device' ),
+            $request->get_param( 'os' ),
+            $request->get_param( 'browser' ),
+            $userData
+        );
         $currentUserId = get_current_user_id();
         // Visibility: surface the silent "bound to user 0" case. This happens when a public
         // request arrives without valid cookie auth (e.g. a stale X-WP-Nonce baked into a
@@ -473,14 +484,14 @@ class Subscription {
             'auth_key'         => $authKey,
             'p256dh_key'       => $p256dhKey,
             'content_encoding' => $contentEncoding,
-            'country_name'     => $userData['country']['name'],
-            'country_icon'     => $userData['country']['icon'],
-            'device_name'      => ( !empty( $clientDevice['name'] ) ? sanitize_text_field( $clientDevice['name'] ) : $userData['device']['name'] ),
-            'device_icon'      => ( !empty( $clientDevice['icon'] ) ? sanitize_text_field( $clientDevice['icon'] ) : $userData['device']['icon'] ),
-            'os_name'          => ( !empty( $clientOs['name'] ) ? sanitize_text_field( $clientOs['name'] ) : $userData['os']['name'] ),
-            'os_icon'          => ( !empty( $clientOs['icon'] ) ? sanitize_text_field( $clientOs['icon'] ) : $userData['os']['icon'] ),
-            'browser_name'     => ( !empty( $clientBrowser['name'] ) ? sanitize_text_field( $clientBrowser['name'] ) : $userData['browser']['name'] ),
-            'browser_icon'     => ( !empty( $clientBrowser['icon'] ) ? sanitize_text_field( $clientBrowser['icon'] ) : $userData['browser']['icon'] ),
+            'country_name'     => $profiles['country']['name'],
+            'country_icon'     => $profiles['country']['icon'],
+            'device_name'      => $profiles['device']['name'],
+            'device_icon'      => $profiles['device']['icon'],
+            'os_name'          => $profiles['os']['name'],
+            'os_icon'          => $profiles['os']['icon'],
+            'browser_name'     => $profiles['browser']['name'],
+            'browser_icon'     => $profiles['browser']['icon'],
             'wp_user_id'       => $currentUserId,
             'date'             => current_time( 'mysql' ),
         ];

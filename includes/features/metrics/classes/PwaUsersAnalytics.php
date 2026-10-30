@@ -2,6 +2,7 @@
 
 namespace DaftPlug\Progressify\Features\Metrics;
 
+use DaftPlug\Progressify\Helpers\ClientDetails;
 use DaftPlug\Progressify\Helpers\Utils;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -164,12 +165,65 @@ class PwaUsersAnalytics {
         return $series;
     }
 
+    /**
+     * Per-IP cap on new analytics rows.
+     *
+     * A returning visitor only refreshes last_open_date and is not counted.
+     * The window matches the subscription endpoints. The default is a bit higher
+     * because several devices can share one address.
+     */
+    public static function isPwaUserUpsertRateLimited() {
+        $ip = ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+        $ip = apply_filters( 'progressify_pwa_user_upsert_ip', $ip );
+        if ( !is_string( $ip ) || $ip === '' ) {
+            $ip = 'unknown';
+        }
+        $limit = (int) apply_filters( 'progressify_pwa_user_upsert_rate_limit', 30 );
+        $window = (int) apply_filters( 'progressify_pwa_user_upsert_rate_window', 10 * MINUTE_IN_SECONDS );
+        if ( $limit < 1 ) {
+            $limit = 30;
+        }
+        if ( $window < 1 ) {
+            $window = 10 * MINUTE_IN_SECONDS;
+        }
+        $key = 'progressify_pwa_user_rl_' . md5( $ip );
+        $now = time();
+        $state = get_transient( $key );
+        // The window starts with the first counted insert and is not pushed
+        // forward when later inserts update the counter.
+        if ( !is_array( $state ) || empty( $state['start'] ) || $now - (int) $state['start'] >= $window ) {
+            set_transient( $key, [
+                'start' => $now,
+                'count' => 1,
+            ], $window );
+            return false;
+        }
+        if ( (int) $state['count'] >= $limit ) {
+            return true;
+        }
+        $remaining = $window - ($now - (int) $state['start']);
+        if ( $remaining < 1 ) {
+            set_transient( $key, [
+                'start' => $now,
+                'count' => 1,
+            ], $window );
+            return false;
+        }
+        set_transient( $key, [
+            'start' => (int) $state['start'],
+            'count' => (int) $state['count'] + 1,
+        ], $remaining );
+        return false;
+    }
+
     public function upsertPwaUser( \WP_REST_Request $request ) {
         global $wpdb;
         $wpdb->progressify_pwa_users_table = $wpdb->prefix . 'progressify_pwa_users';
-        $pwaUserId = sanitize_text_field( $request->get_param( 'pwaUserId' ) );
+        $pwaUserId = $request->get_param( 'pwaUserId' );
         $currentDate = current_time( 'mysql' );
-        if ( empty( $pwaUserId ) ) {
+        // Check the raw value. sanitize_text_field() would strip a leading tag
+        // and leave a short id that would otherwise pass.
+        if ( !is_string( $pwaUserId ) || !preg_match( '/^[A-Za-z0-9_-]{8,128}$/', $pwaUserId ) ) {
             return new \WP_Error('invalid_data', 'PWA user ID is required', [
                 'status' => 400,
             ]);
@@ -215,22 +269,29 @@ class PwaUsersAnalytics {
                 'type'    => 'update',
             ], 200);
         }
-        // Get device data from client-side detection (avoids server-side caching issues)
-        $clientDevice = $request->get_param( 'device' );
-        $clientOs = $request->get_param( 'os' );
-        $clientBrowser = $request->get_param( 'browser' );
-        // Get country data server-side (IP-based, not affected by caching)
+        if ( self::isPwaUserUpsertRateLimited() ) {
+            return new \WP_Error('pwa_user_rate_limited', __( 'Too many analytics updates. Please try again later.', 'progressify' ), [
+                'status' => 429,
+            ]);
+        }
+        // Device fields come from the visitor. Country stays server-side.
         $userData = Utils::getUserData();
+        $profiles = ClientDetails::profilesFromUserData(
+            $request->get_param( 'device' ),
+            $request->get_param( 'os' ),
+            $request->get_param( 'browser' ),
+            $userData
+        );
         $data = [
             'pwa_user_id'     => $pwaUserId,
-            'country_name'    => $userData['country']['name'],
-            'country_icon'    => $userData['country']['icon'],
-            'device_name'     => ( !empty( $clientDevice['name'] ) ? sanitize_text_field( $clientDevice['name'] ) : $userData['device']['name'] ),
-            'device_icon'     => ( !empty( $clientDevice['icon'] ) ? sanitize_text_field( $clientDevice['icon'] ) : $userData['device']['icon'] ),
-            'os_name'         => ( !empty( $clientOs['name'] ) ? sanitize_text_field( $clientOs['name'] ) : $userData['os']['name'] ),
-            'os_icon'         => ( !empty( $clientOs['icon'] ) ? sanitize_text_field( $clientOs['icon'] ) : $userData['os']['icon'] ),
-            'browser_name'    => ( !empty( $clientBrowser['name'] ) ? sanitize_text_field( $clientBrowser['name'] ) : $userData['browser']['name'] ),
-            'browser_icon'    => ( !empty( $clientBrowser['icon'] ) ? sanitize_text_field( $clientBrowser['icon'] ) : $userData['browser']['icon'] ),
+            'country_name'    => $profiles['country']['name'],
+            'country_icon'    => $profiles['country']['icon'],
+            'device_name'     => $profiles['device']['name'],
+            'device_icon'     => $profiles['device']['icon'],
+            'os_name'         => $profiles['os']['name'],
+            'os_icon'         => $profiles['os']['icon'],
+            'browser_name'    => $profiles['browser']['name'],
+            'browser_icon'    => $profiles['browser']['icon'],
             'wp_user_id'      => ( get_current_user_id() ?: null ),
             'first_open_date' => $currentDate,
             'last_open_date'  => $currentDate,

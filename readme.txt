@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.6.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,12 @@ Everything — the full feature list, screenshots, documentation and Pro pricing
 5. **App-like UI Components** - Seamlessly integrate features such as loaders, pull-to-refresh, dark mode, navigation tabs, and more.
 
 == Changelog ==
+= 1.6.1 =
+* Improved: stricter validation of device and browser details collected for analytics and push subscribers
+* Improved: safer rendering of the subscribers and analytics tables
+* Improved: repeated new analytics rows from the same visitor are slowed down
+* Improved: stored device and browser details are normalized once after updating
+
 = 1.5.2 =
 * Added iOS splash screens for iPhone Duo (outer and inner display)
 * Fixed the iPhone Air portrait splash screen not loading

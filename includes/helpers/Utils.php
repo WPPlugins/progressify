@@ -507,33 +507,17 @@ final class Utils
   }
 
   /**
-   * Convert a relative icon path to a full URL.
-   * Handles both relative paths (new format) and full URLs (legacy format) for backward compatibility.
+   * Full URL for an icon under assets/media/icons.
    *
-   * @param string $iconPath The relative path or full URL of the icon.
-   * @return string The full URL of the icon.
+   * Unknown paths, including older full URLs that do not point at one of those
+   * files, resolve to the unknown icon.
+   *
+   * @param string $iconPath Relative path or legacy full URL.
+   * @return string
    */
   public static function getIconUrl($iconPath)
   {
-    if (empty($iconPath)) {
-      return plugins_url('assets/media/icons/unknown.png', PROGRESSIFY_FILE);
-    }
-
-    // If it's already a full URL, return as-is for backward compatibility
-    if (filter_var($iconPath, FILTER_VALIDATE_URL)) {
-      // Check if it's an old URL with a different plugin folder name and fix it
-      if (strpos($iconPath, '/wp-content/plugins/') !== false && strpos($iconPath, '/assets/media/icons/') !== false) {
-        // Extract the relative path after /assets/media/icons/
-        preg_match('/\/assets\/media\/icons\/(.+)$/', $iconPath, $matches);
-        if (!empty($matches[1])) {
-          return plugins_url('assets/media/icons/' . $matches[1], PROGRESSIFY_FILE);
-        }
-      }
-      return $iconPath;
-    }
-
-    // It's a relative path, prepend the base URL
-    return plugins_url('assets/media/icons/' . $iconPath, PROGRESSIFY_FILE);
+    return ClientDetails::iconUrl($iconPath);
   }
 
   public static function getUserData()
@@ -655,6 +639,13 @@ final class Utils
         ];
         break;
       }
+    }
+
+    $userData['country']['name'] = ClientDetails::sanitizeCountryName(isset($userData['country']['name']) ? $userData['country']['name'] : '');
+    $userData['country']['icon'] = ClientDetails::sanitizeIcon(isset($userData['country']['icon']) ? $userData['country']['icon'] : '');
+    foreach (['device', 'os', 'browser'] as $part) {
+      $userData[$part]['name'] = ClientDetails::sanitizeName(isset($userData[$part]['name']) ? $userData[$part]['name'] : '');
+      $userData[$part]['icon'] = ClientDetails::sanitizeIcon(isset($userData[$part]['icon']) ? $userData[$part]['icon'] : '');
     }
 
     return $userData;
