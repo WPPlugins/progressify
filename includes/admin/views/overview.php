@@ -444,6 +444,14 @@ if (!defined('ABSPATH')) {
           <?php endforeach; ?>
         </ul>
       </div>
+      <?php endif;
+      ?>
+      <?php if (Utils::hasActivePro() && class_exists('\DaftPlug\Progressify\Features\PushNotifications\DeliveryReport')): ?>
+      <?php
+      $progressifyDeliveryReport = \DaftPlug\Progressify\Features\PushNotifications\DeliveryReport::last();
+      $progressifySubscriberBrowsers = \DaftPlug\Progressify\Features\PushNotifications\DeliveryReport::subscriberCountsByBrowser();
+      include __DIR__ . '/push-delivery-report.php';
+      ?>
       <?php endif; ?>
     </div>
   </div>

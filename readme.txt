@@ -5,7 +5,7 @@ Tags: pwa, progressive web app, mobile app, push notifications, native app
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,13 @@ Everything — the full feature list, screenshots, documentation and Pro pricing
 5. **App-like UI Components** - Seamlessly integrate features such as loaders, pull-to-refresh, dark mode, navigation tabs, and more.
 
 == Changelog ==
+= 1.7.0 =
+* New: Site Health checks for HTTPS, a reachable web app manifest, the service worker registration and scope header, and push keys
+* New: Pro shows the last push delivery result, how many expired subscriptions were removed, and subscriber counts by browser
+* Improved: push failure details are written to the PHP error log only when WP_DEBUG_LOG is on
+* Improved: push subscriptions on Apple subdomains and the other Google push hosts are accepted
+* Fixed: the intro tour highlights the Settings button in the plugin header
+
 = 1.6.1 =
 * Improved: stricter validation of device and browser details collected for analytics and push subscribers
 * Improved: safer rendering of the subscribers and analytics tables

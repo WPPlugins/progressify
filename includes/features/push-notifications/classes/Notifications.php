@@ -4,6 +4,7 @@ namespace DaftPlug\Progressify\Features\PushNotifications;
 
 use DaftPlug\Progressify\Features\WebAppManifest\PwaAssets;
 use DaftPlug\Progressify\Features\PushNotifications;
+use DaftPlug\Progressify\Helpers\ClientDetails;
 use DaftPlug\Progressify\Helpers\Utils;
 use Minishlink\WebPush\WebPush;
 use Minishlink\WebPush\Subscription;
@@ -176,8 +177,7 @@ class Notifications {
             // vendor bundle, say) would otherwise escape and take the whole request
             // down with it. Sending a notification is never worth 500ing the caller,
             // and the caller here is often subscribe itself.
-            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-            error_log( 'Progressify: push notification send failed: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
+            Utils::debugLog( 'Progressify: push notification send failed: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
             return [
                 'error'   => true,
                 'message' => $e->getMessage(),
@@ -191,9 +191,14 @@ class Notifications {
      * Rows whose endpoint or keys would be rejected on subscribe are skipped,
      * so a later send cannot call a URL that was stored before that check.
      *
-     * @return array{sent: int, failed: int, reports: array, error?: bool, message?: string}
+     * `$recordReport` is false for a queue batch. The queue writes one report
+     * when the whole job finishes, so a batch must not replace that report
+     * with its own slice. Immediate sends (the welcome notification) record
+     * themselves.
+     *
+     * @return array{sent: int, failed: int, pruned: int, browsers: array, reports: array, error?: bool, message?: string}
      */
-    public static function sendToSubscriberRows( $subscribers, $notificationData = [] ) {
+    public static function sendToSubscriberRows( $subscribers, $notificationData = [], $recordReport = true ) {
         global $wpdb;
         $wpdb->progressify_push_notifications_subscribers_table = $wpdb->prefix . 'progressify_push_notifications_subscribers';
         $subscribers = array_values( array_filter( (array) $subscribers, function ( $subscriber ) {
@@ -232,11 +237,29 @@ class Notifications {
             $reports = [];
             $sent = 0;
             $failed = 0;
+            $pruned = 0;
+            $browsers = [];
             $removedExpired = false;
+            $browserByEndpoint = [];
+            foreach ( $subscribers as $subscriber ) {
+                $browserName = ClientDetails::presentName( $subscriber['browser_name'] ?? '' );
+                if ( $browserName === '' ) {
+                    $browserName = ClientDetails::UNKNOWN_NAME;
+                }
+                $browserByEndpoint[$subscriber['endpoint']] = $browserName;
+            }
             foreach ( $webPush->flush() as $report ) {
                 $endpoint = $report->getRequest()->getUri()->__toString();
+                $browserName = ( isset( $browserByEndpoint[$endpoint] ) ? $browserByEndpoint[$endpoint] : ClientDetails::UNKNOWN_NAME );
+                if ( !isset( $browsers[$browserName] ) ) {
+                    $browsers[$browserName] = [
+                        'sent'   => 0,
+                        'failed' => 0,
+                    ];
+                }
                 if ( $report->isSuccess() ) {
                     $sent++;
+                    $browsers[$browserName]['sent']++;
                     $reports[] = [
                         'status'   => 'success',
                         'endpoint' => $endpoint,
@@ -252,8 +275,10 @@ class Notifications {
                             'endpoint' => $endpoint,
                         ], ['%s'] );
                         $removedExpired = true;
+                        $pruned++;
                     }
                     $failed++;
+                    $browsers[$browserName]['failed']++;
                     $reports[] = [
                         'status'   => 'failed',
                         'endpoint' => $endpoint,
@@ -265,13 +290,14 @@ class Notifications {
                 \DaftPlug\Progressify\Features\PushNotifications\Subscription::bumpSubscribersCacheVersion();
             }
             return [
-                'sent'    => $sent,
-                'failed'  => $failed,
-                'reports' => $reports,
+                'sent'     => $sent,
+                'failed'   => $failed,
+                'pruned'   => $pruned,
+                'browsers' => $browsers,
+                'reports'  => $reports,
             ];
         } catch ( \Throwable $e ) {
-            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-            error_log( 'Progressify: push notification send failed: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
+            Utils::debugLog( 'Progressify: push notification send failed: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() );
             return [
                 'sent'    => 0,
                 'failed'  => 0,

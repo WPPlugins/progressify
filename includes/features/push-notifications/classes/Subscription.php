@@ -108,13 +108,24 @@ class Subscription {
             wp_cache_set( 'progressify_push_subscribers_cache_version', 1, 'progressify' );
         }
         wp_cache_incr( 'progressify_push_subscribers_cache_version', 1, 'progressify' );
+        wp_cache_delete( 'progressify_push_browser_counts', 'progressify' );
     }
 
     /**
      * Push-service hosts a stored endpoint is allowed to use.
      *
      * `exact` matches the host itself. `suffix` matches that host and any
-     * subdomain, which is how WNS addresses its endpoints.
+     * subdomain. WNS (Edge on Windows) and Apple both use a subdomain, so a
+     * single exact host would reject a real endpoint.
+     *
+     * Checked against the push services browsers actually issue:
+     * fcm.googleapis.com (Chrome, Edge off Windows, Opera, current Brave),
+     * jmt17.google.com and android.googleapis.com (the other Google hosts seen
+     * on live subscriptions), updates.push.services.mozilla.com (Firefox),
+     * updates.push.services.brave.com (older Brave), any host under
+     * push.apple.com (Safari, web.push.apple.com today), and any host under
+     * notify.windows.com (Edge on Windows). Mozilla's staging hosts are left
+     * out. There is no separate regional FCM host to add.
      *
      * @return array{exact: string[], suffix: string[]}
      */
@@ -122,11 +133,12 @@ class Subscription {
         $hosts = [
             'exact'  => [
                 'fcm.googleapis.com',
+                'jmt17.google.com',
+                'android.googleapis.com',
                 'updates.push.services.mozilla.com',
-                'web.push.apple.com',
                 'updates.push.services.brave.com'
             ],
-            'suffix' => ['notify.windows.com'],
+            'suffix' => ['push.apple.com', 'notify.windows.com'],
         ];
         $filtered = apply_filters( 'progressify_push_endpoint_hosts', $hosts );
         if ( !is_array( $filtered ) || !isset( $filtered['exact'], $filtered['suffix'] ) || !is_array( $filtered['exact'] ) || !is_array( $filtered['suffix'] ) ) {
@@ -475,9 +487,8 @@ class Subscription {
         // Visibility: surface the silent "bound to user 0" case. This happens when a public
         // request arrives without valid cookie auth (e.g. a stale X-WP-Nonce baked into a
         // service-worker-cached app shell), so WordPress treats the request as anonymous.
-        if ( $currentUserId === 0 && function_exists( 'error_log' ) ) {
-            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-            error_log( 'Progressify: push subscription added with wp_user_id=0 (request was not authenticated). Endpoint: ' . $endpoint );
+        if ( $currentUserId === 0 ) {
+            Utils::debugLog( 'Progressify: push subscription added with wp_user_id=0 (request was not authenticated). Endpoint: ' . $endpoint );
         }
         $data = [
             'endpoint'         => $endpoint,

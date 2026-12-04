@@ -3,6 +3,7 @@
 namespace DaftPlug\Progressify;
 
 require_once __DIR__ . '/metrics/Metrics.php';
+require_once __DIR__ . '/site-health/SiteHealth.php';
 require_once __DIR__ . '/web-app-manifest/WebAppManifest.php';
 require_once __DIR__ . '/installation/Installation.php';
 require_once __DIR__ . '/offline-usage/OfflineUsage.php';

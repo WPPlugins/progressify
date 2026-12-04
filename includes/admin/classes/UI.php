@@ -317,6 +317,15 @@ class UI
   padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
+
+/* WordPress uses a 46px admin bar at this width. The plugin header is sticky,
+   and top-0 tucks the Settings control under that bar once the page scrolls.
+   The intro tour highlights that control, so it has to stay below the bar. */
+@media screen and (max-width: 782px) {
+  #daftplugAdmin #header {
+    top: 46px !important;
+  }
+}
 </style>
 <div id="daftplugAdmin">
   <div id="daftplugAdminWrapper" class="relative flex flex-col min-h-[calc(100vh-46px)] md:min-h-[calc(100vh-32px)] -ml-2.5 sm:-ml-5 [&_*::-webkit-scrollbar]:w-2 [&_*::-webkit-scrollbar-thumb]:rounded-full [&_*::-webkit-scrollbar-track]:bg-transparent [&_*::-webkit-scrollbar-thumb]:bg-gray-400 [&_*::-webkit-scrollbar-thumb:hover]:bg-gray-500 -daftplugLoading">
@@ -333,7 +342,7 @@ class UI
             </span>
           </a>
           <div class="flex items-center gap-2">
-            <a href="<?php echo esc_url(admin_url('admin.php?page=progressify-settings')); ?>" class="inline-flex items-center gap-1.5 text-sm font-medium px-2.5 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900<?php echo $pageId === 'settings' ? ' bg-gray-100 text-gray-900' : ''; ?>" aria-label="<?php esc_attr_e('Settings', 'progressify'); ?>"<?php echo $pageId === 'settings' ? ' aria-current="page"' : ''; ?>>
+            <a href="<?php echo esc_url(admin_url('admin.php?page=progressify-settings')); ?>" class="inline-flex items-center gap-1.5 text-sm font-medium px-2.5 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900<?php echo $pageId === 'settings' ? ' bg-gray-100 text-gray-900' : ''; ?>" data-progressify-tour-target="header-settings" aria-label="<?php esc_attr_e('Settings', 'progressify'); ?>"<?php echo $pageId === 'settings' ? ' aria-current="page"' : ''; ?>>
               <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
                 <circle cx="12" cy="12" r="3" />

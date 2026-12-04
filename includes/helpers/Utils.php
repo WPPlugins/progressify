@@ -7,6 +7,26 @@ final class Utils
 {
   private function __construct() {} // prevent instantiation
 
+  /**
+   * Write a diagnostic line only when WP_DEBUG_LOG is enabled.
+   *
+   * Push failures and anonymous subscriptions used to call error_log() on
+   * every occurrence, which fills the PHP error log on a busy site. WordPress
+   * already points error_log at the debug log when this constant is true or
+   * a file path.
+   *
+   * @param string $message
+   */
+  public static function debugLog($message)
+  {
+    if (!defined('WP_DEBUG_LOG') || !WP_DEBUG_LOG || !function_exists('error_log')) {
+      return;
+    }
+
+    // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+    error_log($message);
+  }
+
   public static function isPlatform($platform)
   {
     $userAgent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';

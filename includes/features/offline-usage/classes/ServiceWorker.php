@@ -166,6 +166,13 @@ class ServiceWorker {
     }
 
     private function getServiceWorkerScopePath() {
+        return self::getAllowedScopePath();
+    }
+
+    /**
+     * Path sent in Service-Worker-Allowed. The same path the manifest uses as scope.
+     */
+    public static function getAllowedScopePath() {
         $homeUrlParts = wp_parse_url( Utils::getHomeUrl() );
         $path = ( isset( $homeUrlParts['path'] ) ? trailingslashit( $homeUrlParts['path'] ) : '/' );
         return $path;
