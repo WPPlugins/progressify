@@ -4,7 +4,7 @@ namespace DaftPlug\Progressify\Features\WebAppManifest;
 
 use DaftPlug\Progressify\Helpers\Utils;
 use chillerlan\QRCode\{QRCode, QROptions};
-use chillerlan\QRCode\Common\{Version, EccLevel};
+use chillerlan\QRCode\Common\{EccLevel, Mode, Version};
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -197,217 +197,350 @@ class PwaAssets {
         if ( !wp_attachment_is_image( intval( Utils::getSetting( 'appIcon' ) ) ) ) {
             return '';
         }
-        // Build paths
+        self::ensureInstallationQrCode();
         $qrCodePath = PROGRESSIFY_UPLOAD_DIR . 'qr-codes/qr-pwa-installation.png';
         $qrCodeUrl = PROGRESSIFY_UPLOAD_URL . 'qr-codes/qr-pwa-installation.png';
-        // Check if file exists and return URL with version hash
         return ( file_exists( $qrCodePath ) ? $qrCodeUrl : '' );
     }
 
+    /**
+     * Rewrite a QR saved by an older build.
+     *
+     * Asset generation is the only other writer, and it does not run again
+     * just because this file changed. The stamp skips the work once the
+     * file matches this renderer and the current install URL.
+     */
+    private static function ensureInstallationQrCode() {
+        $iconPath = PROGRESSIFY_UPLOAD_DIR . 'pwa-icons/icon-rounded.png';
+        $qrDir = PROGRESSIFY_UPLOAD_DIR . 'qr-codes/';
+        $qrPath = $qrDir . 'qr-pwa-installation.png';
+        $stampPath = $qrDir . 'qr-pwa-installation.rev';
+        if ( !is_file( $iconPath ) ) {
+            return;
+        }
+        $data = add_query_arg( 'performInstallation', 'true', Utils::getHomeUrl() );
+        $stamp = '2:' . md5( $data );
+        if ( is_file( $qrPath ) && is_file( $stampPath ) && Utils::getContent( $stampPath ) === $stamp ) {
+            return;
+        }
+        if ( !file_exists( $qrDir ) ) {
+            wp_mkdir_p( $qrDir );
+        }
+        $icon = Utils::getContent( $iconPath );
+        if ( !is_string( $icon ) || $icon === '' ) {
+            return;
+        }
+        $png = self::generateQrCode( $data, '160x160', $icon );
+        if ( !is_string( $png ) || $png === '' ) {
+            return;
+        }
+        Utils::putContent( $qrPath, $png );
+        Utils::putContent( $stampPath, $stamp );
+    }
+
+    /**
+     * PNG of $data, at least $size ("200x200").
+     *
+     * A logo uses error correction H and covers about a quarter of the
+     * matrix, with one light module around it. Level M and a logo a third
+     * of the matrix wide does not scan. Modules are drawn on whole pixels.
+     */
     public static function generateQrCode( $data, $size = '200x200', $logo = false ) {
         if ( empty( $data ) ) {
             return false;
         }
-        // Initialize WP Filesystem
-        global $wp_filesystem;
-        if ( empty( $wp_filesystem ) ) {
-            $wp_file_lib = path_join( ABSPATH, 'wp-admin/includes/file.php' );
-            if ( file_exists( $wp_file_lib ) ) {
-                require_once $wp_file_lib;
-            }
-            WP_Filesystem();
-        }
-        // Define a scaling factor for higher resolution rendering
-        $scaleFactor = 4;
-        // Parse size input and apply scaling
-        [$width, $height] = explode( 'x', strtolower( $size ) );
-        $targetWidth = (int) $width;
-        $targetHeight = (int) $height;
-        $scaledWidth = $targetWidth * $scaleFactor;
-        $scaledHeight = $targetHeight * $scaleFactor;
-        $targetSize = max( $scaledWidth, $scaledHeight );
-        $options = new QROptions([
-            'version'         => Version::AUTO,
-            'eccLevel'        => EccLevel::M,
-            'outputType'      => 'png',
-            'returnResource'  => true,
-            'outputBase64'    => false,
-            'addQuietzone'    => true,
-            'quietzoneSize'   => 1,
-            'addLogoSpace'    => !empty( $logo ),
-            'logoSpaceWidth'  => 0,
-            'logoSpaceHeight' => 0,
-            'scale'           => max( 1, (int) ($targetSize / 33) ),
-        ]);
+        $logoImage = null;
+        $qrImage = null;
+        $bufferOpen = false;
         try {
-            // Process QR code
-            $qrImage = ( new QRCode($options) )->render( $data );
-            // <-- GdImage now
-            if ( !(is_resource( $qrImage ) && get_resource_type( $qrImage ) === 'gd' || class_exists( 'GdImage' ) && $qrImage instanceof \GdImage) ) {
+            $logoImage = self::createQrLogoImage( $logo );
+            $hasLogo = self::isGdImage( $logoImage );
+            [$targetWidth, $targetHeight] = self::parseQrSize( $size );
+            $quietZone = 4;
+            $ecc = ( $hasLogo ? EccLevel::H : EccLevel::M );
+            $dimension = self::qrMatrixDimension( $data, $ecc );
+            $logoSpace = 0;
+            $iconModules = 0;
+            if ( $hasLogo ) {
+                [$iconModules, $logoSpace] = self::qrLogoModuleSize( $dimension );
+            }
+            $moduleCount = $dimension + 2 * $quietZone;
+            $requested = min( $targetWidth, $targetHeight );
+            // Four pixels is the smallest module that still survives a phone
+            // camera. The requested size only makes modules larger than that.
+            $modulePx = max( 4, (int) ceil( $requested / $moduleCount ) );
+            try {
+                $qrImage = self::renderQrMatrix(
+                    $data,
+                    $ecc,
+                    $quietZone,
+                    $modulePx,
+                    $logoSpace
+                );
+            } catch ( \Exception $e ) {
+                // Logo space was rejected. A plain code is still useful.
+                if ( !$hasLogo ) {
+                    throw $e;
+                }
+                $hasLogo = false;
+                $ecc = EccLevel::M;
+                $dimension = self::qrMatrixDimension( $data, $ecc );
+                $moduleCount = $dimension + 2 * $quietZone;
+                $modulePx = max( 4, (int) ceil( $requested / $moduleCount ) );
+                $qrImage = self::renderQrMatrix(
+                    $data,
+                    $ecc,
+                    $quietZone,
+                    $modulePx,
+                    0
+                );
+            }
+            if ( !self::isGdImage( $qrImage ) ) {
                 throw new \Exception('QR output did not return a GD image');
             }
-            // Define scaled dimensions
-            $padding = 10 * $scaleFactor;
-            $totalPadding = $padding * 2;
-            // Create base image at scaled size
-            $baseImage = imagecreatetruecolor( $scaledWidth, $scaledHeight );
-            // Enable anti-aliasing for smoother edges
-            imageantialias( $baseImage, true );
-            // Create colors
-            $white = imagecolorallocate(
-                $baseImage,
-                255,
-                255,
-                255
-            );
-            // Enable alpha blending and save full alpha channel information
-            imagealphablending( $baseImage, true );
-            imagesavealpha( $baseImage, true );
-            // Fill background with white
-            imagefill(
-                $baseImage,
-                0,
-                0,
-                $white
-            );
-            // Calculate QR code size to fit within padding
-            $qrSize = $scaledWidth - $totalPadding;
-            // Ensure the QR code fits within the allocated space
-            $qrOriginalWidth = imagesx( $qrImage );
-            $qrOriginalHeight = imagesy( $qrImage );
-            $qrScale = min( $qrSize / $qrOriginalWidth, $qrSize / $qrOriginalHeight );
-            $newQrWidth = (int) ($qrOriginalWidth * $qrScale);
-            $newQrHeight = (int) ($qrOriginalHeight * $qrScale);
-            // Calculate placement coordinates for QR code
-            $qrX = (int) ($padding + ($qrSize - $newQrWidth) / 2);
-            $qrY = (int) ($padding + ($qrSize - $newQrHeight) / 2);
-            // Resize and place QR code
-            imagecopyresampled(
-                $baseImage,
-                $qrImage,
-                $qrX,
-                $qrY,
-                0,
-                0,
-                $newQrWidth,
-                $newQrHeight,
-                $qrOriginalWidth,
-                $qrOriginalHeight
-            );
-            // If logo is provided, try to add it but continue if it fails
-            if ( $logo ) {
-                try {
-                    $logoContent = null;
-                    // Check if logo is a WordPress attachment ID
-                    if ( is_numeric( $logo ) ) {
-                        $attachment_path = get_attached_file( $logo );
-                        if ( !$attachment_path || !file_exists( $attachment_path ) ) {
-                            throw new \Exception('Attachment file not found');
-                        }
-                        $logoContent = $wp_filesystem->get_contents( $attachment_path );
-                        if ( $logoContent === false ) {
-                            throw new \Exception('Failed to read attachment file');
-                        }
-                    } elseif ( is_string( $logo ) && !filter_var( $logo, FILTER_VALIDATE_URL ) && (strncmp( $logo, "\x89PNG\r\n\x1a\n", 8 ) === 0 || strncmp( $logo, "\xff\xd8\xff", 3 ) === 0 || strncmp( $logo, 'GIF', 3 ) === 0) ) {
-                        // GIF
-                        $logoContent = $logo;
-                        // Use directly as binary content
-                    } else {
-                        // Try to convert URL to local path if it's rounded PWA icon
-                        $pwa_icon_url = self::getPwaIconUrl( 'rounded' );
-                        $pwa_icon_path = PROGRESSIFY_UPLOAD_DIR . 'pwa-icons/icon-rounded.png';
-                        if ( $logo == $pwa_icon_url && file_exists( $pwa_icon_path ) ) {
-                            $logoContent = $wp_filesystem->get_contents( $pwa_icon_path );
-                            if ( $logoContent === false ) {
-                                throw new \Exception('Failed to read PWA icon file');
-                            }
-                        } else {
-                            // Fallback to direct URL with WordPress filters
-                            $logoContent = wp_remote_get( $logo );
-                            if ( is_wp_error( $logoContent ) ) {
-                                throw new \Exception('Failed to fetch remote logo');
-                            }
-                            $logoContent = wp_remote_retrieve_body( $logoContent );
-                        }
-                    }
-                    if ( empty( $logoContent ) ) {
-                        throw new \Exception('Empty logo content');
-                    }
-                    $logoImage = imagecreatefromstring( $logoContent );
-                    if ( !$logoImage ) {
-                        throw new \Exception('Invalid logo image format');
-                    }
-                    // Calculate logo size (35% of QR code size) at scaled resolution
-                    $logoNewWidth = (int) ($newQrWidth * 0.35);
-                    $logoNewHeight = (int) (imagesy( $logoImage ) * ($logoNewWidth / imagesx( $logoImage )));
-                    // Center logo on QR code
-                    $logoX = $qrX + (int) (($newQrWidth - $logoNewWidth) / 2);
-                    $logoY = $qrY + (int) (($newQrHeight - $logoNewHeight) / 2);
-                    // Enable transparency for the logo
-                    imagealphablending( $logoImage, true );
-                    imagesavealpha( $logoImage, true );
-                    // Resize and place logo
-                    imagecopyresampled(
-                        $baseImage,
-                        $logoImage,
-                        $logoX,
-                        $logoY,
-                        0,
-                        0,
-                        $logoNewWidth,
-                        $logoNewHeight,
-                        imagesx( $logoImage ),
-                        imagesy( $logoImage )
-                    );
-                    imagedestroy( $logoImage );
-                } catch ( \Exception $e ) {
-                    // Continue without the logo
-                }
+            if ( $hasLogo ) {
+                self::compositeQrLogo(
+                    $qrImage,
+                    $logoImage,
+                    $modulePx,
+                    $iconModules,
+                    $logoSpace
+                );
             }
-            // Clean up QR code image
-            imagedestroy( $qrImage );
-            // Create a temporary image for downscaling
-            $finalImageScaled = imagecreatetruecolor( $targetWidth, $targetHeight );
-            // Enable alpha blending and save alpha for the final image
-            imagealphablending( $finalImageScaled, false );
-            imagesavealpha( $finalImageScaled, true );
-            // Fill the temporary image with transparent background
-            $transparent = imagecolorallocatealpha(
-                $finalImageScaled,
-                0,
-                0,
-                0,
-                127
-            );
-            imagefill(
-                $finalImageScaled,
-                0,
-                0,
-                $transparent
-            );
-            // Downscale the image to target size
-            imagecopyresampled(
-                $finalImageScaled,
-                $baseImage,
-                0,
-                0,
-                0,
-                0,
-                $targetWidth,
-                $targetHeight,
-                $scaledWidth,
-                $scaledHeight
-            );
             ob_start();
-            imagepng( $finalImageScaled );
+            $bufferOpen = true;
+            imagepng( $qrImage );
             $imageData = ob_get_clean();
-            // Clean up
-            imagedestroy( $baseImage );
-            imagedestroy( $finalImageScaled );
+            $bufferOpen = false;
             return $imageData;
         } catch ( \Exception $e ) {
+            if ( $bufferOpen ) {
+                ob_end_clean();
+            }
             return false;
+        } finally {
+            if ( self::isGdImage( $logoImage ) ) {
+                imagedestroy( $logoImage );
+            }
+            if ( self::isGdImage( $qrImage ) ) {
+                imagedestroy( $qrImage );
+            }
         }
+    }
+
+    /**
+     * Version dimension for $data at $ecc, before quiet zone or logo space.
+     */
+    private static function qrMatrixDimension( $data, $ecc ) {
+        $qr = new QRCode(new QROptions([
+            'version'      => Version::AUTO,
+            'eccLevel'     => $ecc,
+            'addQuietzone' => false,
+            'addLogoSpace' => false,
+        ]));
+        self::addQrDataSegment( $qr, $data );
+        return $qr->getQRMatrix()->getVersion()->getDimension();
+    }
+
+    /**
+     * Icon and cleared-space size in modules.
+     *
+     * The icon is about 24% of the matrix on each side, with one light
+     * module around it. That is roughly 8% of the modules, inside ECC H
+     * (30%). chillerlan refuses a logo space above 25% of the matrix.
+     */
+    private static function qrLogoModuleSize( $dimension ) {
+        $iconModules = (int) round( $dimension * 0.24 );
+        if ( $iconModules % 2 === 0 ) {
+            $iconModules++;
+        }
+        $iconModules = max( 5, $iconModules );
+        $space = $iconModules + 2;
+        $maxArea = (int) ($dimension * $dimension * 0.25);
+        while ( $space * $space > $maxArea && $iconModules > 5 ) {
+            $iconModules -= 2;
+            $space = $iconModules + 2;
+        }
+        if ( $space > $dimension ) {
+            $space = ( $dimension % 2 === 0 ? $dimension - 1 : $dimension );
+            $iconModules = max( 5, $space - 2 );
+        }
+        return [$iconModules, $space];
+    }
+
+    /**
+     * Crisp GD render. $logoSpace 0 skips the cleared center.
+     */
+    private static function renderQrMatrix(
+        $data,
+        $ecc,
+        $quietZone,
+        $modulePx,
+        $logoSpace
+    ) {
+        $options = new QROptions([
+            'version'          => Version::AUTO,
+            'eccLevel'         => $ecc,
+            'outputType'       => 'png',
+            'returnResource'   => true,
+            'outputBase64'     => false,
+            'addQuietzone'     => true,
+            'quietzoneSize'    => $quietZone,
+            'addLogoSpace'     => $logoSpace > 0,
+            'logoSpaceWidth'   => $logoSpace,
+            'logoSpaceHeight'  => $logoSpace,
+            'scale'            => $modulePx,
+            'drawLightModules' => true,
+            'imageTransparent' => false,
+        ]);
+        $qr = new QRCode($options);
+        self::addQrDataSegment( $qr, $data );
+        return $qr->renderMatrix( $qr->getQRMatrix() );
+    }
+
+    /**
+     * Same mode choice as QRCode::render(), so the matrix matches a direct render.
+     */
+    private static function addQrDataSegment( QRCode $qr, $data ) {
+        foreach ( Mode::INTERFACES as $dataInterface ) {
+            if ( $dataInterface::validateString( $data ) ) {
+                $qr->addSegment( new $dataInterface($data) );
+                return;
+            }
+        }
+        $qr->addByteSegment( $data );
+    }
+
+    /**
+     * Draw $logo inside the cleared center, one module in from its edge.
+     */
+    private static function compositeQrLogo(
+        $qrImage,
+        $logoImage,
+        $modulePx,
+        $iconModules,
+        $logoSpace
+    ) {
+        $moduleCount = (int) (imagesx( $qrImage ) / $modulePx);
+        $spaceStart = (int) (($moduleCount - $logoSpace) / 2);
+        $box = $iconModules * $modulePx;
+        $originX = ($spaceStart + 1) * $modulePx;
+        $originY = ($spaceStart + 1) * $modulePx;
+        $logoW = imagesx( $logoImage );
+        $logoH = imagesy( $logoImage );
+        if ( $logoW < 1 || $logoH < 1 || $box < 1 ) {
+            return;
+        }
+        $fitted = min( $box / $logoW, $box / $logoH );
+        $drawW = max( 1, (int) round( $logoW * $fitted ) );
+        $drawH = max( 1, (int) round( $logoH * $fitted ) );
+        $drawX = $originX + (int) (($box - $drawW) / 2);
+        $drawY = $originY + (int) (($box - $drawH) / 2);
+        imagealphablending( $qrImage, true );
+        imagesavealpha( $logoImage, true );
+        imagecopyresampled(
+            $qrImage,
+            $logoImage,
+            $drawX,
+            $drawY,
+            0,
+            0,
+            $drawW,
+            $drawH,
+            $logoW,
+            $logoH
+        );
+    }
+
+    /**
+     * GD image from an attachment id, raw image bytes, or a URL.
+     * Failure returns null so the code is still emitted without a logo.
+     */
+    private static function createQrLogoImage( $logo ) {
+        if ( empty( $logo ) ) {
+            return null;
+        }
+        try {
+            $logoContent = self::readQrLogoContent( $logo );
+            if ( $logoContent === null || $logoContent === '' ) {
+                return null;
+            }
+            $logoImage = imagecreatefromstring( $logoContent );
+            if ( !self::isGdImage( $logoImage ) ) {
+                return null;
+            }
+            return $logoImage;
+        } catch ( \Exception $e ) {
+            return null;
+        }
+    }
+
+    private static function readQrLogoContent( $logo ) {
+        global $wp_filesystem;
+        if ( is_numeric( $logo ) ) {
+            self::initQrFilesystem();
+            $attachmentPath = get_attached_file( $logo );
+            if ( !$attachmentPath || !file_exists( $attachmentPath ) || empty( $wp_filesystem ) ) {
+                throw new \Exception('Attachment file not found');
+            }
+            $logoContent = $wp_filesystem->get_contents( $attachmentPath );
+            if ( $logoContent === false ) {
+                throw new \Exception('Failed to read attachment file');
+            }
+            return $logoContent;
+        }
+        if ( is_string( $logo ) && !filter_var( $logo, FILTER_VALIDATE_URL ) && (strncmp( $logo, "\x89PNG\r\n\x1a\n", 8 ) === 0 || strncmp( $logo, "\xff\xd8\xff", 3 ) === 0 || strncmp( $logo, 'GIF', 3 ) === 0) ) {
+            return $logo;
+        }
+        $pwaIconUrl = self::getPwaIconUrl( 'rounded' );
+        $pwaIconPath = PROGRESSIFY_UPLOAD_DIR . 'pwa-icons/icon-rounded.png';
+        if ( $logo == $pwaIconUrl && file_exists( $pwaIconPath ) ) {
+            self::initQrFilesystem();
+            if ( empty( $wp_filesystem ) ) {
+                throw new \Exception('Failed to read PWA icon file');
+            }
+            $logoContent = $wp_filesystem->get_contents( $pwaIconPath );
+            if ( $logoContent === false ) {
+                throw new \Exception('Failed to read PWA icon file');
+            }
+            return $logoContent;
+        }
+        $response = wp_remote_get( $logo );
+        if ( is_wp_error( $response ) ) {
+            throw new \Exception('Failed to fetch remote logo');
+        }
+        return wp_remote_retrieve_body( $response );
+    }
+
+    private static function initQrFilesystem() {
+        global $wp_filesystem;
+        if ( !empty( $wp_filesystem ) ) {
+            return;
+        }
+        $wpFileLib = path_join( ABSPATH, 'wp-admin/includes/file.php' );
+        if ( file_exists( $wpFileLib ) ) {
+            require_once $wpFileLib;
+        }
+        if ( function_exists( 'WP_Filesystem' ) ) {
+            WP_Filesystem();
+        }
+    }
+
+    private static function parseQrSize( $size ) {
+        $parts = explode( 'x', strtolower( (string) $size ) );
+        $width = ( isset( $parts[0] ) ? (int) $parts[0] : 200 );
+        $height = ( isset( $parts[1] ) ? (int) $parts[1] : $width );
+        if ( $width < 1 ) {
+            $width = 200;
+        }
+        if ( $height < 1 ) {
+            $height = $width;
+        }
+        return [$width, $height];
+    }
+
+    private static function isGdImage( $image ) {
+        return is_resource( $image ) && get_resource_type( $image ) === 'gd' || class_exists( 'GdImage' ) && $image instanceof \GdImage;
     }
 
 }
